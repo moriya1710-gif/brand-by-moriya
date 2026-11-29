@@ -1455,6 +1455,20 @@ section.desk h2,section.desk h2 em{color:#2B2B2B}
 .intro-title .wave{display:inline-block;transform-origin:70% 75%;animation:hiWave 3.2s ease-in-out infinite}
 @keyframes hiWave{0%,60%,100%{transform:rotate(0)}8%{transform:rotate(16deg)}16%{transform:rotate(-10deg)}24%{transform:rotate(16deg)}32%{transform:rotate(-8deg)}40%{transform:rotate(12deg)}50%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.intro-title .wave{animation:none}}
+
+/* ---- round 7: burgundy glass ellipse for the intro text, framed portrait replaces the window photo ---- */
+section.intro .intro-photo{background:none;padding:0;border-radius:0;box-shadow:none}
+section.intro .intro-photo::before{display:none}
+section.intro .intro-photo>img:first-child{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;filter:drop-shadow(0 30px 34px rgba(43,43,43,.28))}
+section.intro .intro-lines{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(106,30,45,.93) 0%,rgba(76,23,34,.93) 55%,rgba(44,16,22,.95) 100%);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.24);border-radius:clamp(36px,5vw,56px);box-shadow:0 30px 50px -30px rgba(106,30,45,.7),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -18px 30px -24px rgba(0,0,0,.35)}
+section.intro .intro-lines::before{content:"";position:absolute;left:8%;right:8%;top:0;height:28%;border-radius:0 0 60% 60%/0 0 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none}
+section.intro .intro-lines>*{position:relative}
+section.intro .intro-lines .intro-title{color:#FAF8F5}
+section.intro .intro-lines .intro-subtitle{color:#F2C4CE}
+section.intro .intro-lines .intro-body{color:rgba(250,248,245,.9)}
+
+section.intro .intro-wrap{max-width:1120px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){section.intro .intro-wrap{grid-template-columns:1fr}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
 <link rel="preload" href="hero/gsap.min.js" as="script">
@@ -1531,7 +1545,7 @@ section.desk h2,section.desk h2 em{color:#2B2B2B}
       <p class="reveal intro-body">📌 אני מתחילה בהבנת המותג, הקהל והיעדים.</p>
       <p class="reveal intro-body">משם אני בונה אסטרטגיה, מפתחת רעיונות ומתרגמת אותם לתוכן סושיאל שמייצר חיבור ותוצאות 💸</p>
     </div>
-    <div class="intro-photo reveal"><img src="תמונות/d8e21b09-0494-447c-898f-54dab91ee730.png" alt="מוריה מימון" loading="lazy"><span class="stk intro-apps" aria-hidden="true" style="--k:10"><img src="כישורים/logos/instagram.png" alt="" loading="lazy"><img src="כישורים/logos/tiktok.png" alt="" loading="lazy"><img src="אלמנטים/cut/ic-meta.webp" alt="" loading="lazy"></span></div>
+    <div class="intro-photo reveal"><img src="תמונות/intro-moriya-frame.webp" alt="מוריה מימון" loading="lazy" width="1192" height="1320"><span class="stk intro-apps" aria-hidden="true" style="--k:10"><img src="כישורים/logos/instagram.png" alt="" loading="lazy"><img src="כישורים/logos/tiktok.png" alt="" loading="lazy"><img src="אלמנטים/cut/ic-meta.webp" alt="" loading="lazy"></span></div>
   </div>
   <div class="intro-dock reveal" aria-hidden="true"><img src="אלמנטים/cut/sc-dock.webp" alt="" loading="lazy"></div>
 </section>
