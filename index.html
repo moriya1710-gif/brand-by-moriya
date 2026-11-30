@@ -1575,6 +1575,44 @@ section.bts .bts-copy h2{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1}
 .bts-top.on .im{outline:3px solid #F2C4CE;outline-offset:2px}
 .bts-top.on b{-webkit-text-stroke-color:#F2C4CE}
 @media(prefers-reduced-motion:reduce){.lb i{transition:none}.bts-top .im,.bts-play{transition:none}}
+
+/* ---- round 17: contact sentence shadow + handwritten call-to-action, AI strip without white frame, bold work title ---- */
+section.closing h2.cl-pov{filter:drop-shadow(0 4px 12px rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.cl-cta{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;color:#F2C4CE;font-family:"Gveret Levin","Amatic SC",cursive;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1}
+.cl-hi{display:flex;flex-direction:column;align-items:center;transform:rotate(-3deg);text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cl-cta svg{width:46px;height:48px;margin-top:6px;fill:none;stroke:#F2C4CE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.ai-track img{border:0}
+.work .sec-hd h2.work-title{font-weight:800}
+
+/* ---- round 18: soft black shadow on every heading, AI strip shadow, behind-the-marketing reactions row ---- */
+h1,h2,section.bl .bl-ph h3,section.bl .bl-found h3{filter:drop-shadow(0 3px 8px rgba(0,0,0,.16))}
+section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{filter:drop-shadow(0 4px 12px rgba(0,0,0,.4)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.ai-marquee{padding:6px 0 30px;margin-bottom:-14px}
+.ai-track img{box-shadow:0 16px 28px -14px rgba(0,0,0,.8)}
+.bts-react{--s:58px;--g:26px;position:relative;direction:ltr;display:flex;gap:var(--g);width:calc(var(--s)*3 + var(--g)*2);height:var(--s);margin-top:6px}
+.bts-react .rx{position:relative;width:var(--s);height:var(--s);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.06);animation:rxPop 9s infinite}
+.bts-react .rx>svg{width:46%;height:46%;display:block}
+.bts-react .rx::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:rxRing 9s infinite}
+.bts-react .rx1{--c:#FF3B6B;--t:17%}.bts-react .rx2{--c:#1D7BFF;--t:44%}.bts-react .rx3{--c:#F5B91F;--t:68%}
+.bts-react .rx2{animation-name:rxPop2}.bts-react .rx2::before{animation-name:rxRing2}.bts-react .rx2 .fl{animation-name:rxFly2}
+.bts-react .rx3{animation-name:rxPop3}.bts-react .rx3::before{animation-name:rxRing3}.bts-react .rx3 .fl{animation-name:rxFly3}
+.bts-react .fl{position:absolute;left:50%;top:0;width:20px;height:20px;margin-left:-10px;opacity:0;pointer-events:none;animation:rxFly 9s infinite}
+.bts-react .fl svg{width:100%;height:100%;display:block}
+.rx-cur{position:absolute;left:0;top:0;width:22px;height:33px;z-index:3;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));animation:rxCur 9s infinite ease-in-out;opacity:0}
+/* click moments: 1 -> 17%, 2 -> 44%, 3 -> 68% of the 9s loop */
+@keyframes rxPop{0%,15%{transform:none}17%{transform:scale(.84)}20%{transform:scale(1.14)}24%,100%{transform:none}}
+@keyframes rxPop2{0%,42%{transform:none}44%{transform:scale(.84)}47%{transform:scale(1.14)}51%,100%{transform:none}}
+@keyframes rxPop3{0%,66%{transform:none}68%{transform:scale(.84)}71%{transform:scale(1.14)}75%,100%{transform:none}}
+@keyframes rxRing{0%,16.5%{opacity:0;transform:scale(.9)}17%{opacity:.9;transform:scale(.95)}28%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes rxRing2{0%,43.5%{opacity:0;transform:scale(.9)}44%{opacity:.9;transform:scale(.95)}55%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes rxRing3{0%,67.5%{opacity:0;transform:scale(.9)}68%{opacity:.9;transform:scale(.95)}79%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes rxFly{0%,17%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}34%,100%{opacity:0;transform:translateY(-62px) scale(1.15)}}
+@keyframes rxFly2{0%,44%{opacity:0;transform:translateY(0) scale(.6)}47%{opacity:1}61%,100%{opacity:0;transform:translateY(-62px) scale(1.15)}}
+@keyframes rxFly3{0%,68%{opacity:0;transform:translateY(0) scale(.6)}71%{opacity:1}85%,100%{opacity:0;transform:translateY(-62px) scale(1.15)}}
+/* cursor tip at (x,y) = badge centre: 29px / 113px / 197px, 29px; svg tip is its top-left corner */
+@keyframes rxCur{0%{opacity:0;transform:translate(-30px,86px)}6%{opacity:1;transform:translate(-8px,62px)}15%,19%{opacity:1;transform:translate(26px,28px)}17%{transform:translate(26px,28px) scale(.86)}30%{opacity:1;transform:translate(26px,28px)}42%,46%{opacity:1;transform:translate(110px,28px)}44%{transform:translate(110px,28px) scale(.86)}56%{opacity:1;transform:translate(110px,28px)}66%,70%{opacity:1;transform:translate(194px,28px)}68%{transform:translate(194px,28px) scale(.86)}86%{opacity:1;transform:translate(194px,28px)}94%{opacity:0;transform:translate(260px,80px)}100%{opacity:0;transform:translate(-30px,86px)}}
+@media(max-width:900px){.bts-react{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.bts-react .rx,.bts-react .rx::before,.bts-react .fl,.rx-cur{animation:none!important}.rx-cur{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
 <link rel="preload" href="hero/gsap.min.js" as="script">
@@ -1706,11 +1744,7 @@ section.bts .bts-copy h2{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1}
     <div class="bts-copy reveal">
       <h2>מאחורי <em>השיווק</em></h2>
       <p>סדרת תוכן שבה אני מפרקת מהלכי שיווק ואסטרטגיות סושיאל של מותגים גדולים, ומסבירה מה עומד מאחורי המהלך ולמה הוא עובד.</p>
-      <div class="bts-icons">
-        <span class="bts-chip lt"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Views</span>
-        <span class="bts-chip lt"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Shares</span>
-        <span class="bts-chip lt"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.3-8.7C1 8.6 2.3 5 6 5c2 0 3.4 1.1 4 2.1.6-1 2-2.1 4-2.1 3.7 0 5 3.6 3.3 7.3C19 16.7 12 21 12 21z"/></svg>Likes</span>
-      </div>
+      <div class="bts-react" aria-hidden="true"><span class="rx rx1"><svg viewBox="0 0 24 24"><path fill="#FF3B6B" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.4 4.8 5.9 4.8c2.1 0 3.5 1.2 4.1 2.2.6-1 2-2.2 4.1-2.2 3.5 0 5 3.4 3.5 6.9C19.5 16.4 12 21 12 21z"/></svg><i class="fl"><svg viewBox="0 0 24 24"><path fill="#FF3B6B" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.4 4.8 5.9 4.8c2.1 0 3.5 1.2 4.1 2.2.6-1 2-2.2 4.1-2.2 3.5 0 5 3.4 3.5 6.9C19.5 16.4 12 21 12 21z"/></svg></i></span><span class="rx rx2"><svg viewBox="0 0 24 24"><path fill="#1D7BFF" d="M12 3C6.9 3 3 6.5 3 11c0 2.3 1 4.3 2.7 5.8L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.5 9-8s-3.9-8-9-8z"/><circle cx="8" cy="11.2" r="1.2" fill="#fff"/><circle cx="12" cy="11.2" r="1.2" fill="#fff"/><circle cx="16" cy="11.2" r="1.2" fill="#fff"/></svg><i class="fl"><svg viewBox="0 0 24 24"><path fill="#1D7BFF" d="M12 3C6.9 3 3 6.5 3 11c0 2.3 1 4.3 2.7 5.8L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.5 9-8s-3.9-8-9-8z"/></svg></i></span><span class="rx rx3"><svg viewBox="0 0 24 24"><path fill="#F5B91F" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z"/></svg><i class="fl"><svg viewBox="0 0 24 24"><path fill="#F5B91F" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z"/></svg></i></span><svg class="rx-cur" viewBox="0 0 14 21"><path d="M1 1v16.2l4.2-3.7 2.9 6.3 2.6-1.2-2.9-6.2h5.7z" fill="#111" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
     </div>
     <div class="phone-wrap reveal">
       <div class="phone-mock bts-tilt"><div class="phone-screen" id="btsScreen"></div></div>
@@ -1931,7 +1965,8 @@ section.bts .bts-copy h2{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1}
     </div>
   </div>
   <h2 class="reveal cl-pov"><span class="cl-pov-k" dir="ltr">POV:</span><br>סוף סוף מצאתם את אשת<br>הסושיאל והשיווק <span class="cl-nw">שתמיד חיפשתם!!! <img class="cl-emo" src="אלמנטים/cut/emo-iphone.png" alt="📱" width="64" height="64"></span></h2>
-  <a class="btn btn-light reveal" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor style="margin-top:38px">בואו נדבר </a>
+  <div class="cl-cta reveal" aria-hidden="true"><div class="cl-hi"><span>כל הפרטים נמצאים כאן</span><svg viewBox="0 0 60 64" focusable="false"><path d="M12 4 C 4 22, 10 42, 40 54"/><path d="M28 56 L41 55 L35 43"/></svg></div></div>
+  <a class="btn btn-light reveal" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor style="margin-top:4px">בואו נדבר </a>
   <div class="contact reveal">
     <a href="mailto:moriya1710@gmail.com" class="lt">moriya1710@gmail.com</a>
     <a href="tel:0509201625" class="lt">050-9201625</a>
