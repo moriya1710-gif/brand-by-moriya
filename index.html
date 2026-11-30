@@ -1550,6 +1550,31 @@ section.intro .intro-lines .intro-title .wave{color:#FAF8F5;-webkit-text-fill-co
 
 /* ---- round 15: the feed card (under the hero) uses the same burgundy gradient as the header bar ---- */
 .feed-pin::before{background:var(--rd-wine)}
+
+/* ---- round 16 (kept): Netflix-style "behind the marketing" ---- */
+:root{--glass-grad:linear-gradient(135deg,rgba(106,30,45,.70) 0%,rgba(76,23,34,.78) 55%,rgba(44,16,22,.86) 100%)}
+.bts{isolation:isolate}
+.lb{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
+.lb i{position:absolute;inset:-48px;background:center/cover no-repeat;filter:blur(22px) saturate(1.2) brightness(.8);opacity:0;transition:opacity 1.4s ease}
+.lb i.on{opacity:.85}
+.lb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,16,22,.15) 0%,rgba(44,16,22,.55) 45%,rgba(44,16,22,.92) 100%),linear-gradient(0deg,rgba(44,16,22,.9) 0%,transparent 45%)}
+.lb s{display:none}
+.bts-play{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;background:#FAF8F5;color:#2C1016;font:700 1rem var(--body);box-shadow:0 14px 26px -14px rgba(0,0,0,.7);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.bts-play:hover{transform:translateY(-2px)}
+.bts-play svg{width:16px;height:16px;fill:currentColor}
+section.bts .bts-copy h2{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1}
+.bts-nflx{max-width:1180px;margin:clamp(28px,4vw,48px) auto 0;position:relative;z-index:3}
+.bts-nflx h4{font:700 1.15rem var(--body);color:#FAF8F5;margin:0 0 14px}
+.bts-row{direction:ltr;display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;padding:6px 6px 22px 30px;scroll-snap-type:x proximity;scrollbar-width:none}
+.bts-row::-webkit-scrollbar{display:none}
+.bts-top{appearance:none;border:0;background:none;cursor:pointer;flex:none;position:relative;display:flex;align-items:flex-end;scroll-snap-align:start;padding:0}
+.bts-top b{font:900 clamp(6rem,11vw,9rem)/.8 var(--body-en);color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);margin-inline-end:-.28em;position:relative;z-index:1;direction:ltr}
+.bts-top .im{display:block;width:clamp(100px,10vw,138px);aspect-ratio:9/14;border-radius:12px;overflow:hidden;position:relative;z-index:2;box-shadow:0 18px 26px -14px rgba(0,0,0,.8);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bts-top img{display:block;width:100%;height:100%;object-fit:cover}
+.bts-top:hover .im{transform:scale(1.07)}
+.bts-top.on .im{outline:3px solid #F2C4CE;outline-offset:2px}
+.bts-top.on b{-webkit-text-stroke-color:#F2C4CE}
+@media(prefers-reduced-motion:reduce){.lb i{transition:none}.bts-top .im,.bts-play{transition:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
 <link rel="preload" href="hero/gsap.min.js" as="script">
@@ -2837,6 +2862,38 @@ if(waFab&&waFooter){
    vids.forEach(function(v){ if(en.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); });
   }); },{threshold:.2}).observe(box);
  }
+})();
+
+/* behind the marketing: Netflix-style (backdrop of the current video, play pill, numbered row of episodes) */
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var sec=document.getElementById('bts'); if(!sec||typeof BTS_VIDEOS==='undefined') return;
+ var copy=sec.querySelector('.bts-copy');
+ var data=BTS_VIDEOS.filter(function(v){return v.yt;}); if(!data.length) return;
+ function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
+ function thumb(id){return 'https://img.youtube.com/vi/'+id+'/hqdefault.jpg';}
+ function dots(){return [].slice.call(document.querySelectorAll('#btsDots .pdot'));}
+ function pick(i){ var d=dots()[i]; if(d) d.click(); }
+ /* the live backdrop: two blurred layers cross-fading to the current video's frame */
+ var lb=el('div','lb'); lb.setAttribute('aria-hidden','true'); var a=el('i'), b=el('i'); lb.appendChild(a); lb.appendChild(b); sec.insertBefore(lb,sec.firstChild);
+ var cur=a, last='';
+ function show(u){ if(u===last) return; last=u; var n=(cur===a)?b:a, prev=cur; cur=n; var im=new Image(); im.onload=function(){ if(cur!==n) return; n.style.backgroundImage='url("'+u+'")'; n.classList.add('on'); prev.classList.remove('on'); }; im.src=u; }
+ var play=el('button','bts-play'); play.type='button'; play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>צפו עכשיו</span>'; copy.insertBefore(play,copy.querySelector('h2'));
+ play.addEventListener('click',function(){ var c=sec.querySelector('.slide.active .reel'); if(c) c.click(); });
+ var nf=el('div','bts-nflx'); nf.appendChild(el('h4',null,'פרקים')); var row=el('div','bts-row'); nf.appendChild(row); sec.appendChild(nf);
+ var tops=[];
+ data.forEach(function(v,i){
+  var t=el('button','bts-top'); t.type='button'; t.appendChild(el('b',null,String(i+1))); var im=el('span','im'), g=new Image(); g.src=thumb(v.yt); g.alt=''; g.loading='lazy'; im.appendChild(g); t.appendChild(im);
+  t.setAttribute('aria-label',v.title); t.addEventListener('click',function(){ pick(i); }); row.appendChild(t); tops.push(t);
+ });
+ function sync(){
+  var d=dots(), idx=Math.max(0,d.findIndex(function(x){return x.classList.contains('on');})), v=data[idx]; if(!v) return;
+  tops.forEach(function(t,i){ t.classList.toggle('on',i===idx); });
+  show(thumb(v.yt));
+  var t=tops[idx]; if(t&&row.scrollTo&&!reduce){ row.scrollTo({left:Math.max(0,t.offsetLeft-30),behavior:'smooth'}); }
+ }
+ var dw=document.getElementById('btsDots'); if(dw&&window.MutationObserver) new MutationObserver(sync).observe(dw,{subtree:true,attributes:true,attributeFilter:['class']});
+ sync();
 })();
 </script>
 </body>
