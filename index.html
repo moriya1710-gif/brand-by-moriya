@@ -286,7 +286,7 @@ section{padding:clamp(64px,10vw,130px) clamp(18px,5vw,56px)}
 
 /* CLOSING */
 .closing{background:radial-gradient(120% 100% at 50% 0%,rgba(92,26,46,.7),transparent 62%),var(--ink);text-align:center;position:relative;overflow:hidden}
-.closing::before{content:"M";position:absolute;left:-4vw;bottom:-12vh;font-family:var(--serif-en);font-style:italic;font-size:40vw;color:rgba(199,154,151,.045);line-height:1}
+.closing::before{content:none}
 .closing>*{position:relative;z-index:2}
 .closing .eyebrow{color:var(--rose);margin-bottom:26px}
 .closing h2{font-family:var(--serif-he);font-weight:900;font-size:clamp(2rem,6.4vw,4.6rem);line-height:1.05;color:var(--greige);margin-bottom:18px;max-width:18ch;margin-inline:auto}
@@ -616,7 +616,7 @@ body{font-weight:400}
   --fs:calc((100vw - 2*var(--pad))/68);
   font-size:min(var(--fs),16.5px);
   max-width:68em;margin:0 auto;position:relative;z-index:2;
-  display:grid;grid-template-columns:16em minmax(0,1fr) 16em;grid-template-rows:auto auto;column-gap:1em;row-gap:2.2em;
+  display:grid;grid-template-columns:16em minmax(0,1fr) 16em;grid-template-rows:auto auto auto;column-gap:1em;row-gap:2.2em;
 }
 .desk-photo{grid-column:2;grid-row:1/3;align-self:center;position:relative;justify-self:center;width:min(100%,33em)}
 .desk-photo img{width:100%;height:auto;display:block;mix-blend-mode:multiply;filter:contrast(1.07) brightness(1.015);
@@ -633,6 +633,7 @@ body{font-weight:400}
 .u2{grid-column:1;grid-row:2;align-self:end;--tilt:2deg;margin-bottom:-.6em}
 .u3{grid-column:3;grid-row:2;align-self:end;--tilt:-2deg;margin-bottom:-1.2em}
 .u4{grid-column:3;grid-row:1;align-self:start;--tilt:2.5deg;margin-top:.6em}
+.u5{grid-column:2;grid-row:3;justify-self:center;align-self:start;--tilt:-1.5deg;margin-top:-1.2em}
 
 .fold{position:absolute;left:50%;bottom:4.9em;width:11.2em;height:8.9em;transform:translateX(-50%);filter:drop-shadow(0 .5em 1em rgba(43,43,43,.14));transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .fold svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -699,6 +700,7 @@ html.win-open{overflow:hidden}
   .desk-photo{grid-column:1/3;grid-row:1;width:min(100%,32em);margin-bottom:.4em}
   .u1,.u2,.u3,.u4{grid-column:auto;grid-row:auto;margin:0;align-self:auto}
   .u1{grid-column:1;grid-row:2}.u2{grid-column:2;grid-row:2}.u4{grid-column:1;grid-row:3}.u3{grid-column:2;grid-row:3}
+  .u5{grid-column:1/3;grid-row:4;justify-self:center;margin:0;align-self:auto}
   .unit{height:18.4em}
 }
 @media(max-width:560px){.win-cols{grid-template-columns:1fr}.desk h2{max-width:13ch}}
@@ -1050,7 +1052,7 @@ html.win-open{overflow:hidden}
 .hz-x svg{width:1.15em;height:1.15em;opacity:.8;color:inherit}
 .hz-main h1{margin:clamp(20px,2.6vw,34px) 0 0;line-height:.95;font-weight:400}
 .hz-main h1 .en{display:block;font-family:var(--display);font-size:clamp(2.1rem,7.1vw,7rem);letter-spacing:-.025em;text-transform:uppercase;color:var(--hz-char);direction:ltr;text-wrap:balance}
-.hz-main h1 .en em{font-family:var(--serif-en);font-style:italic;font-weight:400;text-transform:lowercase;letter-spacing:0;color:var(--hz-burg);font-size:.8em;margin-inline:.06em}
+.hz-main h1 .en em{font-family:var(--display);font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:-.025em;color:var(--hz-burg);font-size:1em;margin-inline:0}
 .hz-main h1 .he{display:block;text-align:right;margin-top:clamp(10px,1.4vw,18px);font-family:var(--serif-he);font-weight:800;font-size:clamp(1.25rem,2.2vw,1.9rem);letter-spacing:-.01em;color:var(--hz-burg)}
 .hz-caps{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 0;margin-top:clamp(14px,1.8vw,22px);font-family:var(--body);font-weight:500;font-size:1rem;letter-spacing:0;color:#3b3335;direction:rtl}
 .hz-caps .hz-cap{display:inline-flex;align-items:center;gap:.7em;padding:0 1.5rem}
@@ -1067,7 +1069,7 @@ html.win-open{overflow:hidden}
   .hz-main{padding:0}
   .hz-search{width:min(100%,21em);height:4.2em;padding:0 .8em 0 1.2em;gap:.6em}
   .hz-search svg{width:1.5em;height:1.5em}.hz-q{font-size:1.65em}.hz-x{width:2.3em;height:2.3em}
-  .hz-main h1 .en{font-size:clamp(2.1rem,10.4vw,3.4rem)}
+  .hz-main h1 .en{font-size:clamp(1.35rem,8.3vw,3.4rem);white-space:nowrap;text-wrap:nowrap}
   .hz-caps{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.7rem 1.1rem;font-size:.86rem;letter-spacing:0;max-width:100%}
   .hz-caps .hz-cap{padding:0;border:0!important;text-align:start;align-items:flex-start}
 }
@@ -1585,7 +1587,7 @@ section.closing h2.cl-pov{filter:drop-shadow(0 4px 12px rgba(0,0,0,.38)) drop-sh
 .work .sec-hd h2.work-title{font-weight:800}
 
 /* ---- round 18: soft black shadow on every heading, AI strip shadow, behind-the-marketing reactions row ---- */
-h1,h2,section.bl .bl-ph h3,section.bl .bl-found h3{filter:drop-shadow(0 3px 8px rgba(0,0,0,.16))}
+h1,h2,section.bl .bl-ph h3,section.bl .bl-found h3{filter:drop-shadow(0 4px 8px rgba(0,0,0,.24))}
 section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{filter:drop-shadow(0 4px 12px rgba(0,0,0,.4)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .ai-marquee{padding:6px 0 30px;margin-bottom:-14px}
 .ai-track img{box-shadow:0 16px 28px -14px rgba(0,0,0,.8)}
@@ -1613,6 +1615,39 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 @keyframes rxCur{0%{opacity:0;transform:translate(-30px,86px)}6%{opacity:1;transform:translate(-8px,62px)}15%,19%{opacity:1;transform:translate(26px,28px)}17%{transform:translate(26px,28px) scale(.86)}30%{opacity:1;transform:translate(26px,28px)}42%,46%{opacity:1;transform:translate(110px,28px)}44%{transform:translate(110px,28px) scale(.86)}56%{opacity:1;transform:translate(110px,28px)}66%,70%{opacity:1;transform:translate(194px,28px)}68%{transform:translate(194px,28px) scale(.86)}86%{opacity:1;transform:translate(194px,28px)}94%{opacity:0;transform:translate(260px,80px)}100%{opacity:0;transform:translate(-30px,86px)}}
 @media(max-width:900px){.bts-react{margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.bts-react .rx,.bts-react .rx::before,.bts-react .fl,.rx-cur{animation:none!important}.rx-cur{display:none}}
+
+/* ---- round 19: soft black shadow under the burgundy cards, search bars in the white-pill + round-button style ---- */
+.feed-pin::before,#brands.trusted,.ai-projects{box-shadow:0 30px 42px -22px rgba(0,0,0,.55),0 12px 20px -12px rgba(0,0,0,.35)}
+.hz-search,.hz .hz-search,.rs-search{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.46));-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border:1px solid rgba(255,255,255,.8);color:rgba(43,43,43,.55);animation:srchBreath 4.5s ease-in-out infinite;box-shadow:0 18px 34px -16px rgba(43,43,43,.38),0 2px 6px rgba(43,43,43,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.rs-search::before,.rs-search::after{display:none}
+.hz-search{padding:0 .45em 0 1.7em}
+.rs-search{padding:0 1.7em 0 .45em}
+.hz-search svg:first-child,.rs-search svg:first-child{order:3;flex:none;box-sizing:border-box;width:4em;height:4em;padding:1.05em;border-radius:50%;background:linear-gradient(135deg,#6A1E2D 0%,#4C1722 55%,#2C1016 100%);color:#fff;opacity:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px -4px rgba(106,30,45,.6);animation:srchPulse 3.6s ease-out infinite,srchTilt 3.6s ease-in-out infinite}
+.rs-search svg:first-child{width:4.4em;height:4.4em;padding:1.15em}
+.hz-x,.rs-x{display:none}
+.hz-q,.hz-q b,.rs-q,.rs-q b{color:rgba(43,43,43,.62);text-shadow:none}
+.hz-q{font-weight:400}.rs-q{font-weight:500}
+.hz-q::after,.rs-q::after{background:#6A1E2D}
+@keyframes srchPulse{0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px -4px rgba(106,30,45,.6),0 0 0 0 rgba(106,30,45,.32)}60%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 12px -4px rgba(106,30,45,.6),0 0 0 .9em rgba(106,30,45,0)}}
+@keyframes srchTilt{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(-14deg)}82%{transform:rotate(10deg)}90%{transform:rotate(0)}}
+@keyframes srchBreath{0%,100%{box-shadow:0 18px 34px -16px rgba(43,43,43,.38),0 2px 6px rgba(43,43,43,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 24px 38px -16px rgba(43,43,43,.3),0 2px 6px rgba(43,43,43,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}}
+@media(max-width:700px){.hz-search svg:first-child{width:3.4em;height:3.4em;padding:.9em}.rs-search svg:first-child{width:3.8em;height:3.8em;padding:1em}}
+@media(prefers-reduced-motion:reduce){.hz-search,.rs-search,.hz-search svg:first-child,.rs-search svg:first-child{animation:none}}
+
+
+@media(max-width:380px){
+ nav .brand{white-space:nowrap;font-size:.86rem}
+ nav .brand small,nav .brand .tag,nav .brand span{white-space:nowrap}
+ nav .nav-cta{white-space:nowrap;padding-inline:1em}
+}
+/* ---- round 20: iPhone polish for the hero (touch targets >= 44px, comfortable spacing) ---- */
+@media(max-width:700px){
+ .hz .hz-caps .hz-cap{min-height:44px;align-items:center;padding:.5em 1em}
+ .hz .hz-caps{gap:.6rem .7rem}
+ .hz .ig-social a{width:44px;height:44px}
+ .hz .ig-social{gap:14px}
+ .hz-pick .hp-a{display:inline-flex;align-items:center;min-height:44px;padding-block:.4em}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
 <link rel="preload" href="hero/gsap.min.js" as="script">
@@ -1885,25 +1920,30 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
   </div>
   <div class="desk-stage">
     <div class="desk-photo"><img src="שירותים/moriya-services.webp" alt="מוריה מימון יושבת על הרצפה עם אייפון, חצובה, מצלמה, אייפד ומחשב" loading="lazy" width="1248" height="1261"></div>
-    <button class="unit u1" type="button" style="--n:0" data-svc="manage" data-n="01 / 04" data-en="SOCIAL MANAGEMENT" aria-haspopup="dialog" aria-label="ניהול סושיאל: לפתיחת פרטי השירות">
+    <button class="unit u1" type="button" style="--n:0" data-svc="manage" data-n="01 / 05" data-en="SOCIAL MANAGEMENT" aria-haspopup="dialog" aria-label="ניהול סושיאל: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.7em;--y:-5em;--r:-8deg;--w:4.4em;--p:1.4;--z:2;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/calendar.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:0.2em;--y:-8.4em;--r:4deg;--w:3.8em;--p:0.9;--z:3;--d:-0.7s"><span class="par"><span class="bob"><span class="cb"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"><svg class="ov" viewBox="0 0 228 360" aria-hidden="true"><rect x="26" y="62" width="66" height="9" rx="4.5" fill="#6A1E2D"/><g stroke="#2B2B2B" stroke-opacity=".12"><path d="M62 84v236M96 84v236M130 84v236M164 84v236M198 84v236"/></g><rect x="26" y="92" width="100" height="14" rx="7" fill="#6A1E2D"/><rect x="62" y="118" width="96" height="14" rx="7" fill="#C8A97E"/><rect x="92" y="144" width="86" height="14" rx="7" fill="#C9A7AA"/><rect x="40" y="170" width="70" height="14" rx="7" fill="#F2C4CE"/><rect x="110" y="196" width="86" height="14" rx="7" fill="#6A1E2D"/><rect x="66" y="222" width="92" height="14" rx="7" fill="#C8A97E"/><rect x="30" y="248" width="62" height="14" rx="7" fill="#C9A7AA"/><rect x="120" y="274" width="76" height="14" rx="7" fill="#F2C4CE"/></svg></span></span></span></span><span class="ico" style="--i:2;--x:5.9em;--y:-5em;--r:9deg;--w:2.7em;--p:1.7;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/iphone.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">01</b><span>ניהול סושיאל</span></span>
     </button>
-    <button class="unit u2" type="button" style="--n:1" data-svc="shoot" data-n="02 / 04" data-en="CONTENT PRODUCTION" aria-haspopup="dialog" aria-label="הפקת ימי צילום ותוכן לעסקים: לפתיחת פרטי השירות">
+    <button class="unit u2" type="button" style="--n:1" data-svc="shoot" data-n="02 / 05" data-en="CONTENT PRODUCTION" aria-haspopup="dialog" aria-label="הפקת ימי צילום ותוכן לעסקים: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.8em;--y:-4.8em;--r:-6deg;--w:4.8em;--p:1.4;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/camera.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-2.2em;--y:-9.2em;--r:-5deg;--w:3em;--p:0.9;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/light.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:2.2em;--y:-9.4em;--r:6deg;--w:4.2em;--p:1.2;--z:3;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/mic.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:3;--x:0.2em;--y:-5.4em;--r:3deg;--w:2.5em;--p:1;--z:2;--d:-2.1s"><span class="par"><span class="bob"><img src="שירותים/icons/tripod.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:4;--x:5.8em;--y:-4.6em;--r:-8deg;--w:4.4em;--p:1.7;--z:4;--d:-2.8s"><span class="par"><span class="bob"><img src="שירותים/icons/clapper.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">02</b><span>הפקת ימי צילום ותוכן לעסקים</span></span>
     </button>
-    <button class="unit u3" type="button" style="--n:2" data-svc="consult" data-n="03 / 04" data-en="GUIDANCE & CONSULTING" aria-haspopup="dialog" aria-label="ליווי וייעוץ סושיאל: לפתיחת פרטי השירות">
+    <button class="unit u3" type="button" style="--n:2" data-svc="consult" data-n="03 / 05" data-en="GUIDANCE & CONSULTING" aria-haspopup="dialog" aria-label="ליווי וייעוץ סושיאל: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.4em;--y:-5.8em;--r:-6deg;--w:4.8em;--p:1.3;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-1em;--y:-9.4em;--r:9deg;--w:3.3em;--p:0.8;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:3.7em;--y:-8.6em;--r:-8deg;--w:3.5em;--p:1.5;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img class="app" src="כלים/אינסטגרם לוגו.png" alt="" loading="lazy"></span></span></span><span class="ico" style="--i:3;--x:6.3em;--y:-4em;--r:8deg;--w:3.5em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img class="app" src="כלים/טיקטוק לוגו.png" alt="" loading="lazy"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">03</b><span>ליווי וייעוץ סושיאל</span></span>
     </button>
-    <button class="unit u4" type="button" style="--n:3" data-svc="strategy" data-n="04 / 04" data-en="SOCIAL STRATEGY" aria-haspopup="dialog" aria-label="אסטרטגיית סושיאל: לפתיחת פרטי השירות">
+    <button class="unit u4" type="button" style="--n:3" data-svc="strategy" data-n="04 / 05" data-en="SOCIAL STRATEGY" aria-haspopup="dialog" aria-label="אסטרטגיית סושיאל: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-4.8em;--y:-6em;--r:-4deg;--w:7em;--p:1.2;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/macbook.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:3.4em;--y:-9.4em;--r:8deg;--w:4.4em;--p:1.6;--z:4;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/brain.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:1.2em;--y:-5.2em;--r:7deg;--w:3.2em;--p:0.9;--z:2;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:3;--x:6.2em;--y:-4.2em;--r:-10deg;--w:4.1em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img src="שירותים/icons/target.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">04</b><span>אסטרטגיית סושיאל</span></span>
+    </button>
+    <button class="unit u5" type="button" style="--n:4" data-svc="ai" data-n="05 / 05" data-en="AI VIDEO CREATION" aria-haspopup="dialog" aria-label="יצירת סרטוני AI: לפתיחת פרטי השירות">
+      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.2em;--y:-5.6em;--r:-7deg;--w:4.4em;--p:1.3;--z:3;--d:0s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-1.webp" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:0.2em;--y:-9em;--r:5deg;--w:4.2em;--p:0.9;--z:4;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-2.webp" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:5.4em;--y:-5em;--r:-9deg;--w:4.2em;--p:1.7;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-3.webp" alt="" loading="lazy" decoding="async"></span></span></span></span>
+      <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
+      <span class="lab"><b class="lt">05</b><span>יצירת סרטוני AI</span></span>
     </button>
   </div>
   <div class="win-layer" aria-hidden="true">
@@ -1937,6 +1977,12 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
     <p class="headline">לא רק מה לפרסם, אלא איך התוכן צריך לעבוד עבור העסק.</p>
     <p class="text">אני מנתחת את המותג, הקהל והמטרות העסקיות, ומתרגמת אותם לאסטרטגיית סושיאל שמגיעה עד לתוכן עצמו: מסרים, עולמות תוכן, רעיונות, פורמטים, כתיבה וקריאייטיב חכם שמחובר למותג ולמטרות שלו.</p>
     <div class="win-cols"><div><span class="tag">התוצאה</span><p>אתם מקבלים כיוון ברור לסושיאל ותוכן עם מטרה. כל רעיון, פוסט או סרטון נבנה כדי לשרת את המותג ואת היעדים העסקיים.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שיש להם ניהול סושיאל או צוות תוכן, אבל חסר להם כיוון אסטרטגי ברור ותוכן שמחובר באמת למטרות העסקיות.</p></div></div>
+  </div>
+  <div class="svc-data" data-for="ai" hidden>
+    <h3 class="svc-name-h">יצירת סרטוני AI</h3>
+    <p class="headline">רעיונות שקשה להפיק בצילום רגיל, הופכים לסרטון.</p>
+    <p class="text">אני יוצרת סרטוני AI לעסקים ולמותגים: מפתחת את הרעיון והתסריט, בוחרת את הכלים המתאימים ובונה סרטון שמתחבר לשפה של המותג ולמטרות שלו בסושיאל.</p>
+    <div class="win-cols"><div><span class="tag">התוצאה</span><p>סרטונים בקונספט יצירתי, מותאמים למותג, שמרחיבים את בנק התוכן ומאפשרים להגיע לרעיונות שלא תמיד אפשר לצלם.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שרוצים להוסיף לתוכן שלהם סרטונים ייחודיים, בלי להסתמך רק על יום צילום.</p></div></div>
   </div>
   </div>
 </section>
@@ -2062,7 +2108,10 @@ var VIDEO_ITEMS=[
  {title:"צילומים לנמל ת\"א",yt:"WNPZjSircmE"},
  {title:"פספוסים לנדוור",yt:"iHg8p61EafA"},
  {title:"קרביץ UGC",yt:"DhayNzBrN98"},
- {title:"כנס קידום",yt:"65Lwwjml1vY"}
+ {title:"כנס קידום",yt:"65Lwwjml1vY"},
+ {title:"30 בנובמבר 2026 · 1",yt:"7ywE7IdR9qA"},
+ {title:"30 בנובמבר 2026 · 2",yt:"bWYR9wAikB8"},
+ {title:"30 בנובמבר 2026 · 3",yt:"V5AQmg1eneA"}
 ];
 
 /* 02 TRENDS & EDITING - every real file in the טרנדים ועריכות/ folder */
