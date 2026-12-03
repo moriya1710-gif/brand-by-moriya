@@ -1648,6 +1648,15 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
  .hz .ig-social{gap:14px}
  .hz-pick .hp-a{display:inline-flex;align-items:center;min-height:44px;padding-block:.4em}
 }
+
+/* ---- round 22: 5th hero chip (AI videos) + burgundy-glass hover, feed without the burgundy card, bold brands line ---- */
+.hz .hz-caps .hz-cap[data-svc="ai"]::before{background-image:url("שירותים/icons/ai-1.webp");border-radius:.32em}
+@media(hover:hover){.hz .hz-caps .hz-cap:hover{background:linear-gradient(135deg,rgba(106,30,45,.9) 0%,rgba(76,23,34,.92) 55%,rgba(44,16,22,.94) 100%);color:#F3ECE4;border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 14px 26px -12px rgba(106,30,45,.65),inset 0 1px 0 rgba(255,255,255,.35)}}
+.hz .hz-caps .hz-cap[aria-pressed="true"]{background:linear-gradient(135deg,rgba(106,30,45,.9) 0%,rgba(76,23,34,.92) 55%,rgba(44,16,22,.94) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 14px 26px -12px rgba(106,30,45,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+@media(max-width:900px){.hz .hz-caps .hz-cap[data-svc="ai"]{grid-column:1/3;justify-self:center}}
+.feed-pin::before{background:none;box-shadow:none;border:0}
+#brands .trusted-title.subtle{font-weight:800;font-size:clamp(1.35rem,2.7vw,2.1rem);letter-spacing:-.01em;line-height:1.25}
+@media(max-width:480px){#brands .trusted-title.subtle{font-size:1.35rem}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
 <link rel="preload" href="hero/gsap.min.js" as="script">
@@ -1673,7 +1682,7 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
     <div class="hz-main">
       <div class="hz-search" role="img" aria-label="Social &amp; content"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="hz-q"><b class="tx"></b></span><span class="hz-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
       <h1><span class="en">Brand <em>by</em> Moriya</span><span class="he">מוריה מימון</span></h1>
-      <div class="hz-caps" role="group" aria-label="בחרו שירות"><button type="button" class="hz-cap" data-svc="manage" aria-pressed="false">ניהול סושיאל מדיה</button><button type="button" class="hz-cap" data-svc="shoot" aria-pressed="false">ימי צילום ויצירת תוכן</button><button type="button" class="hz-cap" data-svc="strategy" aria-pressed="false">אסטרטגיית סושיאל</button><button type="button" class="hz-cap" data-svc="consult" aria-pressed="false">ליווי וייעוץ</button></div>
+      <div class="hz-caps" role="group" aria-label="בחרו שירות"><button type="button" class="hz-cap" data-svc="manage" aria-pressed="false">ניהול סושיאל מדיה</button><button type="button" class="hz-cap" data-svc="shoot" aria-pressed="false">ימי צילום ויצירת תוכן</button><button type="button" class="hz-cap" data-svc="strategy" aria-pressed="false">אסטרטגיית סושיאל</button><button type="button" class="hz-cap" data-svc="consult" aria-pressed="false">ליווי וייעוץ</button><button type="button" class="hz-cap" data-svc="ai" aria-pressed="false">סרטוני AI</button></div>
       <p class="hz-pick" aria-live="polite"><span class="hp-t">לחצו על שירות כדי לראות במה מדובר</span> <a class="hp-a" href="#services">לשירותים ↓</a></p>
       <div class="ig-actions">
         <a class="btn btn-primary" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor>בואו נדבר</a>
@@ -1695,7 +1704,7 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 
 <!-- TRUSTED logos -->
 <section class="trusted" id="brands" style="padding-block:clamp(56px,8vw,90px)">
-  <h2 class="trusted-title subtle reveal">מותגים שהם לקוחות</h2>
+  <h2 class="trusted-title subtle reveal">עובדת עם הכי טובים שיש</h2>
   <div class="logo-band reveal" aria-label="מותגים שהם לקוחות">
     <div class="logo-track">
       <ul class="logo-set">
@@ -2854,7 +2863,7 @@ if(waFab&&waFooter){
   var caps=[].slice.call(document.querySelectorAll('.hz-cap')), pick=document.querySelector('.hz-pick');
   if(!caps.length||!pick) return;
   var pt=pick.querySelector('.hp-t'), pa=pick.querySelector('.hp-a'), idle=pt.textContent, idleA=pa.textContent, cur=null;
-  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',strategy:'לא רק מה לפרסם, אלא איך התוכן עובד עבורכם',consult:'מישהי לחשוב איתכם ולתת כיוון'};
+  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',strategy:'לא רק מה לפרסם, אלא איך התוכן עובד עבורכם',consult:'מישהי לחשוב איתכם ולתת כיוון',ai:'רעיונות שקשה לצלם הופכים לסרטון'};
   function set(k){
     cur=(k===cur)?null:k;
     caps.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.svc===cur?'true':'false');});
