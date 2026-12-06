@@ -3030,7 +3030,7 @@ if(waFab&&waFooter){
   /* one persistent <video> per clip: created once (and warmed before the hero is shown), then moved between reels, so a respawn never re-downloads or re-decodes anything */
   var VC={}, warmSet=[], initialLeft=0;
   function makeVid(k){
-    var vd=VIDS[k], v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto'; v.tabIndex=-1; v.disablePictureInPicture=true; v.setAttribute('disableRemotePlayback',''); v.setAttribute('controlsList','nodownload noremoteplayback nofullscreen'); v.draggable=false; if(vd[2]) v.poster=vd[2]; v.src=vd[0]; VC[k]=v; return v;
+    var vd=VIDS[k], v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto'; v.tabIndex=-1; v.disablePictureInPicture=true; v.setAttribute('disableRemotePlayback',''); v.setAttribute('controlsList','nodownload noremoteplayback nofullscreen'); v.draggable=false; if(vd[2]){ v.poster=vd[2]; v.style.backgroundImage='url('+vd[2]+')'; v.style.backgroundSize='cover'; v.style.backgroundPosition='center'; } v.src=vd[0]; VC[k]=v; return v;   /* poster also as the element's own background: iOS hides the poster the moment play() is called, before the first frame is painted -> the still stays visible underneath until the video really draws */
   }
   function warmFirstBatch(){
     if(rm||saveData||warmSet.length) return;
