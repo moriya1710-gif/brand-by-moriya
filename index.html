@@ -1752,8 +1752,31 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
 </style>
 <link rel="preload" href="hero/gsap.min.js" as="script">
 <link rel="preload" href="hero/ScrollTrigger.min.js" as="script">
+<!-- autoplay intro: poster frame preloaded; the cover class is added only when motion is allowed and the visitor has not seen it in this tab session (?intro=1 forces it); intro script at the end of the page removes it again if anything fails -->
+
+<script>(function(){try{var f=/[?&]intro=1/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(f||(!sessionStorage.getItem('viSeen')&&!location.hash))){document.documentElement.classList.add('vi-pre');setTimeout(function(){if(!window.__viPlaying){window.__viAbort&&window.__viAbort();document.documentElement.classList.remove('vi-pre');}},4500);}}catch(e){}})();</script>
+<style>
+/* ===== INTRO ("vi"): a muted video autoplays on arrival (phone-shaped file on tall screens, wide file on wide screens), then the real site opens from inside the laptop screen ===== */
+.vi{display:none;position:fixed;inset:0;z-index:600;background:#E6DFD3;overflow:hidden;overscroll-behavior:none;touch-action:none;contain:strict}
+html.vi-pre .vi{display:block}
+html.vi-pre{overflow:hidden}
+/* the hero is held back (not rendered, so it costs nothing and the video never stutters) until the reveal begins */
+html.vi-pre:not(.vi-show) #hz{display:none}
+.vi-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#E6DFD3}
+/* the reveal is a fast suck-in: the video itself speeds up into the screen, the cover fades and the site zooms out into place */
+.vi{will-change:opacity}
+.vi-skip{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-start:clamp(14px,3vw,28px);z-index:2;font:700 .85rem/1 var(--body,"Heebo",sans-serif);color:#F3ECE4;background:rgba(43,16,22,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(243,236,228,.4);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .25s}
+.vi-skip:hover,.vi-skip:focus-visible{background:rgba(106,30,45,.85)}
+@media(prefers-reduced-motion:reduce){.vi{display:none!important}}
+</style>
 </head>
 <body>
+<!-- INTRO: fixed cover that autoplays the camera-into-the-laptop video on arrival, then melts into the real site (see the script at the end of the page) -->
+<div class="vi" id="vi">
+  <video class="vi-vid" id="viVid" muted playsinline preload="auto" aria-hidden="true"></video>
+<script>/* start downloading the intro video right here (top of the page), not after the whole page has parsed; same phone/desktop rule as the intro script below */(function(){try{if(!document.documentElement.classList.contains("vi-pre"))return;var v=document.getElementById("viVid"),ph=false;try{ph=(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<=820)||innerWidth<=760;}catch(e){}var t=ph||(innerWidth/innerHeight)<.85;v.poster="intro/f/001-"+(t?"p":"l")+".webp";v.src="intro/intro-"+(t?"p":"l")+".mp4";}catch(e){}})();</script>
+  <button type="button" class="vi-skip" id="viSkip">דלג על הפתיח</button>
+</div>
 <div class="bg-flow" aria-hidden="true"></div>
 <div class="progress" id="prog"></div>
 <div class="cursor" id="cursor"></div>
@@ -3332,6 +3355,59 @@ if(waFab&&waFooter){
   cf.addEventListener('click',function(e){ var b=e.target.closest('[data-cf=retry]'); if(b){ setState('form'); } });
 
   window.CF={reset:reset,showOther:showOther,validateAll:validateAll,setState:setState,biz:biz,el:cf};
+})();
+</script>
+<script>
+/* ===== INTRO (autoplay) =====
+   On arrival a muted video plays by itself at its own pace: the woman with the laptop, the camera orbits and dives into the screen. The native <video> element is
+   shown as is (no canvas copying) and the hero stays un-rendered underneath until the reveal, so nothing competes with the video for the main thread.
+   Wide screens get the wide file (intro-l.mp4), tall ones the phone file (intro-p.mp4). Everything is driven by video.currentTime:
+   The video files are pre-processed: normal pace until she turns, then a speed ramp (frames interpolated to 30 fps first, so the fast part stays smooth) that whips the camera round and into
+   the screen (~5.7 s in all). At ~4 s the hero is switched on under the cover; at ~4.85 s, as the laptop screen fills the frame, the cover cross-dissolves to the site (one CSS opacity
+   transition, 0.7 s); ~5.65 s everything is released and the scroll unlocks.
+   "Skip" fades it out at once.
+   Once per tab session (?intro=1 forces it). Off for prefers-reduced-motion, #deep-links, and whenever the video cannot start (autoplay blocked, error, no GSAP). */
+(function(){
+ var root=document.documentElement;
+ if(!root.classList.contains('vi-pre')) return;
+ var vi=document.getElementById('vi'), vid=document.getElementById('viVid'), skip=document.getElementById('viSkip'), hz=document.getElementById('hz'), grid=hz&&hz.querySelector('.hz-grid');
+ var T_SHOW=4.0, T_F0=4.85, T_END=5.65, done=false, shown=false, started=false, skipped=false, fading=false;
+ function stop(e){ e.preventDefault(); }
+ function seen(){ try{ sessionStorage.setItem('viSeen','1'); }catch(e){} }
+ function showHero(){ if(shown) return; shown=true; root.classList.add('vi-show'); window.dispatchEvent(new Event('resize')); }   // the hero script re-measures on resize and starts as if freshly loaded
+ function abort(){ if(done) return; done=true; try{ vid&&vid.pause(); }catch(e){}
+  if(window.gsap&&gsap.ticker) gsap.ticker.remove(tick);
+  if(grid) grid.style.transform=''; showHero(); root.classList.remove('vi-pre','vi-show');
+  document.removeEventListener('wheel',stop,{passive:false}); document.removeEventListener('touchmove',stop,{passive:false}); }
+ window.__viAbort=abort;
+ if(!vi||!vid||!hz||!grid){ abort(); return; }
+ document.addEventListener('wheel',stop,{passive:false}); document.addEventListener('touchmove',stop,{passive:false});
+ function finish(){ if(done) return; seen(); abort(); }
+ function u(t,a,b){ return Math.max(0,Math.min(1,(t-a)/(b-a))); }
+
+ function tick(){
+  if(done) return; var t=vid.currentTime;
+  if(t>=T_SHOW) showHero();
+  if(t>=T_F0&&!fading){ fading=true; vi.style.transition='opacity .7s cubic-bezier(.4,0,.2,1)'; vi.style.opacity='0'; }   // one compositor-driven cross-dissolve from the laptop screen to the site (no per-frame scripting)
+  if(t>=T_END||vid.ended) finish();
+ }
+ function begin(){
+  if(started||done) return; started=true;
+  
+  gsap.ticker.add(tick);
+  vid.muted=true; var p=vid.play(); if(p&&p.catch) p.catch(function(){ abort(); });                // autoplay blocked -> just show the site
+ }
+ vid.addEventListener('playing',function(){ window.__viPlaying=true; });
+ vid.addEventListener('error',abort); vid.addEventListener('ended',finish);
+ skip.addEventListener('click',function(){ if(done||skipped) return; skipped=true; try{ vid.pause(); }catch(e){} gsap.ticker.remove(tick); showHero(); grid.style.transform='';
+  vi.style.transition='opacity .45s ease-out'; vi.style.opacity='0'; setTimeout(finish,500); });   // plain CSS fade: the hero script pauses gsap's global timeline while the hero is hidden
+
+ /* pick the file by screen shape, then start as soon as GSAP (preloaded, loaded by the hero script) and the video are ready */
+ /* phones always get the tall video (even rotated, or in "desktop site" mode); desktops and wide windows get the wide one */
+ var phone=false; try{ phone=(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=820)||innerWidth<=760; }catch(e){}
+ var tall=phone||(innerWidth/innerHeight)<.85;
+ if(!vid.getAttribute('src')){ vid.poster='intro/f/001-'+(tall?'p':'l')+'.webp'; vid.src='intro/intro-'+(tall?'p':'l')+'.mp4'; }
+ var tries=0; (function wait(){ if(done) return; if(window.gsap&&(vid.readyState>=4||(vid.readyState>=3&&tries>=20))){ begin(); } else if(++tries<60){ setTimeout(wait,100); } else { abort(); } })();
 })();
 </script>
 </body>
