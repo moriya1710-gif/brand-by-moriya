@@ -1223,7 +1223,7 @@ footer{margin:0 var(--bm-gap-cards) var(--bm-gap-cards);border-radius:28px;backg
 
 /* ---- about: blurred portrait behind a glass card ---- */
 .about{position:relative;isolation:isolate;overflow:hidden}
-.about::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url("תמונות/About Moriya.png") center 30%/cover;filter:blur(46px) saturate(1.2);opacity:.55}
+.about::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url("תמונות/about-moriya.webp") center 30%/cover;filter:blur(46px) saturate(1.2);opacity:.55}
 .about::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(var(--bm-rgb-cream),.55),rgba(var(--bm-rgb-cream),.7))}
 .about-grid>.reveal:not(.about-pic){background:var(--bm-white-62);-webkit-backdrop-filter:blur(var(--bm-blur-md));backdrop-filter:blur(var(--bm-blur-md));border:1px solid rgba(var(--bm-rgb-white),.95);border-radius:34px;padding:clamp(22px,3vw,42px);box-shadow:var(--bm-shadow-lg),var(--bm-highlight-strong)}
 .about-pic.has-img{background:var(--bm-surface-white);border-radius:var(--bm-radius-lg);box-shadow:var(--bm-shadow-lg),inset 0 0 0 1px rgba(var(--bm-rgb-charcoal),.06);position:relative}
@@ -1553,6 +1553,33 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 /* ---- round 22: 5th hero chip (AI videos), feed without the burgundy card, bold brands line ---- */
 @media(max-width:700px){.hz .hz-caps .bm-pill{padding:6px 14px 6px 10px;font-size:.875rem}}
 @media(max-width:900px){.hz .hz-caps .hz-cap[data-svc="ai"]{grid-column:1/3;justify-self:center}}
+/* scroll-down glass arrow: fixed round Lens glass (wine), jumps straight to the contact form; fades out while the contact section / footer is on screen */
+.bm-round.down-fab{--s:52px;--fill:var(--bm-lens-p-fill);--ink:var(--bm-lens-p-ink);--r1:var(--bm-lens-p-rim1);--r0:var(--bm-lens-p-rim0);--r2:var(--bm-lens-p-rim2);--lit:var(--bm-lens-p-lit);--litb:var(--bm-lens-p-litb);--glow:var(--bm-lens-p-glow);--crest:var(--bm-lens-p-crest);--sweep:var(--bm-lens-p-sweep);--press:var(--bm-lens-p-press);
+  position:fixed;z-index:500;bottom:calc(24px + env(safe-area-inset-bottom));right:calc(24px + env(safe-area-inset-right));cursor:pointer;
+  transition:transform .55s var(--bm-lens-ease),box-shadow var(--bm-dur-base) var(--bm-ease-standard),opacity .35s ease,visibility .35s}
+.bm-round.down-fab{background-color:transparent;background-image:radial-gradient(90% 130% at 28% -12%,var(--crest),rgba(var(--bm-rgb-white),0) 58%),linear-gradient(105deg,transparent 36%,var(--sweep) 50%,transparent 64%),var(--fill);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,130% 0,0 0}
+.bm-round.down-fab.is-away{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+.down-fab svg{width:44%;height:44%;animation:dfNudge 2.6s ease-in-out infinite}
+@keyframes dfNudge{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(2.5px)}}
+@media(max-width:600px){.bm-round.down-fab{--s:48px;bottom:calc(16px + env(safe-area-inset-bottom));right:calc(16px + env(safe-area-inset-right))}}
+@media(prefers-reduced-motion:reduce){.down-fab svg{animation:none}}
+/* hero service chips: the same Lens glass as the rest of the site's buttons (wine-tinted glass on cream, rim + crest + sweep); a picked chip takes the primary (wine) glass */
+.hz .hz-cap.bm-pill{--fill:var(--bm-lens-s-fill);--ink:var(--bm-lens-s-ink);--r1:var(--bm-lens-s-rim1);--r0:var(--bm-lens-s-rim0);--r2:var(--bm-lens-s-rim2);--lit:var(--bm-lens-s-lit);--litb:var(--bm-lens-s-litb);--glow:var(--bm-lens-s-glow);--crest:var(--bm-lens-s-crest);--sweep:var(--bm-lens-s-sweep);--press:var(--bm-lens-s-press);
+  color:var(--ink);background:var(--fill);-webkit-backdrop-filter:var(--bm-lens-blur);backdrop-filter:var(--bm-lens-blur);
+  box-shadow:0 18px 28px -20px var(--bm-lens-shd),0 3px 8px -2px rgba(var(--bm-rgb-black),.2),inset 0 1px 1px var(--lit),inset 0 -1px 1px var(--litb),inset 0 -16px 22px -16px rgba(var(--bm-rgb-white),var(--glow));
+  transition:transform .55s var(--bm-lens-ease),box-shadow var(--bm-dur-base) var(--bm-ease-standard),-webkit-backdrop-filter var(--bm-dur-base),backdrop-filter var(--bm-dur-base),color var(--bm-dur-base),background var(--bm-dur-base)}
+.hz .hz-cap.bm-pill::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,var(--r1) 0%,var(--r0) 28%,var(--r0) 62%,var(--r2) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.hz .hz-cap.bm-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(90% 130% at 28% -12%,var(--crest),rgba(var(--bm-rgb-white),0) 58%),linear-gradient(105deg,transparent 36%,var(--sweep) 50%,transparent 64%);
+  background-size:100% 100%,260% 100%;background-position:0 0,130% 0;background-repeat:no-repeat;transition:background-position 1s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .hz .hz-cap.bm-pill:not([aria-pressed=true]):hover{transform:scale(var(--bm-lens-scale-hover));-webkit-backdrop-filter:var(--bm-lens-blur-hover);backdrop-filter:var(--bm-lens-blur-hover)}
+  .hz .hz-cap.bm-pill:hover::after{background-position:0 0,-40% 0}
+}
+.hz .hz-cap.bm-pill:active{transform:scale(var(--bm-lens-scale-press));-webkit-backdrop-filter:var(--bm-lens-blur-press);backdrop-filter:var(--bm-lens-blur-press);box-shadow:0 5px 9px -6px var(--bm-lens-shd),inset 0 9px 14px -6px var(--press),inset 0 1px 1px var(--lit);transition-duration:.12s}
+.hz .hz-cap.bm-pill[aria-pressed=true]{--fill:var(--bm-lens-p-fill);--ink:var(--bm-lens-p-ink);--r1:var(--bm-lens-p-rim1);--r0:var(--bm-lens-p-rim0);--r2:var(--bm-lens-p-rim2);--lit:var(--bm-lens-p-lit);--litb:var(--bm-lens-p-litb);--glow:var(--bm-lens-p-glow);--crest:var(--bm-lens-p-crest);--sweep:var(--bm-lens-p-sweep);--press:var(--bm-lens-p-press);transform:none}
 .feed-pin::before{background:none;box-shadow:none;border:0}
 #brands .trusted-title.subtle{font-weight:800;font-size:clamp(1.35rem,2.7vw,2.1rem);letter-spacing:-.01em;line-height:1.25}
 @media(max-width:480px){#brands .trusted-title.subtle{font-size:1.35rem}}
@@ -1753,7 +1780,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
         <a class="btn-ghost bm-btn bm-btn--secondary" href="#work" data-cursor>לצפייה בעבודות<span class="bm-btn__chip"><svg class="is-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
       </div>
       <div class="ig-social">
-        <a href="https://instagram.com/moriya_maymon_social" target="_blank" rel="noopener" aria-label="Instagram" data-cursor class="bm-round bm-round--sm"><img src="כלים/אינסטגרם לוגו.png" alt="Instagram"></a>
+        <a href="https://instagram.com/moriya_maymon_social" target="_blank" rel="noopener" aria-label="Instagram" data-cursor class="bm-round bm-round--sm"><img src="כלים/instagram-logo.webp" alt="Instagram"></a>
         <a href="https://www.tiktok.com/@moriya_sociali" target="_blank" rel="noopener" aria-label="TikTok" data-cursor class="bm-round bm-round--sm"><img src="כלים/טיקטוק לוגו.png" alt="TikTok"></a>
         <a class="bm-round bm-round--sm" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" aria-label="WhatsApp" data-cursor><img src="כלים/ווטסאפ.jpg" alt="WhatsApp"></a>
         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=moriya1710@gmail.com" target="_blank" rel="noopener" aria-label="Email" data-cursor class="bm-round bm-round--sm"><img src="כלים/GMAIL LOGO.png" alt="Gmail"></a>
@@ -1959,7 +1986,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
         </div>
       </div>
     </div>
-    <div class="bl-cut reveal"><img src="תמונות/The Thinking Behind the Work.png" alt="מוריה מימון" loading="lazy"></div>
+    <div class="bl-cut reveal"><img src="תמונות/the-thinking-behind-the-work.webp" alt="מוריה מימון" loading="lazy"></div>
   </div>
 </section>
 
@@ -2004,7 +2031,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
       <span class="lab"><b class="lt">02</b><span>הפקת ימי צילום ותוכן לעסקים</span></span>
     </button>
     <button class="unit u3" type="button" style="--n:2" data-svc="consult" data-n="03 / 05" data-en="GUIDANCE & CONSULTING" aria-haspopup="dialog" aria-label="ליווי וייעוץ סושיאל: לפתיחת פרטי השירות">
-      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.4em;--y:-5.8em;--r:-6deg;--w:4.8em;--p:1.3;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-1em;--y:-9.4em;--r:9deg;--w:3.3em;--p:0.8;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:3.7em;--y:-8.6em;--r:-8deg;--w:3.5em;--p:1.5;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img class="app" src="כלים/אינסטגרם לוגו.png" alt="" loading="lazy"></span></span></span><span class="ico" style="--i:3;--x:6.3em;--y:-4em;--r:8deg;--w:3.5em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img class="app" src="כלים/טיקטוק לוגו.png" alt="" loading="lazy"></span></span></span></span>
+      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.4em;--y:-5.8em;--r:-6deg;--w:4.8em;--p:1.3;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-1em;--y:-9.4em;--r:9deg;--w:3.3em;--p:0.8;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:3.7em;--y:-8.6em;--r:-8deg;--w:3.5em;--p:1.5;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img class="app" src="כלים/instagram-logo.webp" alt="" loading="lazy"></span></span></span><span class="ico" style="--i:3;--x:6.3em;--y:-4em;--r:8deg;--w:3.5em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img class="app" src="כלים/טיקטוק לוגו.png" alt="" loading="lazy"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">03</b><span>ליווי וייעוץ סושיאל</span></span>
     </button>
@@ -2055,7 +2082,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
     <h3 class="svc-name-h">יצירת סרטוני AI</h3>
     <p class="headline">רעיונות שקשה להפיק בצילום רגיל, הופכים לסרטון.</p>
     <p class="text">אני יוצרת סרטוני AI לעסקים ולמותגים: מפתחת את הרעיון והתסריט, בוחרת את הכלים המתאימים ובונה סרטון שמתחבר לשפה של המותג ולמטרות שלו בסושיאל.</p>
-    <div class="win-cols"><div><span class="tag">התוצאה</span><p>סרטונים בקונספט יצירתי, מותאמים למותג, שמרחיבים את בנק התוכן ומאפשרים להגיע לרעיונות שלא תמיד אפשר לצלם.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שרוצים להוסיף לתוכן שלהם סרטונים ייחודיים, בלי להסתמך רק על יום צילום.</p></div></div>
+    <div class="win-cols"><div><span class="tag">התוצאה</span><p>סרטוני AI יצירתיים שמרחיבים את בנק התוכן שלכם ומביאים לעמוד רעיונות מתקדמים ומגוונים, גם כאלה שלא תמיד אפשר לצלם.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שרוצים להוסיף לתוכן שלהם סרטונים ייחודיים, בלי להסתמך רק על יום צילום.</p></div></div>
   </div>
   </div>
 </section>
@@ -2063,7 +2090,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="about-grid">
-    <div class="about-pic reveal has-img"><img src="תמונות/About Moriya.png" alt="מוריה מימון" loading="lazy"></div>
+    <div class="about-pic reveal has-img"><img src="תמונות/about-moriya.webp" alt="מוריה מימון" loading="lazy"></div>
     <div class="reveal">
       <h2>נעים להכיר</h2>
       <div class="role">מוריה מימון · אסטרטגית סושיאל ודיגיטל · מנהלת סושיאל · קריאייטיב ותוכן</div>
@@ -2205,7 +2232,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
   <div class="contact reveal">
     <a href="mailto:moriya1710@gmail.com" class="lt bm-btn bm-btn--secondary bm-btn--sm"><img class="ct-ico" src="כלים/GMAIL LOGO.png" alt=""><bdi dir="ltr">moriya1710@gmail.com</bdi><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
     <a href="tel:0509201625" class="lt bm-btn bm-btn--secondary bm-btn--sm"><img class="ct-ico" src="כלים/whatsapp-icon.png" alt=""><bdi dir="ltr">050-9201625</bdi><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
-    <a href="https://instagram.com/moriya_maymon_social" target="_blank" rel="noopener" class="lt bm-btn bm-btn--secondary bm-btn--sm"><img class="ct-ico" src="כלים/אינסטגרם לוגו.png" alt=""><bdi dir="ltr">@moriya_maymon_social</bdi><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a href="https://instagram.com/moriya_maymon_social" target="_blank" rel="noopener" class="lt bm-btn bm-btn--secondary bm-btn--sm"><img class="ct-ico" src="כלים/instagram-logo.webp" alt=""><bdi dir="ltr">@moriya_maymon_social</bdi><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
   </div>
   <div class="nfe lt">Brand by Moriya · Dare to be Desired</div>
 </section>
@@ -2219,6 +2246,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
 <a class="whatsapp-fab bm-fab" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%AA%D7%99%D7%A7%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" aria-label="WhatsApp">
   <img src="כלים/ווטסאפ.jpg" alt="WhatsApp">
 </a>
+<button type="button" class="down-fab bm-round" id="downFab" aria-label="לגלול אל השארת פרטים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 
 <script>
 /* portfolio videos - one shared builder for every phone-mockup carousel on the site.
@@ -2582,21 +2610,21 @@ document.addEventListener('click',function(e){
 
 /* AI PROJECTS - every real file in AI/, looping marquee (content duplicated once for a seamless -50% loop) */
 var AI_IMAGES=[
- "AI/0a36c739-1a8b-4c02-83ab-43845c49e0cf.png",
- "AI/13afa6b4-a47d-411c-8693-3fc424d0f7b6.png",
- "AI/1df0210c-5f07-4185-82ba-c8cd8032884a.png",
- "AI/204cddba-ab95-4d8a-9e76-83efe9a7e8ee.png",
- "AI/2b5c1ba5-84af-4c8a-868a-60662d6b6cf1.png",
- "AI/4842b395-f13a-4b73-af6e-e5b7bc1d733c.png",
- "AI/4d6d1626-f67e-4618-ab5f-76035157b638.png",
- "AI/512ac98a-6f23-4bec-91ac-99bfd6eb174f.png",
- "AI/8850f9c8-1433-4a5d-9525-4e5f36074554.png",
- "AI/9e128db0-ab29-4bd5-aea7-aa6a55840772.png",
- "AI/bd48cd9c-035c-41e1-9cc1-78581b8c112f.png",
- "AI/d85f50c3-bd35-421f-affb-485f363f4b5b.png",
- "AI/e2f653f3-3657-41e0-9b45-3df27f51ce78.png",
- "AI/ea257f41-434e-4260-abb6-99f021d4dd0e.png",
- "AI/f64c4438-a56c-453d-b8ab-681410298e40 (1).png"
+ "AI/m/0a36c739-1a8b-4c02-83ab-43845c49e0cf.webp",
+ "AI/m/13afa6b4-a47d-411c-8693-3fc424d0f7b6.webp",
+ "AI/m/1df0210c-5f07-4185-82ba-c8cd8032884a.webp",
+ "AI/m/204cddba-ab95-4d8a-9e76-83efe9a7e8ee.webp",
+ "AI/m/2b5c1ba5-84af-4c8a-868a-60662d6b6cf1.webp",
+ "AI/m/4842b395-f13a-4b73-af6e-e5b7bc1d733c.webp",
+ "AI/m/4d6d1626-f67e-4618-ab5f-76035157b638.webp",
+ "AI/m/512ac98a-6f23-4bec-91ac-99bfd6eb174f.webp",
+ "AI/m/8850f9c8-1433-4a5d-9525-4e5f36074554.webp",
+ "AI/m/9e128db0-ab29-4bd5-aea7-aa6a55840772.webp",
+ "AI/m/bd48cd9c-035c-41e1-9cc1-78581b8c112f.webp",
+ "AI/m/d85f50c3-bd35-421f-affb-485f363f4b5b.webp",
+ "AI/m/e2f653f3-3657-41e0-9b45-3df27f51ce78.webp",
+ "AI/m/ea257f41-434e-4260-abb6-99f021d4dd0e.webp",
+ "AI/m/f64c4438-a56c-453d-b8ab-681410298e40.webp"
 ];
 var aiTrack=document.getElementById('aiTrack');
 /* loading is intentionally NOT lazy: every copy (including the duplicated tail that makes the loop
@@ -2647,6 +2675,19 @@ if(waFab&&waFooter){
  var waIo=new IntersectionObserver(function(es){es.forEach(function(en){waFab.classList.toggle('near-footer',en.isIntersecting);});},{rootMargin:'0px 0px -40px 0px'});
  waIo.observe(waFooter);
 }
+
+/* scroll-down glass arrow: smooth-scrolls to the contact form; hidden while the contact section or the footer is in view */
+(function(){
+ var b=document.getElementById('downFab'), cf=document.getElementById('cf'), ct=document.getElementById('contact'), ft=document.querySelector('footer');
+ if(!b||!cf) return;
+ b.addEventListener('click',function(){ cf.scrollIntoView({behavior:'smooth',block:'center'}); });
+ var seen={};
+ function upd(k,v){ seen[k]=v; b.classList.toggle('is-away',!!(seen.c||seen.f)); }
+ if('IntersectionObserver' in window){
+  if(ct) new IntersectionObserver(function(es){ es.forEach(function(e){ upd('c',e.isIntersecting); }); },{threshold:.15}).observe(ct);
+  if(ft) new IntersectionObserver(function(es){ es.forEach(function(e){ upd('f',e.isIntersecting); }); }).observe(ft);
+ }
+})();
 
 /* bg-flow: the fixed background gradient drifts a little on scroll (transform only, rAF-throttled); skipped entirely for prefers-reduced-motion */
 (function(){
@@ -3055,7 +3096,7 @@ if(waFab&&waFooter){
   var caps=[].slice.call(document.querySelectorAll('.hz-cap')), pick=document.querySelector('.hz-pick');
   if(!caps.length||!pick) return;
   var pt=pick.querySelector('.hp-t'), pa=pick.querySelector('.hp-a'), pat=pa.querySelector('.hp-a-t')||pa, idle=pt.textContent, idleA=pat.textContent, cur=null;
-  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',strategy:'לא רק מה לפרסם, אלא איך התוכן עובד עבורכם',consult:'מישהי לחשוב איתכם ולתת כיוון',ai:'רעיונות שקשה לצלם הופכים לסרטון'};
+  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',strategy:'בונים אסטרטגיית סושיאל לפי מטרות עסקיות',consult:'מישהי לחשוב איתכם ולתת כיוון',ai:'יצירת סרטוני AI ייחודיים לעמוד שלכם'};
   function set(k){
     cur=(k===cur)?null:k;
     caps.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.svc===cur?'true':'false');});
