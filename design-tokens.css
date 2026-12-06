@@ -1,0 +1,445 @@
+/* ==========================================================================
+   BRAND BY MORIYA · Design Tokens  (stage 1 of the design system · revised in stage A)
+   --------------------------------------------------------------------------
+   One central place for every design decision on the site.
+
+   ARCHITECTURE  (decision D1: a site layer on top of the Brand Kit)
+   • --bbm-*  BASE layer. Mirrors the Brand Kit (colors/tokens.css):
+              same names, same values. Only the part the site uses or will map to.
+              The Brand Kit is the source of truth for these; never edit a value here
+              without changing it in the kit first.
+   • --bm-*   SITE layer. Roles and everything the kit does not define (surfaces, text
+              greys, glass, shadows, radii, motion, z-index). Points at --bbm-* where
+              a base colour is needed.
+
+   RULES
+   • index.html reads these tokens (stage 2, done 2026-12-04): every colour, radius, shadow,
+     gradient, glass filter, ease and duration whose value is IDENTICAL to a token now points at it.
+     Values that differ from every token were left as they are (a visual change needs approval);
+     they are listed in design-tokens.md under "What is still outside the tokens".
+   • The legacy --rd-* aliases and --serif-en are gone. The older site variables (--burgundy, --rose,
+     --ink, --charcoal, --hair-*, --serif-he, --display, --body, --body-en) still exist in index.html
+     because their values are off-palette or have no token yet.
+   • Breakpoints cannot be used inside @media (a CSS limitation). They are declared
+     here as the single source of truth for comments and for JS (matchMedia).
+   ========================================================================== */
+
+:root{
+
+  /* ======================================================================
+     0 · BASE LAYER  (mirror of the Brand Kit, --bbm-*)
+     ====================================================================== */
+
+  /* -- Core palette (approved) -- */
+  --bbm-burgundy:#6A1E2D;            /* THE canonical burgundy (= burgundy-500) */
+  --bbm-rose:#C9A7AA;                /* soft accent */
+  --bbm-stone:#E6E0DD;               /* light neutral */
+  --bbm-charcoal:#2B2B2B;            /* text / ink */
+
+  /* -- Detail colours: small parts only, never text on stone -- */
+  --bbm-champagne:#C8A97E;           /* glows & fine details; highlight on dark */
+  --bbm-pearl:#F3ECE4;               /* warm cream for text & icons on burgundy */
+
+  /* -- Digital accents: small digital objects only -- */
+  --bbm-digital-pink:#F2C4CE;
+  --bbm-digital-sky:#BFD7EA;
+  --bbm-digital-sage:#C9D8B6;
+
+  /* -- Burgundy depth scale (kit names). 600-900: backgrounds, shadows, gradients -- */
+  --bbm-burgundy-600:#5B1A27;        /* maps the legacy #5C1A2E */
+  --bbm-burgundy-700:#4C1722;        /* hover / deep stop */
+  --bbm-burgundy-800:#3B131B;
+  --bbm-burgundy-900:#2C1016;        /* maximum depth, shadows */
+
+  /* ======================================================================
+     1 · COLOUR  (site layer)
+     ====================================================================== */
+
+  /* -- Cream surfaces, kept by role (site-specific, warmer than the kit's stone) -- */
+  --bm-surface-page:#FAF8F5;         /* the page / main cream */
+  --bm-surface-soft:#F4EEEB;         /* soft section cream */
+  --bm-surface-paper:#EBE4E0;        /* paper / grounded cream */
+  --bm-surface-white:#FFFFFF;
+
+  /* -- Text roles (3 greys only; AA on every site cream) -- */
+  --bm-text:var(--bbm-charcoal);
+  --bm-text-muted:#5B5153;           /* 7.2:1 on page cream */
+  --bm-text-subtle:#6D6264;          /* 5.5:1 on page cream, 4.7:1 on paper */
+  --bm-text-on-dark:var(--bbm-pearl);
+  --bm-text-on-dark-muted:rgba(243,236,228,.78);
+  --bm-accent:var(--bbm-burgundy);
+
+  /* -- White alpha scale (5 steps; replaces ~38 ad-hoc values in stage 2) -- */
+  --bm-white-08:rgba(255,255,255,.08);
+  --bm-white-18:rgba(255,255,255,.18);
+  --bm-white-35:rgba(255,255,255,.35);
+  --bm-white-62:rgba(255,255,255,.62);
+  --bm-white-85:rgba(255,255,255,.85);
+
+  /* -- Lines -- */
+  --bm-line-light:rgba(43,43,43,.12);
+  --bm-line-strong:rgba(43,43,43,.2);
+  --bm-line-dark:var(--bm-white-18);
+
+  /* -- RGB channels, for tokenised alpha:  rgba(var(--bm-rgb-burgundy), .5) -- */
+  --bm-rgb-burgundy:106,30,45;
+  --bm-rgb-burgundy-600:91,26,39;
+  --bm-rgb-burgundy-700:76,23,34;
+  --bm-rgb-burgundy-900:44,16,22;
+  --bm-rgb-charcoal:43,43,43;
+  --bm-rgb-cream:250,248,245;
+  --bm-rgb-stone:230,224,221;
+  --bm-rgb-rose:201,167,170;
+  --bm-rgb-champagne:200,169,126;
+  --bm-rgb-pearl:243,236,228;
+  --bm-rgb-sky:191,215,234;
+  --bm-rgb-white:255,255,255;
+  --bm-rgb-black:0,0,0;
+
+  /* -- Signature: the blue macOS folders (brand asset, intentionally off-palette) -- */
+  --bm-folder-blue-1:#8ED5FB;        /* front, top */
+  --bm-folder-blue-2:#52B2F4;        /* front, bottom */
+  --bm-folder-blue-3:#4BA8EE;        /* back, top */
+  --bm-folder-blue-4:#2E8BDB;        /* back, bottom */
+
+  /* -- Mockups ONLY (Meta / Instagram UI inside the phone screens). Never for site UI. -- */
+  --bm-mock-meta-blue:#0866FF;
+  --bm-mock-meta-surface:#E4E6EB;
+  --bm-mock-meta-text:#1C1E21;
+  --bm-mock-meta-muted:#65676B;
+
+  /* ======================================================================
+     2 · TYPOGRAPHY
+     ====================================================================== */
+
+  /* -- Families, by role -- */
+  --bm-font-he-heading:"Rubik","Heebo",sans-serif;   /* Hebrew headings */
+  --bm-font-he-body:"Heebo",sans-serif;              /* Hebrew body */
+  --bm-font-display:"Archivo Black",sans-serif;      /* technological Latin: BRAND / BY / MORIYA, chapter numerals (D3) */
+  --bm-font-ui:"Jost",sans-serif;                    /* small Latin UI text */
+  --bm-font-hand:"Gveret Levin","Rubik",sans-serif;  /* handwritten annotations only */
+  --bm-font-emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  /* DM Serif Display was removed (decision D3, done in stage C): the chapter numerals (.bl-num)
+     now use --bm-font-display, and index.html no longer loads DM Serif. */
+
+  /* -- Weights. Only weights that are actually loaded (one Google Fonts request):
+        Rubik 400 / 600 / 700 / 800 · Heebo 400 / 500 / 700 / 900 · Jost 400 / 500 / 600
+        Archivo Black and Gveret Levin have a single weight (400). -- */
+  --bm-fw-regular:400;               /* Heebo, Jost */
+  --bm-fw-medium:500;                /* Heebo, Jost */
+  --bm-fw-semibold:600;              /* Rubik, Jost */
+  --bm-fw-bold:700;                  /* Rubik, Heebo */
+  --bm-fw-extrabold:800;             /* Rubik only */
+  --bm-fw-black:900;                 /* Heebo only. Used as the Hebrew fallback of Jost 900 (.bts-top numerals) */
+
+  /* -- Size scale (rem, 1rem = 16px) -- */
+  --bm-fs-2xs:.6875rem;   /* 11px · minimum allowed */
+  --bm-fs-xs:.8125rem;    /* 13px */
+  --bm-fs-sm:.9375rem;    /* 15px */
+  --bm-fs-md:1rem;        /* 16px · body (matches the site) */
+  --bm-fs-lg:1.25rem;     /* 20px */
+  --bm-fs-xl:1.5rem;      /* 24px */
+  --bm-fs-2xl:2rem;       /* 32px */
+  --bm-fs-3xl:2.75rem;    /* 44px */
+  --bm-fs-4xl:4rem;       /* 64px */
+
+  /* -- Fluid heading sizes (as used today) -- */
+  --bm-fs-h1:clamp(2.4rem,6vw,4rem);
+  --bm-fs-h2:clamp(1.9rem,4.6vw,2.8rem);
+  --bm-fs-h3:clamp(1.35rem,2.7vw,2.1rem);
+  --bm-fs-lead:clamp(1.05rem,1.6vw,1.25rem);
+
+  /* -- Line height -- */
+  --bm-lh-tight:1.1;
+  --bm-lh-snug:1.25;
+  --bm-lh-normal:1.5;
+  --bm-lh-body:1.7;
+  --bm-lh-editorial:1.85;
+
+  /* -- Letter spacing -- */
+  --bm-ls-tight:-.02em;
+  --bm-ls-normal:0;
+  --bm-ls-wide:.06em;
+  --bm-ls-caps:.16em;
+  --bm-ls-caps-wide:.3em;
+
+  /* ======================================================================
+     3 · SPACING  (4px scale)
+     ====================================================================== */
+  --bm-space-0:0;
+  --bm-space-1:4px;
+  --bm-space-2:8px;
+  --bm-space-3:12px;
+  --bm-space-4:16px;
+  --bm-space-5:24px;
+  --bm-space-6:32px;
+  --bm-space-7:48px;
+  --bm-space-8:64px;
+  --bm-space-9:96px;
+
+  /* -- Layout rhythm -- */
+  --bm-gutter:clamp(16px,4vw,40px);
+  --bm-gap-cards:clamp(8px,1.2vw,22px);        /* gap between section cards (= --rd-gap) */
+  --bm-section-y:clamp(56px,8vw,96px);
+  --bm-container-narrow:880px;
+  --bm-container:1180px;
+  --bm-container-wide:1240px;
+  --bm-tap-min:44px;                           /* minimum touch target */
+
+  /* ======================================================================
+     4 · RADIUS  (6 / 12 / 20 / 30: the values the site actually uses)
+     ====================================================================== */
+  --bm-radius-xs:6px;
+  --bm-radius-sm:12px;
+  --bm-radius-md:20px;                         /* maps the site's 16 / 18 / 20 */
+  --bm-radius-lg:30px;                         /* maps the site's 30 / 34 */
+  --bm-radius-section:clamp(26px,3.4vw,40px);  /* big rounded section cards (= --rd-r) */
+  --bm-radius-pill:999px;
+  --bm-radius-round:50%;
+  --bm-radius-app-icon:.32em;                  /* the service chips: app-icon shape, intentional */
+
+  /* ======================================================================
+     5 · SHADOW / ELEVATION
+     ====================================================================== */
+  --bm-shadow-md:0 16px 36px -20px rgba(var(--bm-rgb-charcoal),.45);
+  --bm-shadow-lg:0 30px 60px -34px rgba(var(--bm-rgb-charcoal),.45);   /* = --rd-shadow */
+  --bm-shadow-glow:0 14px 26px -14px rgba(var(--bm-rgb-burgundy),.75);
+  --bm-shadow-glow-lg:0 22px 38px -16px rgba(var(--bm-rgb-burgundy),.8);
+  --bm-highlight:inset 0 1px 0 var(--bm-white-35);
+  --bm-highlight-strong:inset 0 1px 0 #fff;
+
+  /* -- Soft black shadow behind text/headings (use with `filter:`, not text-shadow) -- */
+  --bm-drop-title:drop-shadow(0 4px 8px rgba(var(--bm-rgb-black),.24));
+  --bm-drop-title-on-dark:drop-shadow(0 4px 12px rgba(var(--bm-rgb-black),.4)) drop-shadow(0 1px 2px rgba(var(--bm-rgb-black),.25));
+
+  /* ======================================================================
+     6 · GLASS UI  (iOS-style)
+     ====================================================================== */
+  --bm-blur-sm:10px;
+  --bm-blur-md:18px;
+  --bm-blur-lg:22px;
+  --bm-saturate:1.5;
+  --bm-glass-filter:blur(var(--bm-blur-md)) saturate(var(--bm-saturate));
+  --bm-glass-filter-nav:blur(var(--bm-blur-lg)) saturate(1.7);
+
+  /* cream glass (menu bar, panels on cream) */
+  --bm-glass-cream:rgba(var(--bm-rgb-cream),.62);
+  --bm-glass-cream-strong:rgba(var(--bm-rgb-cream),.88);
+  --bm-glass-cream-border:var(--bm-white-85);
+  /* white glass (panels over photos) */
+  --bm-glass-white:var(--bm-white-62);
+  --bm-glass-white-border:var(--bm-white-85);
+  /* burgundy glass (hover chips, bars on cream) */
+  --bm-glass-wine:linear-gradient(135deg,rgba(var(--bm-rgb-burgundy),.9) 0%,rgba(var(--bm-rgb-burgundy-700),.92) 55%,rgba(var(--bm-rgb-burgundy-900),.94) 100%);
+  --bm-glass-wine-border:var(--bm-white-35);
+  /* glass on dark */
+  --bm-glass-on-dark:var(--bm-white-08);
+  --bm-glass-on-dark-border:var(--bm-white-18);
+
+  /* ======================================================================
+     7 · GRADIENTS
+     ====================================================================== */
+  /* ONE Wine gradient for the whole site (decision 2026-12-05, supersedes D2 for the site):
+     --bm-gradient-wine  135deg, 3 stops (burgundy, burgundy-700 at 55%, burgundy-900). Every dark surface,
+                         bar, card and gradient heading uses exactly this. No other angles, colors or stops,
+                         no champagne / rose / sky glows on top. Cream (--bm-bg-base) is the dominant background.
+     Allowed besides it: pure functional gradients (edge-fade masks, text-legibility scrims, white gloss
+     highlights, soft object shadows) and the object illustrations (blue folders, chrome, stickers).
+     --bm-gradient-wine-silk stays only as an alias, so old references keep working.
+     The Brand Kit mirror --bbm-gradient-wine-silk (posts, stories) is unchanged: it is a kit decision. */
+  --bm-gradient-wine:linear-gradient(135deg,var(--bbm-burgundy) 0%,var(--bbm-burgundy-700) 55%,var(--bbm-burgundy-900) 100%);
+  --bm-gradient-wine-silk:var(--bm-gradient-wine);                 /* alias, see above */
+  --bm-gradient-wine-text:var(--bm-gradient-wine);                 /* gradient headings on cream */
+  --bm-gradient-cream-text:linear-gradient(var(--bm-surface-page),var(--bm-surface-page));   /* headings on Wine: solid cream (a one-color gradient only so background-clip:text works) */
+  --bm-gradient-paper:linear-gradient(165deg,var(--bm-surface-paper) 0%,var(--bm-surface-soft) 100%);
+  --bm-gradient-chrome:linear-gradient(135deg,#fff 0%,#d8dce2 26%,#fff 46%,#b7bcc6 72%,#f5f6f8 100%);
+  /* blue folders (signature): the two SVG gradients, both vertical */
+  --bm-gradient-folder-front:linear-gradient(180deg,var(--bm-folder-blue-1),var(--bm-folder-blue-2));
+  --bm-gradient-folder-back:linear-gradient(180deg,var(--bm-folder-blue-3),var(--bm-folder-blue-4));
+
+  /* ======================================================================
+     8 · MOTION
+     ====================================================================== */
+  --bm-ease-standard:cubic-bezier(.2,.85,.2,1);       /* the default for almost everything */
+  --bm-ease-spring:cubic-bezier(.34,1.56,.64,1);      /* pop / overshoot */
+  --bm-ease-inout:cubic-bezier(.6,0,.15,1);           /* long, calm moves */
+  --bm-ease-linear:linear;
+
+  --bm-dur-fast:250ms;                                /* hover, small state changes */
+  --bm-dur-base:350ms;                                /* the default (maps 300 / 350 / 400) */
+  --bm-dur-slow:500ms;                                /* entrances */
+  --bm-dur-slower:800ms;                              /* large reveals */
+  --bm-dur-ambient:6s;                                /* floating / swinging loops */
+  --bm-stagger:90ms;
+
+  --bm-transition-fast:var(--bm-dur-fast) var(--bm-ease-standard);
+  --bm-transition-base:var(--bm-dur-base) var(--bm-ease-standard);
+  --bm-transition-slow:var(--bm-dur-slow) var(--bm-ease-standard);
+
+  /* ======================================================================
+     9 · BREAKPOINTS  (reference values: not usable inside @media)
+        sm 480  : phone
+        md 768  : tablet
+        lg 900  : the site's main layout switch (most common @media today)
+        xl 1100 : wide desktop
+        pointer queries: (hover:hover) for hover effects, (pointer:coarse) for touch
+     ====================================================================== */
+  --bm-bp-sm:480px;
+  --bm-bp-md:768px;
+  --bm-bp-lg:900px;
+  --bm-bp-xl:1100px;
+
+  /* ======================================================================
+     10 · Z-INDEX
+     ====================================================================== */
+  --bm-z-behind:-1;
+  --bm-z-base:1;
+  --bm-z-raised:5;
+  --bm-z-nav:90;
+  --bm-z-float:500;          /* floating buttons (WhatsApp) */
+  --bm-z-modal:9990;         /* service windows, lightbox */
+  --bm-z-grain:9998;         /* film-grain overlay */
+  --bm-z-progress:10000;     /* scroll progress bar */
+  --bm-z-cursor:10001;       /* custom cursor, always on top */
+
+  /* ======================================================================
+     11 · BUTTONS  (approved 2026-12-05 · Soft UI / Neumorphism x iOS capsule)
+        Component classes live in design-buttons.css (.bm-btn, .bm-round,
+        .bm-seg, .bm-pill, .bm-link). Not yet adopted by index.html.
+        Depth recipe, bottom to top: outer shadow -> 1px ring -> base fill
+        -> gloss (::before) -> inset highlight / shade -> label -> arrow chip.
+        sh-* tokens are complete box-shadow stacks. Naming: wine / soft /
+        pearl / glass = the button body; chip-* = the round arrow chip.
+     ====================================================================== */
+  /* sizes: the arrow chip is always (height - 2 x inset), so it scales with the button */
+  --bm-btn-h-lg:64px;
+  --bm-btn-h-md:56px;
+  --bm-btn-h-sm:44px;                                 /* = --bm-tap-min, never smaller */
+  --bm-btn-inset:.11;                                 /* chip inset, as a fraction of button height */
+  --bm-btn-pad:.5;                                    /* start padding, as a fraction of height */
+  --bm-btn-icon:44%;                                  /* arrow size inside the chip */
+
+  /* press physics */
+  --bm-btn-lift:-2px;                                 /* hover (pointer devices only) */
+  --bm-btn-sink:2px;                                  /* pressed */
+  --bm-btn-press-scale:.985;
+  --bm-btn-arrow-shift:-3px;                          /* arrow nudges forward (left in RTL) on hover */
+  --bm-btn-dur-press:90ms;
+  --bm-btn-dur-release:420ms;                         /* spring back */
+
+  /* fills */
+  --bm-btn-fill-wine:linear-gradient(180deg,var(--bbm-burgundy) 0%,var(--bbm-burgundy-700) 100%);
+  --bm-btn-fill-pearl:linear-gradient(180deg,var(--bm-surface-white) 0%,var(--bbm-pearl) 100%);
+  --bm-btn-fill-pearl-pressed:linear-gradient(180deg,var(--bbm-pearl),var(--bm-surface-paper));
+  --bm-btn-fill-soft:linear-gradient(180deg,var(--bm-surface-white) 0%,var(--bm-surface-page) 55%,var(--bm-surface-paper) 100%);
+  --bm-btn-fill-soft-pressed:linear-gradient(180deg,var(--bm-surface-paper),var(--bm-surface-page));
+  --bm-btn-fill-glass:linear-gradient(180deg,rgba(var(--bm-rgb-white),.2),rgba(var(--bm-rgb-white),.06));
+  --bm-btn-fill-glass-pressed:linear-gradient(180deg,rgba(var(--bm-rgb-white),.06),rgba(var(--bm-rgb-white),.14));
+  --bm-btn-gloss:linear-gradient(180deg,rgba(var(--bm-rgb-white),.34),rgba(var(--bm-rgb-white),0));
+  --bm-btn-gloss-strong:linear-gradient(180deg,rgba(var(--bm-rgb-white),.85),rgba(var(--bm-rgb-white),0));
+  --bm-btn-gloss-glass:linear-gradient(180deg,rgba(var(--bm-rgb-white),.22),rgba(var(--bm-rgb-white),0));
+
+  /* focus ring (keyboard only) */
+  --bm-btn-focus:3px solid rgba(var(--bm-rgb-burgundy),.5);
+  --bm-btn-focus-dark:3px solid var(--bbm-champagne);
+
+  /* shadow stacks: wine capsule (primary on light) */
+  --bm-btn-sh-wine:0 0 0 1px rgba(var(--bm-rgb-burgundy-900),.55),inset 0 1px 0 rgba(var(--bm-rgb-white),.4),inset 0 -10px 16px -10px rgba(var(--bm-rgb-black),.5),inset 0 0 0 3px rgba(var(--bm-rgb-white),.04),0 18px 28px -14px rgba(var(--bm-rgb-burgundy),.8),0 4px 8px -3px rgba(var(--bm-rgb-burgundy-900),.4);
+  --bm-btn-sh-wine-hover:0 0 0 1px rgba(var(--bm-rgb-burgundy-900),.55),inset 0 1px 0 rgba(var(--bm-rgb-white),.45),inset 0 -10px 16px -10px rgba(var(--bm-rgb-black),.5),inset 0 0 0 3px rgba(var(--bm-rgb-white),.05),0 26px 36px -14px rgba(var(--bm-rgb-burgundy),.85),0 6px 10px -3px rgba(var(--bm-rgb-burgundy-900),.4);
+  --bm-btn-sh-wine-pressed:0 0 0 1px rgba(var(--bm-rgb-burgundy-900),.7),inset 0 3px 9px rgba(var(--bm-rgb-black),.55),inset 0 -1px 0 rgba(var(--bm-rgb-white),.14),0 2px 4px -1px rgba(var(--bm-rgb-burgundy),.6);
+  /* soft raised capsule (secondary on light, round, pill) */
+  --bm-btn-sh-soft:0 0 0 1px rgba(var(--bm-rgb-charcoal),.08),inset 0 1px 0 var(--bm-surface-white),inset 0 -3px 5px rgba(var(--bm-rgb-charcoal),.07),-4px -4px 10px rgba(var(--bm-rgb-white),.95),0 16px 24px -14px rgba(var(--bm-rgb-charcoal),.42),0 3px 6px -2px rgba(var(--bm-rgb-charcoal),.12);
+  --bm-btn-sh-soft-hover:0 0 0 1px rgba(var(--bm-rgb-charcoal),.08),inset 0 1px 0 var(--bm-surface-white),inset 0 -3px 5px rgba(var(--bm-rgb-charcoal),.07),-5px -5px 12px rgba(var(--bm-rgb-white),1),0 24px 32px -14px rgba(var(--bm-rgb-charcoal),.45),0 4px 8px -2px rgba(var(--bm-rgb-charcoal),.12);
+  --bm-btn-sh-soft-pressed:0 0 0 1px rgba(var(--bm-rgb-charcoal),.1),inset 0 4px 9px rgba(var(--bm-rgb-charcoal),.26),inset 0 -1px 0 rgba(var(--bm-rgb-white),.9),0 1px 0 rgba(var(--bm-rgb-white),.9);
+  /* pearl capsule (primary on burgundy) */
+  --bm-btn-sh-pearl:0 0 0 1px rgba(var(--bm-rgb-white),.5),inset 0 1px 0 var(--bm-surface-white),inset 0 -4px 7px rgba(var(--bm-rgb-burgundy),.14),0 20px 30px -14px rgba(var(--bm-rgb-black),.65),0 4px 8px -3px rgba(var(--bm-rgb-black),.35);
+  --bm-btn-sh-pearl-pressed:0 0 0 1px rgba(var(--bm-rgb-white),.5),inset 0 4px 9px rgba(var(--bm-rgb-burgundy),.3),inset 0 -1px 0 var(--bm-surface-white),0 2px 4px -1px rgba(var(--bm-rgb-black),.5);
+  /* glass capsule (secondary on burgundy; needs --bm-glass-filter) */
+  --bm-btn-sh-glass:0 0 0 1px rgba(var(--bm-rgb-white),.26),inset 0 1px 0 rgba(var(--bm-rgb-white),.45),inset 0 -10px 16px -10px rgba(var(--bm-rgb-black),.4),0 18px 28px -14px rgba(var(--bm-rgb-black),.6);
+  --bm-btn-sh-glass-pressed:0 0 0 1px rgba(var(--bm-rgb-white),.22),inset 0 4px 10px rgba(var(--bm-rgb-black),.5),inset 0 -1px 0 rgba(var(--bm-rgb-white),.25),0 2px 4px -1px rgba(var(--bm-rgb-black),.5);
+  /* arrow chips */
+  --bm-btn-sh-chip-pearl:inset 0 1px 0 var(--bm-surface-white),inset 0 -3px 5px rgba(var(--bm-rgb-burgundy),.16),0 5px 9px -3px rgba(var(--bm-rgb-black),.55),0 0 0 1px rgba(var(--bm-rgb-burgundy-900),.25);       /* pearl chip on a wine capsule */
+  --bm-btn-sh-chip-wine:inset 0 1px 0 rgba(var(--bm-rgb-white),.38),inset 0 -4px 6px -3px rgba(var(--bm-rgb-black),.45),0 6px 10px -4px rgba(var(--bm-rgb-burgundy),.8);                                   /* wine chip on a soft capsule */
+  --bm-btn-sh-chip-wine-dark:inset 0 1px 0 rgba(var(--bm-rgb-white),.38),inset 0 -4px 6px -3px rgba(var(--bm-rgb-black),.5),0 6px 10px -4px rgba(var(--bm-rgb-black),.7);                                    /* wine chip on a pearl capsule */
+  --bm-btn-sh-chip-pearl-dark:inset 0 1px 0 var(--bm-surface-white),inset 0 -3px 5px rgba(var(--bm-rgb-burgundy),.18),0 6px 10px -4px rgba(var(--bm-rgb-black),.6);                                          /* pearl chip on a glass capsule */
+  /* selection: segmented control + filter pills */
+  --bm-btn-sh-thumb:0 0 0 1px rgba(var(--bm-rgb-charcoal),.1),inset 0 0 0 3px rgba(var(--bm-rgb-white),.7),inset 0 0 0 4px rgba(var(--bm-rgb-charcoal),.07),inset 0 -3px 6px rgba(var(--bm-rgb-charcoal),.06),0 -2px 10px -2px rgba(var(--bm-rgb-rose),.55),0 10px 16px -10px rgba(var(--bm-rgb-charcoal),.4);
+  --bm-btn-sh-thumb-dark:0 0 0 1px rgba(var(--bm-rgb-white),.5),inset 0 1px 0 var(--bm-surface-white),inset 0 -4px 7px rgba(var(--bm-rgb-burgundy),.14),0 -2px 12px -2px rgba(var(--bm-rgb-champagne),.6),0 12px 18px -10px rgba(var(--bm-rgb-black),.6);
+  --bm-btn-sh-track:0 0 0 1px rgba(var(--bm-rgb-charcoal),.07),inset 0 1px 0 var(--bm-surface-white),-4px -4px 10px rgba(var(--bm-rgb-white),.9),0 18px 28px -16px rgba(var(--bm-rgb-charcoal),.45),0 3px 6px -2px rgba(var(--bm-rgb-charcoal),.1);
+  --bm-btn-sh-track-dark:0 0 0 1px rgba(var(--bm-rgb-white),.24),inset 0 1px 0 rgba(var(--bm-rgb-white),.42),0 18px 28px -16px rgba(var(--bm-rgb-black),.6);
+  --bm-btn-sh-well:inset 0 3px 8px rgba(var(--bm-rgb-charcoal),.18),inset 0 -1px 0 rgba(var(--bm-rgb-white),.95),0 1px 0 rgba(var(--bm-rgb-white),.85);
+  --bm-btn-sh-well-dark:inset 0 3px 9px rgba(var(--bm-rgb-black),.5),inset 0 -1px 0 rgba(var(--bm-rgb-white),.16),0 0 0 1px rgba(var(--bm-rgb-white),.1);
+  --bm-btn-sh-selected:0 0 0 1px rgba(var(--bm-rgb-burgundy),.28),inset 0 3px 8px rgba(var(--bm-rgb-burgundy),.22),inset 0 -1px 0 rgba(var(--bm-rgb-white),.9);
+  --bm-btn-sh-selected-dark:0 0 0 1px rgba(var(--bm-rgb-white),.5),inset 0 3px 8px rgba(var(--bm-rgb-burgundy),.28),inset 0 -1px 0 var(--bm-surface-white);
+
+  /* ======================================================================
+     11b · LENS  (approved 2026-12-05 · Liquid Glass capsule, replaces the chip capsule of section 11)
+        One capsule, no chip: label + arrow in the same glass. Two skins, chosen by the surface:
+        cream surface (default) = Wine-tinted glass · Wine surface (.on-dark) = light glass.
+        p-* = primary, s-* = secondary. The .on-dark override block sits right after :root.
+        Rim = 1.5px masked gradient bright at two opposite corners (rim1, rim2), clear between (rim0).
+        lit = top inner light, litb = bottom inner light, glow = inner-bottom white (alpha),
+        crest = soft top highlight, sweep = the band that crosses on hover, press = inner shade when pressed.
+     ====================================================================== */
+  --bm-lens-h-lg:64px;
+  --bm-lens-h-md:56px;
+  --bm-lens-h-sm:44px;
+  --bm-lens-pad:26px;                                  /* inline padding, md */
+  --bm-lens-pad-lg:32px;
+  --bm-lens-pad-sm:20px;
+  --bm-lens-gap:12px;
+  --bm-lens-icon:18px;
+  --bm-lens-icon-sm:15px;
+  --bm-lens-blur:blur(8px) saturate(1.8) brightness(1.06);
+  --bm-lens-blur-hover:blur(12px) saturate(2.1) brightness(1.12);
+  --bm-lens-blur-press:blur(18px) saturate(1.5) brightness(.93);
+  --bm-lens-ease:cubic-bezier(.2,.9,.25,1.2);
+  --bm-lens-scale-hover:1.035;
+  --bm-lens-scale-press:.962,.92;                      /* x,y: pushed in and flatter */
+  /* cream surface · Wine-tinted glass */
+  --bm-lens-p-fill:linear-gradient(180deg,rgba(var(--bm-rgb-burgundy),.82),rgba(var(--bm-rgb-burgundy),.95));
+  --bm-lens-p-ink:var(--bbm-pearl);
+  --bm-lens-p-rim1:rgba(var(--bm-rgb-white),.9);--bm-lens-p-rim0:rgba(var(--bm-rgb-white),.08);--bm-lens-p-rim2:rgba(var(--bm-rgb-white),.5);
+  --bm-lens-p-lit:rgba(var(--bm-rgb-white),.55);--bm-lens-p-litb:rgba(var(--bm-rgb-white),.16);--bm-lens-p-glow:.18;
+  --bm-lens-p-crest:rgba(var(--bm-rgb-white),.5);--bm-lens-p-sweep:rgba(var(--bm-rgb-white),.55);--bm-lens-p-press:rgba(var(--bm-rgb-burgundy-900),.45);
+  --bm-lens-s-fill:rgba(var(--bm-rgb-burgundy),.09);
+  --bm-lens-s-ink:var(--bbm-burgundy);
+  --bm-lens-s-rim1:rgba(var(--bm-rgb-burgundy),.6);--bm-lens-s-rim0:rgba(var(--bm-rgb-burgundy),.12);--bm-lens-s-rim2:rgba(var(--bm-rgb-burgundy),.45);
+  --bm-lens-s-lit:rgba(var(--bm-rgb-white),.95);--bm-lens-s-litb:rgba(var(--bm-rgb-burgundy),.12);--bm-lens-s-glow:0;
+  --bm-lens-s-crest:rgba(var(--bm-rgb-white),.9);--bm-lens-s-sweep:rgba(var(--bm-rgb-burgundy),.16);--bm-lens-s-press:rgba(var(--bm-rgb-burgundy),.3);
+  --bm-lens-shd:rgba(var(--bm-rgb-burgundy),.6);
+  --bm-lens-ring:var(--bbm-burgundy);
+}
+/* Wine surface (.on-dark) · light glass. Same variable names, different values. */
+.on-dark{
+  --bm-lens-p-fill:rgba(var(--bm-rgb-cream),.8);
+  --bm-lens-p-ink:var(--bbm-burgundy);                 /* burgundy text on the light glass */
+  --bm-lens-p-rim1:rgba(var(--bm-rgb-white),.98);--bm-lens-p-rim0:rgba(var(--bm-rgb-white),.12);--bm-lens-p-rim2:rgba(var(--bm-rgb-white),.75);
+  --bm-lens-p-lit:rgba(var(--bm-rgb-white),.85);--bm-lens-p-litb:rgba(var(--bm-rgb-white),.3);--bm-lens-p-glow:.5;
+  --bm-lens-p-crest:rgba(var(--bm-rgb-white),.6);--bm-lens-p-sweep:rgba(var(--bm-rgb-white),.6);--bm-lens-p-press:rgba(var(--bm-rgb-black),.3);
+  --bm-lens-s-fill:rgba(var(--bm-rgb-cream),.1);
+  --bm-lens-s-ink:var(--bbm-pearl);
+  --bm-lens-s-rim1:rgba(var(--bm-rgb-white),.9);--bm-lens-s-rim0:rgba(var(--bm-rgb-white),.1);--bm-lens-s-rim2:rgba(var(--bm-rgb-white),.6);
+  --bm-lens-s-lit:rgba(var(--bm-rgb-white),.7);--bm-lens-s-litb:rgba(var(--bm-rgb-white),.18);--bm-lens-s-glow:.12;
+  --bm-lens-s-crest:rgba(var(--bm-rgb-white),.6);--bm-lens-s-sweep:rgba(var(--bm-rgb-white),.6);--bm-lens-s-press:rgba(var(--bm-rgb-black),.3);
+  --bm-lens-shd:rgba(var(--bm-rgb-black),.55);
+  --bm-lens-ring:var(--bbm-champagne);
+}
+:root{
+
+  /* ======================================================================
+     12 · BACKGROUNDS  (PROPOSED 2026-12-05 · pending her approval of the final preview)
+        One uniform light-cream page background. No large burgundy or dark
+        bands, no alternating section colors. Separation between areas comes
+        from space, hairlines and a few ellipses (design-surfaces.css).
+        Ellipses are cream / pearl / glass / soft-shadow only. No burgundy.
+     ====================================================================== */
+  --bm-bg-base:var(--bm-surface-page);                /* the single page background */
+  --bm-oval-fill-cream:linear-gradient(180deg,var(--bm-surface-white) 0%,var(--bm-surface-soft) 100%);
+  --bm-oval-fill-glass:linear-gradient(180deg,rgba(var(--bm-rgb-white),.7),rgba(var(--bm-rgb-white),.3));
+  --bm-oval-fill-mist:radial-gradient(closest-side,rgba(var(--bm-rgb-champagne),.3),rgba(var(--bm-rgb-rose),.12) 55%,rgba(var(--bm-rgb-pearl),0));
+  --bm-oval-fill-well:linear-gradient(180deg,rgba(var(--bm-rgb-charcoal),.05),rgba(var(--bm-rgb-white),.5));
+  --bm-oval-sh-raised:0 0 0 1px rgba(var(--bm-rgb-charcoal),.05),inset 0 1px 0 var(--bm-surface-white),inset 0 -22px 44px -28px rgba(var(--bm-rgb-charcoal),.1),0 46px 80px -50px rgba(var(--bm-rgb-charcoal),.4),0 12px 26px -16px rgba(var(--bm-rgb-charcoal),.14);
+  --bm-oval-sh-glass:0 0 0 1px rgba(var(--bm-rgb-white),.8),inset 0 1px 0 rgba(var(--bm-rgb-white),.95),inset 0 -18px 36px -24px rgba(var(--bm-rgb-charcoal),.08),0 34px 64px -40px rgba(var(--bm-rgb-charcoal),.38);
+  --bm-oval-sh-well:0 0 0 1px rgba(var(--bm-rgb-charcoal),.05),inset 0 14px 34px -16px rgba(var(--bm-rgb-charcoal),.16),inset 0 -1px 0 rgba(var(--bm-rgb-white),.95),0 1px 0 rgba(var(--bm-rgb-white),.9);
+}

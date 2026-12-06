@@ -1,0 +1,193 @@
+/* ==========================================================================
+   BRAND BY MORIYA · Button system
+   v1  2026-12-05  Soft UI / Neumorphism x iOS capsule (chip capsule)
+   v2  2026-12-05  LENS: Liquid Glass capsule for actions, round buttons, the FAB and the link chip
+                   (approved after the _button-lens.html preview). Seg, pill and dots keep the v1 look.
+   Requires design-tokens.css (section 11 sizes/motion, section 11b LENS skins). Linked from index.html after design-tokens.css.
+
+   Families
+     .bm-btn            action capsule      --primary | --secondary   size --lg | (md) | --sm   --plain   --wide
+     .bm-round          round icon button   prev / next / play / social logo
+     .bm-seg            segmented control   --nav (raised) | --select (recessed well), with .bm-seg__thumb
+     .bm-pill           multi-select filter chip, state in aria-pressed
+     .bm-link           text link with a mini arrow chip
+     .bm-dots           pager dots
+     .bm-fab            floating button
+   Surface: put .on-dark on a burgundy / wine-gradient ancestor. Default is light (cream).
+   Cream surface = Wine-tinted glass. Wine surface = light glass. The skin comes from the --bm-lens-* tokens,
+   which .on-dark re-maps, so the components below have no per-surface rules.
+   Markup (RTL, the arrow sits at the physical left, inside the same capsule):
+     <a class="bm-btn bm-btn--primary" href="#">בואו נדבר<span class="bm-btn__chip"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+   The .bm-btn__chip wrapper is kept as a markup hook (JS and layout rules); in Lens it has no body, it only holds the icon.
+   ========================================================================== */
+
+.bm-btn,.bm-round,.bm-pill,.bm-seg__item,.bm-link,.bm-fab{-webkit-tap-highlight-color:transparent}
+
+/* ---------- 0 · LENS BASE (shared by .bm-btn, .bm-round, .bm-fab) ----------
+   Variables set per variant:  --fill --ink --r1 --r0 --r2 --lit --litb --glow --crest --sweep --press  (from --bm-lens-p-* / --bm-lens-s-*) */
+.bm-btn,.bm-round,.bm-fab{
+  --fill:var(--bm-lens-s-fill);--ink:var(--bm-lens-s-ink);--r1:var(--bm-lens-s-rim1);--r0:var(--bm-lens-s-rim0);--r2:var(--bm-lens-s-rim2);
+  --lit:var(--bm-lens-s-lit);--litb:var(--bm-lens-s-litb);--glow:var(--bm-lens-s-glow);--crest:var(--bm-lens-s-crest);--sweep:var(--bm-lens-s-sweep);--press:var(--bm-lens-s-press);
+  position:relative;isolation:isolate;border:0;cursor:pointer;text-decoration:none;color:var(--ink);background:var(--fill);
+  -webkit-backdrop-filter:var(--bm-lens-blur);backdrop-filter:var(--bm-lens-blur);
+  box-shadow:0 22px 34px -20px var(--bm-lens-shd),0 3px 8px -2px rgba(var(--bm-rgb-black),.2),
+    inset 0 1px 1px var(--lit),inset 0 -1px 1px var(--litb),inset 0 -16px 22px -16px rgba(var(--bm-rgb-white),var(--glow));
+  transition:transform .55s var(--bm-lens-ease),box-shadow var(--bm-dur-base) var(--bm-ease-standard),-webkit-backdrop-filter var(--bm-dur-base),backdrop-filter var(--bm-dur-base),opacity var(--bm-dur-base)}
+.bm-btn--primary{--fill:var(--bm-lens-p-fill);--ink:var(--bm-lens-p-ink);--r1:var(--bm-lens-p-rim1);--r0:var(--bm-lens-p-rim0);--r2:var(--bm-lens-p-rim2);
+  --lit:var(--bm-lens-p-lit);--litb:var(--bm-lens-p-litb);--glow:var(--bm-lens-p-glow);--crest:var(--bm-lens-p-crest);--sweep:var(--bm-lens-p-sweep);--press:var(--bm-lens-p-press)}
+/* rim: 1.5px frame, bright at two opposite corners, almost clear between (edge reflection) */
+.bm-btn::before,.bm-round::before,.bm-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,var(--r1) 0%,var(--r0) 28%,var(--r0) 62%,var(--r2) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* crest (soft light on top) + sweep band, parked off to the side until hover. Sits under the label (z -1 inside the isolated button) */
+.bm-btn::after,.bm-fab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(90% 130% at 28% -12%,var(--crest),rgba(var(--bm-rgb-white),0) 58%),linear-gradient(105deg,transparent 36%,var(--sweep) 50%,transparent 64%);
+  background-size:100% 100%,260% 100%;background-position:0 0,130% 0;background-repeat:no-repeat;
+  transition:background-position 1s cubic-bezier(.2,.8,.2,1),opacity var(--bm-dur-fast)}
+/* hover (pointer devices only): grows a little, light crosses the glass, label and arrow lean forward */
+@media(hover:hover){
+  .bm-btn:hover:not([aria-disabled=true]),.bm-round:hover:not([aria-disabled=true]),.bm-fab:hover{transform:scale(var(--bm-lens-scale-hover));
+    -webkit-backdrop-filter:var(--bm-lens-blur-hover);backdrop-filter:var(--bm-lens-blur-hover);
+    box-shadow:0 28px 40px -20px var(--bm-lens-shd),0 4px 10px -2px rgba(var(--bm-rgb-black),.2),inset 0 1px 1px var(--lit),inset 0 -1px 1px var(--litb),inset 0 -18px 24px -16px rgba(var(--bm-rgb-white),calc(var(--glow) + .15))}
+  .bm-btn:hover:not([aria-disabled=true])::after,.bm-fab:hover::after{background-position:0 0,-40% 0}
+  .bm-round:hover:not([aria-disabled=true]){background-position:0 0,-40% 0}
+  .bm-btn:hover:not([aria-disabled=true]) .bm-btn__chip svg:not(.is-solid){transform:translateX(var(--bm-btn-arrow-shift))}
+}
+.bm-btn.is-hover{transform:scale(var(--bm-lens-scale-hover));-webkit-backdrop-filter:var(--bm-lens-blur-hover);backdrop-filter:var(--bm-lens-blur-hover);
+  box-shadow:0 28px 40px -20px var(--bm-lens-shd),0 4px 10px -2px rgba(var(--bm-rgb-black),.2),inset 0 1px 1px var(--lit),inset 0 -1px 1px var(--litb),inset 0 -18px 24px -16px rgba(var(--bm-rgb-white),calc(var(--glow) + .15))}
+.bm-btn.is-hover::after{background-position:0 0,-40% 0}
+.bm-btn.is-hover .bm-btn__chip svg:not(.is-solid){transform:translateX(var(--bm-btn-arrow-shift))}
+/* pressed: pushed into the surface, flatter and denser, outer shadow closes, inner shade opens, the light drops */
+.bm-btn:active:not([aria-disabled=true]),.bm-btn.is-pressed,.bm-round:active:not([aria-disabled=true]),.bm-round.is-pressed,.bm-fab:active,.bm-fab.is-pressed{
+  transform:scale(var(--bm-lens-scale-press));-webkit-backdrop-filter:var(--bm-lens-blur-press);backdrop-filter:var(--bm-lens-blur-press);
+  box-shadow:0 5px 9px -6px var(--bm-lens-shd),inset 0 9px 14px -6px var(--press),inset 0 1px 1px var(--lit);transition-duration:.12s}
+.bm-btn:active:not([aria-disabled=true])::after,.bm-btn.is-pressed::after,.bm-fab:active::after,.bm-fab.is-pressed::after{opacity:.25}
+/* focus ring (keyboard): burgundy on cream, champagne on Wine */
+.bm-btn:focus-visible,.bm-btn.is-focus,.bm-round:focus-visible,.bm-fab:focus-visible{outline:3px solid var(--bm-lens-ring);outline-offset:4px}
+/* the floating button crosses cream and Wine sections: a white ring plus a burgundy ring reads on both */
+.bm-fab:focus-visible{outline:none;box-shadow:0 0 0 3px var(--bm-surface-white),0 0 0 6px var(--bbm-burgundy),0 22px 34px -20px var(--bm-lens-shd)}
+.bm-btn:focus,.bm-round:focus,.bm-fab:focus{outline-offset:4px}
+.bm-btn:focus:not(:focus-visible):not(.is-focus),.bm-round:focus:not(:focus-visible),.bm-fab:focus:not(:focus-visible){outline:none}
+.bm-pill:focus-visible,.bm-seg__item:focus-visible,.bm-link:focus-visible{outline:var(--bm-btn-focus);outline-offset:3px}
+.on-dark .bm-pill:focus-visible,.on-dark .bm-seg__item:focus-visible,.on-dark .bm-link:focus-visible{outline:var(--bm-btn-focus-dark);outline-offset:3px}
+/* disabled: dim and flat */
+.bm-btn[aria-disabled=true],.bm-round[aria-disabled=true]{cursor:not-allowed;opacity:.5;filter:saturate(.6);pointer-events:none;box-shadow:0 8px 14px -12px var(--bm-lens-shd),inset 0 1px 1px var(--lit)}
+
+/* ---------- 1 · ACTION CAPSULE ---------- */
+.bm-btn{
+  --h:var(--bm-btn-h-md);--ic:var(--bm-lens-icon);
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--bm-lens-gap);
+  height:var(--h);padding-inline:var(--bm-lens-pad);
+  border-radius:var(--bm-radius-pill);white-space:nowrap;
+  font:600 1rem/1 var(--bm-font-he-body);letter-spacing:.005em;user-select:none}
+.bm-btn--plain{padding-inline:var(--bm-lens-pad)}
+.bm-btn--lg{--h:var(--bm-btn-h-lg);padding-inline:var(--bm-lens-pad-lg);font-size:1.0625rem}
+.bm-btn--sm{--h:var(--bm-btn-h-sm);--ic:var(--bm-lens-icon-sm);padding-inline:var(--bm-lens-pad-sm);font-size:.9375rem;gap:9px}
+/* the chip has no body in Lens: it only carries the icon (and the hover nudge) */
+.bm-btn__chip{flex:none;display:grid;place-items:center;transition:transform .5s var(--bm-lens-ease)}
+.bm-btn__chip svg{width:var(--ic,var(--bm-lens-icon));height:var(--ic,var(--bm-lens-icon));fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--bm-lens-ease)}
+.bm-btn__chip svg.is-solid{fill:currentColor;stroke:none}
+.bm-btn__label{transition:transform .5s var(--bm-lens-ease)}
+@media(hover:hover){.bm-btn:hover:not([aria-disabled=true]) .bm-btn__label{transform:scale(1.045)}}
+.bm-btn.is-hover .bm-btn__label{transform:scale(1.045)}
+.bm-btn:active:not([aria-disabled=true]) .bm-btn__label,.bm-btn.is-pressed .bm-btn__label{transform:scale(.97)}
+
+/* ---------- 2 · ROUND BUTTON ---------- */
+.bm-round{--s:52px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);padding:0;border-radius:var(--bm-radius-round);
+  /* crest + sweep live in the background here (not in ::after), so ::after can be an invisible hit area */
+  background-color:var(--fill);
+  background-image:radial-gradient(90% 130% at 28% -12%,var(--crest),rgba(var(--bm-rgb-white),0) 58%),linear-gradient(105deg,transparent 36%,var(--sweep) 50%,transparent 64%);
+  background-size:100% 100%,260% 100%;background-position:0 0,130% 0;background-repeat:no-repeat;
+  transition:transform .55s var(--bm-lens-ease),box-shadow var(--bm-dur-base) var(--bm-ease-standard),background-position 1s cubic-bezier(.2,.8,.2,1),-webkit-backdrop-filter var(--bm-dur-base),backdrop-filter var(--bm-dur-base),opacity var(--bm-dur-base)}
+/* tap target: a round button smaller than 44px keeps its look but gets an invisible 44px hit area, centered on it */
+.bm-round::after{content:"";position:absolute;inset:min(0px,calc((var(--s) - var(--bm-tap-min)) / 2));border-radius:50%}
+.bm-round--sm{--s:var(--bm-btn-h-sm)}
+.bm-round svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.bm-round--prev svg{transform:scaleX(-1)}
+.bm-round svg.is-solid{fill:currentColor;stroke:none;transform:translateX(1px)}
+.bm-round img{position:relative}
+
+/* pager dots */
+.bm-dots{display:inline-flex;gap:8px;align-items:center;padding:0 6px}
+.bm-dots :is(i,.pdot){width:8px;height:8px;border-radius:var(--bm-radius-round);background:rgba(var(--bm-rgb-charcoal),.2);box-shadow:inset 0 1px 2px rgba(var(--bm-rgb-charcoal),.25);transition:all var(--bm-dur-base) var(--bm-ease-spring)}
+.bm-dots :is(i,.pdot).on{width:22px;border-radius:var(--bm-radius-pill);background:var(--bbm-burgundy);box-shadow:inset 0 1px 0 rgba(var(--bm-rgb-white),.35)}
+.on-dark .bm-dots :is(i,.pdot){background:rgba(var(--bm-rgb-white),.25);box-shadow:none}
+.on-dark .bm-dots :is(i,.pdot).on{background:var(--bbm-pearl)}
+
+/* text link + mini chip (the chip is a small glass disc in the secondary skin) */
+.bm-link{display:inline-flex;align-items:center;gap:10px;min-height:var(--bm-tap-min);padding-inline-start:4px;border:0;background:none;border-radius:var(--bm-radius-pill);cursor:pointer;text-decoration:none;font:700 .95rem/1 var(--bm-font-he-body);color:var(--bbm-burgundy)}
+.bm-link .bm-btn__chip{width:30px;height:30px;border-radius:var(--bm-radius-round);color:var(--bm-lens-s-ink);background:var(--bm-lens-s-fill);
+  box-shadow:0 0 0 1px var(--bm-lens-s-rim1),inset 0 1px 1px var(--bm-lens-s-lit),0 6px 10px -6px var(--bm-lens-shd)}
+.bm-link .bm-btn__chip svg{width:14px;height:14px}
+.bm-link:active .bm-btn__chip{transform:scale(.94,.88)}
+@media(hover:hover){.bm-link:hover .bm-btn__chip svg{transform:translateX(var(--bm-btn-arrow-shift))}}
+.on-dark .bm-link{color:var(--bbm-pearl)}
+
+
+/* ---------- 3 · SEGMENTED CONTROL (navigation / selection) ----------
+   One .bm-seg__thumb slides under the active item. Position it with JS from the active
+   item's offsetLeft / offsetWidth (physical offsets, so it works in RTL). */
+.bm-seg{position:relative;display:inline-flex;align-items:center;max-width:100%;padding:6px;border-radius:var(--bm-radius-pill);isolation:isolate;overflow-x:auto;scrollbar-width:none}
+.bm-seg::-webkit-scrollbar{display:none}
+.bm-seg__thumb{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:inherit;z-index:0;pointer-events:none;background:var(--bm-btn-fill-soft);box-shadow:var(--bm-btn-sh-thumb);transition:transform var(--bm-dur-slow) var(--bm-ease-spring),width var(--bm-dur-slow) var(--bm-ease-spring)}
+.bm-seg__item{position:relative;z-index:1;height:var(--bm-btn-h-sm);padding:0 22px;border:0;background:none;border-radius:var(--bm-radius-pill);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font:600 .9375rem/1 var(--bm-font-he-body);color:var(--bm-text-muted);transition:color var(--bm-dur-fast),transform .2s}
+.bm-seg__item small{font:500 .75rem/1 var(--bm-font-ui);opacity:.65}
+.bm-seg__item[aria-selected=true],.bm-seg__item[aria-current=page]{color:var(--bbm-charcoal)}
+.bm-seg__item:active{transform:scale(.97)}
+.bm-seg--nav{background:linear-gradient(180deg,var(--bm-surface-white),var(--bm-surface-page));box-shadow:var(--bm-btn-sh-track)}
+.bm-seg--select{background:linear-gradient(180deg,rgba(var(--bm-rgb-charcoal),.09),rgba(var(--bm-rgb-charcoal),.035));box-shadow:var(--bm-btn-sh-well)}
+.on-dark .bm-seg__item{color:rgba(var(--bm-rgb-pearl),.72)}
+.on-dark .bm-seg__item[aria-selected=true],.on-dark .bm-seg__item[aria-current=page]{color:var(--bbm-burgundy-900)}
+.on-dark .bm-seg__thumb{background:var(--bm-btn-fill-pearl);box-shadow:var(--bm-btn-sh-thumb-dark)}
+.on-dark .bm-seg--nav{background:var(--bm-btn-fill-glass);-webkit-backdrop-filter:var(--bm-glass-filter);backdrop-filter:var(--bm-glass-filter);box-shadow:var(--bm-btn-sh-track-dark)}
+.on-dark .bm-seg--select{background:rgba(var(--bm-rgb-black),.26);box-shadow:var(--bm-btn-sh-well-dark)}
+
+/* ---------- 4 · FILTER PILL (multi-select) ---------- */
+.bm-pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:9px;height:var(--bm-btn-h-sm);padding:0 20px;border:0;border-radius:var(--bm-radius-pill);cursor:pointer;
+  font:600 .9375rem/1 var(--bm-font-he-body);color:var(--bbm-charcoal);background:var(--bm-btn-fill-soft);box-shadow:var(--bm-btn-sh-soft);
+  transition:transform var(--bm-btn-dur-release) var(--bm-ease-spring),box-shadow var(--bm-dur-base),background var(--bm-dur-base),color var(--bm-dur-base)}
+.bm-pill i{width:8px;height:8px;border-radius:var(--bm-radius-round);background:rgba(var(--bm-rgb-charcoal),.2);box-shadow:inset 0 1px 1px rgba(var(--bm-rgb-charcoal),.3);transition:all var(--bm-dur-base)}
+.bm-pill[aria-pressed=true]{color:var(--bbm-burgundy);transform:translateY(1px);background:linear-gradient(180deg,rgba(var(--bm-rgb-burgundy),.1),rgba(var(--bm-rgb-burgundy),.04));box-shadow:var(--bm-btn-sh-selected)}
+.bm-pill[aria-pressed=true] i{background:var(--bbm-burgundy);box-shadow:0 0 0 3px rgba(var(--bm-rgb-burgundy),.18)}
+.bm-pill:active{transform:translateY(var(--bm-btn-sink)) scale(.98);transition-duration:var(--bm-btn-dur-press)}
+@media(hover:hover){.bm-pill:not([aria-pressed=true]):hover{transform:translateY(var(--bm-btn-lift))}}
+.on-dark .bm-pill{color:var(--bbm-pearl);background:var(--bm-btn-fill-glass);-webkit-backdrop-filter:var(--bm-glass-filter);backdrop-filter:var(--bm-glass-filter);box-shadow:var(--bm-btn-sh-glass)}
+.on-dark .bm-pill i{background:rgba(var(--bm-rgb-white),.3);box-shadow:none}
+.on-dark .bm-pill[aria-pressed=true]{color:var(--bbm-burgundy-900);background:var(--bm-btn-fill-pearl-pressed);box-shadow:var(--bm-btn-sh-selected-dark)}
+.on-dark .bm-pill[aria-pressed=true] i{background:var(--bbm-burgundy);box-shadow:0 0 0 3px rgba(var(--bm-rgb-burgundy),.2)}
+
+/* ---------- 5 · EXTENSIONS ---------- */
+/* arrow that points down (scroll links such as "לצפייה בעבודות", "לשירותים") */
+.bm-btn__chip svg.is-down{transform:rotate(-90deg)}
+@media(hover:hover){.bm-btn:hover:not([aria-disabled=true]) .bm-btn__chip svg.is-down,.bm-link:hover .bm-btn__chip svg.is-down{transform:rotate(-90deg) translateX(var(--bm-btn-arrow-shift))}}
+.bm-btn.is-hover .bm-btn__chip svg.is-down{transform:rotate(-90deg) translateX(var(--bm-btn-arrow-shift))}
+
+/* WIDE: a button whose label is a full sentence (.mini-cta). The label wraps, the arrow keeps its size */
+.bm-btn--wide{height:auto;min-height:var(--h);white-space:normal;text-align:start;max-width:min(100%,440px);padding-block:12px;gap:18px;line-height:1.4}
+.bm-btn--wide .bm-btn__label{text-wrap:balance;padding-block:2px}
+
+/* PILL WITH ICON: service chips (.hz-cap). The icon sits in an app-icon tile (radius .32em) */
+.bm-pill--icon{height:auto;min-height:var(--bm-btn-h-sm);padding:6px 18px 6px 14px}
+.bm-pill__ico{flex:none;display:block;font-size:26px;width:1em;height:1em;border-radius:var(--bm-radius-app-icon);overflow:hidden;
+  background:var(--bm-surface-white) center/78% no-repeat;box-shadow:0 0 0 1px rgba(var(--bm-rgb-charcoal),.08),0 4px 8px -4px rgba(var(--bm-rgb-charcoal),.3)}
+.bm-pill__ico img{display:block;width:100%;height:100%;object-fit:contain}
+.bm-pill[aria-pressed=true] .bm-pill__ico{box-shadow:0 0 0 1px rgba(var(--bm-rgb-burgundy),.3),0 4px 8px -4px rgba(var(--bm-rgb-burgundy),.5)}
+
+/* FAB: the floating WhatsApp button (.whatsapp-fab). Same position and size as before, the logo sits inside the glass ring */
+.bm-fab{--s:76px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);padding:0;border-radius:var(--bm-radius-round);
+  transition:transform .55s var(--bm-lens-ease),box-shadow var(--bm-dur-base) var(--bm-ease-standard),-webkit-backdrop-filter var(--bm-dur-base),backdrop-filter var(--bm-dur-base),opacity var(--bm-dur-base)}
+.bm-fab img{position:relative;display:block;width:calc(var(--s) - 2*var(--s)*var(--bm-btn-inset));height:calc(var(--s) - 2*var(--s)*var(--bm-btn-inset));border-radius:var(--bm-radius-round);object-fit:cover;
+  box-shadow:0 0 0 1px rgba(var(--bm-rgb-charcoal),.1),0 6px 10px -4px rgba(var(--bm-rgb-charcoal),.4);transition:transform .5s var(--bm-lens-ease)}
+@media(hover:hover){.bm-fab:hover img{transform:scale(1.04)}}
+.bm-fab:active img,.bm-fab.is-pressed img{transform:scale(.95)}
+.bm-fab.near-footer{opacity:0;pointer-events:none;transform:translateY(12px)}            /* same fade near the footer as before */
+@media(max-width:600px){.bm-fab{--s:64px}}
+@media(prefers-reduced-motion:reduce){.bm-fab,.bm-fab img{transition-duration:.01ms!important}}
+
+/* ---------- narrow phones: keep the segmented controls inside the viewport ---------- */
+@media(max-width:560px){.bm-seg__item{padding:0 16px}}
+@media(max-width:420px){.bm-seg{padding:5px}.bm-seg__item{padding:0 11px;font-size:.875rem;height:42px}.bm-seg__thumb{top:5px;bottom:5px}.bm-seg__item small{display:none}}
+
+/* ---------- motion preference ---------- */
+@media(prefers-reduced-motion:reduce){.bm-btn,.bm-btn::after,.bm-btn__label,.bm-btn__chip,.bm-btn__chip svg,.bm-round,.bm-pill,.bm-seg__thumb,.bm-dots :is(i,.pdot){transition-duration:.01ms!important}}

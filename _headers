@@ -1,0 +1,11 @@
+# Netlify headers for BRAND BY MORIYA.
+# Content-Security-Policy is REPORT-ONLY on purpose: it logs violations in the browser console
+# and blocks nothing. After it has run clean on the live site it can be switched to enforcing
+# by renaming the header to Content-Security-Policy.
+# 'unsafe-inline' is needed because the page has 2 inline scripts, 1 inline <style> and many style attributes.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
