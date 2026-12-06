@@ -1754,7 +1754,7 @@ section.closing::before{content:"";position:absolute;inset:0;z-index:0;pointer-e
 <link rel="preload" href="hero/ScrollTrigger.min.js" as="script">
 <!-- autoplay intro: poster frame preloaded; the cover class is added only when motion is allowed and the visitor has not seen it in this tab session (?intro=1 forces it); intro script at the end of the page removes it again if anything fails -->
 
-<script>(function(){try{var f=/[?&]intro=1/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(f||(!sessionStorage.getItem('viSeen')&&!location.hash))){document.documentElement.classList.add('vi-pre');setTimeout(function(){if(!window.__viPlaying){window.__viAbort&&window.__viAbort();document.documentElement.classList.remove('vi-pre');}},4500);}}catch(e){}})();</script>
+<script>(function(){try{var f=/[?&]intro=1/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(f||(!sessionStorage.getItem('viSeen')&&!location.hash))){document.documentElement.classList.add('vi-pre');var vv=function(){return document.getElementById('viVid');};setTimeout(function(){var v=vv();if(!window.__viPlaying&&!(v&&v.readyState>=1&&!v.error&&v.networkState===2)){window.__viAbort&&window.__viAbort();document.documentElement.classList.remove('vi-pre');}},4500);setTimeout(function(){if(!window.__viPlaying){window.__viAbort&&window.__viAbort();document.documentElement.classList.remove('vi-pre');}},9000);}}catch(e){}})();</script>
 <style>
 /* ===== INTRO ("vi"): a muted video autoplays on arrival (phone-shaped file on tall screens, wide file on wide screens), then the real site opens from inside the laptop screen ===== */
 .vi{display:none;position:fixed;inset:0;z-index:600;background:#E6DFD3;overflow:hidden;overscroll-behavior:none;touch-action:none;contain:strict}
@@ -1774,7 +1774,7 @@ html.vi-pre:not(.vi-show) #hz{display:none}
 <!-- INTRO: fixed cover that autoplays the camera-into-the-laptop video on arrival, then melts into the real site (see the script at the end of the page) -->
 <div class="vi" id="vi">
   <video class="vi-vid" id="viVid" muted playsinline preload="auto" aria-hidden="true"></video>
-<script>/* start downloading the intro video right here (top of the page), not after the whole page has parsed; same phone/desktop rule as the intro script below */(function(){try{if(!document.documentElement.classList.contains("vi-pre"))return;var v=document.getElementById("viVid"),ph=false;try{ph=(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<=820)||innerWidth<=760;}catch(e){}var t=ph||(innerWidth/innerHeight)<.85;v.poster="intro/f/001-"+(t?"p":"l")+".webp";v.src="intro/intro-"+(t?"p":"l")+".mp4";}catch(e){}})();</script>
+<script>/* start downloading the intro video right here (top of the page), not after the whole page has parsed; same phone/desktop rule as the intro script below */(function(){try{if(!document.documentElement.classList.contains("vi-pre"))return;var v=document.getElementById("viVid"),ph=false;try{ph=(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<=820)||innerWidth<=760;}catch(e){}var t=ph||(innerWidth/innerHeight)<.85;v.poster="intro/f/001-"+(t?"p":"l")+".webp";v.src="intro/intro-"+(t?"p":"l")+".mp4";v.muted=true;var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}})();</script>
   <button type="button" class="vi-skip" id="viSkip">דלג על הפתיח</button>
 </div>
 <div class="bg-flow" aria-hidden="true"></div>
@@ -3407,7 +3407,9 @@ if(waFab&&waFooter){
  var phone=false; try{ phone=(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=820)||innerWidth<=760; }catch(e){}
  var tall=phone||(innerWidth/innerHeight)<.85;
  if(!vid.getAttribute('src')){ vid.poster='intro/f/001-'+(tall?'p':'l')+'.webp'; vid.src='intro/intro-'+(tall?'p':'l')+'.mp4'; }
- var tries=0; (function wait(){ if(done) return; if(window.gsap&&(vid.readyState>=4||(vid.readyState>=3&&tries>=20))){ begin(); } else if(++tries<60){ setTimeout(wait,100); } else { abort(); } })();
+ var tries=0; (function wait(){ if(done) return; if(window.gsap&&(window.__viPlaying||vid.readyState>=3)){ begin(); } else if(++tries<85){ setTimeout(wait,100); } else { abort(); } })();
+ /* hard cap: whatever happens (stalled network, frozen decoder), the cover never stays longer than this */
+ setTimeout(function(){ if(!done){ seen(); abort(); } },11000);
 })();
 </script>
 </body>
