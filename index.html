@@ -1510,6 +1510,13 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 @keyframes srchBreath{0%,100%{box-shadow:0 18px 34px -16px rgba(var(--bm-rgb-charcoal),.38),0 2px 6px rgba(var(--bm-rgb-charcoal),.08),inset 0 1px 0 rgba(var(--bm-rgb-white),.95),inset 0 -1px 0 var(--bm-white-35)}50%{box-shadow:0 24px 38px -16px rgba(var(--bm-rgb-charcoal),.3),0 2px 6px rgba(var(--bm-rgb-charcoal),.06),inset 0 1px 0 rgba(var(--bm-rgb-white),.95),inset 0 -1px 0 var(--bm-white-35)}}
 @media(max-width:700px){.hz-search svg:first-child{width:3.4em;height:3.4em;padding:.9em}.rs-search svg:first-child{width:3.8em;height:3.8em;padding:1em}}
 @media(prefers-reduced-motion:reduce){.hz-search,.rs-search,.hz-search svg:first-child,.rs-search svg:first-child{animation:none}}
+/* #thinking headline: marker-pen stroke that draws itself under ONLY the words "האסטרטגיה קובעת לאן הוא יוביל." (inline, so it follows the text across lines; sits below the glyphs so it never covers the gradient text) */
+.bl-head h2 em{padding-bottom:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 3.2 30 8.4 52 5.6S96 3.4 120 6.2 170 8.6 199 4.6L198 9.4C170 11.6 128 8.4 98 10.2S40 8.4 2 10.6Z' fill='%23C8A97E'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:100% 100%;background-size:0% .3em;
+  transition:background-size 1.1s var(--bm-ease-standard) .5s}
+.bl-head h2.in em{background-size:100% .3em}
+@media(prefers-reduced-motion:reduce){.bl-head h2 em{background-size:100% .3em;transition:none}}
 /* hero search bar: smaller and in proportion to the headline (desktop + phone) */
 .hz-search{width:min(100%,15.5em);height:2.5em;padding:0 .28em 0 1.1em;gap:.5em}
 .hz-q{font-size:.95em}
@@ -1521,9 +1528,9 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 }
 @media(max-width:700px){.hz-search svg:first-child{width:2.2em;height:2.2em;padding:.52em}}
 @media(max-width:600px){
-  .hz-search{width:min(100%,12.8em);height:2.3em;padding:0 .22em 0 .8em;gap:.4em}
-  .hz-q{font-size:.95em}
-  .hz-search svg:first-child{width:1.9em;height:1.9em;padding:.46em}
+  .hz-search{width:min(100%,14.2em);height:2.5em;padding:0 .24em 0 .85em;gap:.42em}
+  .hz-q{font-size:1.02em}
+  .hz-search svg:first-child{width:2.05em;height:2.05em;padding:.5em}
 }
 
 
@@ -1617,11 +1624,11 @@ select.cf-in option{background:var(--bbm-burgundy-900);color:var(--bbm-pearl)}
   .cf-actions .bm-btn{width:100%}
 }
 /* numbers row: no card, thin dividers, small blue gain */
-.cs{display:grid;grid-template-columns:repeat(3,1fr);width:min(600px,100%);margin:8px auto 14px;padding:14px 0;position:relative;z-index:2}
+.cs{display:grid;grid-template-columns:1.5fr 1fr 1fr;width:min(600px,100%);margin:8px auto 14px;padding:14px 0;position:relative;z-index:2}
 .cs-i{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0;padding:2px 4px;position:relative}
 .cs-i+.cs-i::before{content:"";position:absolute;inset-block:8%;inset-inline-start:0;width:1px;background:linear-gradient(180deg,transparent,rgba(var(--bm-rgb-white),.35),transparent)}
 .cs-t{font-size:clamp(.78rem,2.6vw,.95rem);line-height:1.2;color:var(--bm-text-on-dark-muted)}
-.cs-n{font-family:var(--serif-he);font-weight:900;font-size:clamp(1.1rem,4.5vw,2.5rem);line-height:1;letter-spacing:-.01em;color:var(--bbm-pearl);font-variant-numeric:tabular-nums;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(var(--bm-rgb-black),.3))}
+.cs-n{font-family:var(--serif-he);font-weight:900;font-size:clamp(1.05rem,4.1vw,2.2rem);line-height:1;letter-spacing:-.01em;color:var(--bbm-pearl);font-variant-numeric:tabular-nums;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(var(--bm-rgb-black),.3))}
 .cs-d{display:inline-flex;align-items:center;gap:4px;font-size:clamp(.74rem,2.5vw,.95rem);font-weight:700;line-height:1;color:var(--bbm-digital-blue,#BFD7EA);font-variant-numeric:tabular-nums}
 .cs-d i{font-style:normal;font-size:.7em;display:inline-block}
 .cs-live .cs-d i{animation:csUp 2.4s ease-in-out infinite}
