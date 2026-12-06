@@ -3036,7 +3036,9 @@ if(waFab&&waFooter){
     if(rm||saveData||warmSet.length) return;
     var n=mob.matches?N_M:N_D, all=[], i; for(i=0;i<VIDS.length;i++) all.push(i);
     for(i=all.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0, t=all[i]; all[i]=all[j]; all[j]=t; }
-    warmSet=all.slice(0,n); warmSet.forEach(function(k){ if(!VC[k]) makeVid(k); });
+    warmSet=all.slice(0,n); var touch=false; try{ touch=matchMedia('(pointer:coarse)').matches; }catch(e){}
+    warmSet.forEach(function(k){ var v=VC[k]||makeVid(k);
+      if(touch){ var once=function(){ v.removeEventListener('loadeddata',once); if(!v.parentNode){ try{ v.pause(); }catch(e){} } }; v.addEventListener('loadeddata',once); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
   }
   function pickVid(){
     var inUse=actors.map(function(a){return a.vi;}), pool=[], i;
@@ -3062,7 +3064,7 @@ if(waFab&&waFooter){
 
   /* ---- one actor = one GSAP timeline in 3D; at the end a new actor (new content / path / speed / size / angle) replaces it ---- */
   var gsapReady=false, visible=false;
-  function spawn(delay,quick){
+  function spawn(delay,quick,pre){
     if(!gsapReady) return;
     var mobile=mob.matches, maxV=mobile?MAXV_M:MAXV_D;
     if(actors.length>=maxV) return;
@@ -3079,6 +3081,7 @@ if(waFab&&waFooter){
       .to(p,{opacity:P.cap,duration:quick?.5:T*.18,ease:'power1.out'},0)   // first batch fades in fast
       .to(p,{opacity:0,duration:T*.3,ease:'power1.in'},T*.7);
     a.tl=tl;
+    if(pre>0){ tl.progress(pre); if(c.vid&&visible&&c.vid.play) c.vid.play().catch(function(){}); }   /* first batch: already mid-flight (different sizes, all visible) the moment the site is revealed */
   }
   function finish(a){
     if(a.vid){ a.vid.pause(); try{ a.vid.currentTime=0; }catch(e){} }
@@ -3089,7 +3092,7 @@ if(waFab&&waFooter){
   function startAll(){
     if(!gsapReady) return; clearAll(); measure();
     var n=mob.matches?N_M:N_D, step=mob.matches?.22:.18; initialLeft=n;
-    for(var i=0;i<n;i++) spawn(i*step+rnd(0,.15),true);                 // staggered but tight: the first reel is on screen at once
+    for(var i=0;i<n;i++){ var pre=.3+.42*((i+Math.random()*.8)/n); spawn(0,true,pre); }   // the whole first batch is already out there, at every stage of its flight (small .. big), from every direction
   }
 
   /* ---- typing ---- */
