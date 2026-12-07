@@ -1858,6 +1858,79 @@ section.intro .intro-act{flex-direction:row;align-items:center;justify-content:s
 /* STEP 10: gentle waving hand next to "נעים להכיר" */
 section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.82em;height:auto;margin-inline-start:.12em;transform-origin:70% 75%;animation:hiWave 3.6s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(var(--bm-rgb-charcoal),.22));-webkit-text-fill-color:initial}
 @media(prefers-reduced-motion:reduce){section.about h2 .about-wave{animation:none}}
+/* STEP 11: every button / control = the intro pill language (burgundy gradient, stone text, champagne hairline, soft shadow) */
+:root{--bm-pill-fill:linear-gradient(135deg,var(--bbm-burgundy) 0%,var(--bbm-burgundy-700) 55%,var(--bbm-burgundy-900) 100%);--bm-pill-ink:var(--bbm-stone);--bm-pill-rim:rgba(var(--bm-rgb-champagne),.38);--bm-pill-shadow:0 8px 18px -10px rgba(var(--bm-rgb-black),.55),inset 0 1px 0 rgba(var(--bm-rgb-white),.16);--bm-pill-shadow-hover:0 12px 22px -10px rgba(var(--bm-rgb-black),.6),inset 0 1px 0 rgba(var(--bm-rgb-white),.2)}
+.bm-btn,.bm-btn.bm-btn--primary,.bm-btn.bm-btn--secondary,.bm-round,.bm-round.bm-round--sm{--fill:var(--bm-pill-fill);--ink:var(--bm-pill-ink);--r1:var(--bm-pill-rim);--r0:rgba(var(--bm-rgb-champagne),.38);--r2:var(--bm-pill-rim);--lit:rgba(var(--bm-rgb-white),.16);--litb:transparent;--glow:0;--crest:rgba(var(--bm-rgb-white),.1);--sweep:rgba(var(--bm-rgb-white),.16);--press:rgba(var(--bm-rgb-black),.4)}
+.bm-btn,.bm-round{box-shadow:var(--bm-pill-shadow)}
+@media(hover:hover){.bm-btn:hover:not([aria-disabled=true]),.bm-round:hover:not([aria-disabled=true]){box-shadow:var(--bm-pill-shadow-hover)}}
+.bm-btn.is-hover{box-shadow:var(--bm-pill-shadow-hover)}
+.bm-round{background-color:var(--bbm-burgundy-700)}
+.bm-pill{color:var(--bm-pill-ink);background:var(--bm-pill-fill);box-shadow:var(--bm-pill-shadow),inset 0 0 0 1px var(--bm-pill-rim)}
+.bm-pill[aria-pressed=true]{color:var(--bm-pill-ink);background:linear-gradient(135deg,var(--bbm-burgundy-600) 0%,var(--bbm-burgundy-800) 100%);box-shadow:var(--bm-pill-shadow),inset 0 0 0 1.5px rgba(var(--bm-rgb-champagne),.85)}
+.bm-seg--select,.bm-seg--nav{background:var(--bm-pill-fill);box-shadow:var(--bm-pill-shadow),inset 0 0 0 1px var(--bm-pill-rim)}
+.bm-seg .bm-seg__item:not([aria-selected=true]):not([aria-current=page]){color:var(--bm-pill-ink)}
+.hz .hz-cap.bm-pill,.hz .hz-cap.bm-pill[aria-pressed=true]{--fill:var(--bm-pill-fill);--ink:var(--bm-pill-ink);--r1:var(--bm-pill-rim);--r0:rgba(var(--bm-rgb-champagne),.38);--r2:var(--bm-pill-rim);--lit:rgba(var(--bm-rgb-white),.16);--litb:transparent;--glow:0;--crest:rgba(var(--bm-rgb-white),.1);--sweep:rgba(var(--bm-rgb-white),.16);box-shadow:var(--bm-pill-shadow)}
+.hz .hz-cap.bm-pill[aria-pressed=true]{--fill:linear-gradient(135deg,var(--bbm-burgundy-600) 0%,var(--bbm-burgundy-800) 100%);--r1:rgba(var(--bm-rgb-champagne),.9);--r0:rgba(var(--bm-rgb-champagne),.6);--r2:rgba(var(--bm-rgb-champagne),.9)}
+nav .nav-links a.bm-btn::after{background:radial-gradient(90% 130% at 28% -12%,var(--crest),rgba(var(--bm-rgb-white),0) 58%),linear-gradient(105deg,transparent 36%,var(--sweep) 50%,transparent 64%);background-size:100% 100%,260% 100%;background-position:0 0,130% 0;background-repeat:no-repeat}
+/* STEP 12 (TEST, only with ?hero=gallery): infinite reel gallery behind the hero text */
+html[data-hero=gallery] .cover.hz>.hz-float{display:none}
+.hz-gal{opacity:.7;direction:ltr;position:absolute;inset:-14% -12%;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:stretch;gap:clamp(10px,1.2vw,16px);rotate:-6deg;transform-origin:50% 45%;will-change:transform,opacity}
+.hz-gal-row{flex:1 1 0;min-height:0;display:flex;gap:0;width:max-content;will-change:transform;animation:hzGal var(--gd,40s) linear infinite;animation-direction:var(--gdir,normal)}
+.hz-gal-row.rev{--gdir:reverse}
+@keyframes hzGal{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
+.hz-gal-v{flex:none;height:100%;aspect-ratio:2556/480;background:#cfc6c2 center/cover no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 284 480'%3E%3Crect width='270' height='480' rx='24' fill='%23000'/%3E%3C/svg%3E") 0 0/11.1111% 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 284 480'%3E%3Crect width='270' height='480' rx='24' fill='%23000'/%3E%3C/svg%3E") 0 0/11.1111% 100% repeat-x}
+.hz-gal-v video{display:block;width:100%;height:100%;object-fit:fill}
+.hz-gal-t{flex:none;height:100%;aspect-ratio:9/16;border-radius:clamp(12px,1.4vw,18px);overflow:hidden;background:#cfc6c2 center/cover no-repeat;border:.18rem solid rgba(var(--bm-rgb-white),.75);box-shadow:0 8px 20px -12px rgba(var(--bm-rgb-black),.5)}
+.hz-gal-t video{display:block;width:100%;height:100%;object-fit:cover}
+.hz-gal-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 46% 50% at 50% 50%,rgba(var(--bm-rgb-cream),.86) 0%,rgba(var(--bm-rgb-cream),.62) 58%,rgba(var(--bm-rgb-cream),.08) 100%),linear-gradient(180deg,rgba(var(--bm-rgb-cream),.9) 0%,rgba(var(--bm-rgb-cream),0) 14%,rgba(var(--bm-rgb-cream),0) 86%,var(--hz-cream) 100%)}
+@media(max-width:900px){.hz-gal{inset:-10% -24%}.hz-gal-veil{background:radial-gradient(ellipse 80% 52% at 50% 50%,rgba(var(--bm-rgb-cream),.88) 0%,rgba(var(--bm-rgb-cream),.66) 60%,rgba(var(--bm-rgb-cream),.3) 100%),linear-gradient(180deg,rgba(var(--bm-rgb-cream),.9) 0%,rgba(var(--bm-rgb-cream),0) 12%,rgba(var(--bm-rgb-cream),0) 88%,var(--hz-cream) 100%)}}
+@media(prefers-reduced-motion:reduce){.hz-gal-row{animation:none}}
+/* STEP 14: cookie consent. Only exists in the DOM flow when the site actually loads a non-essential service (see the consent script before </body>). */
+.bm-consent[hidden],.bm-consent-set[hidden],[data-consent-open][hidden]{display:none!important}
+.bm-consent{position:fixed;inset-inline:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:9996;display:flex;justify-content:center;padding-inline:12px;pointer-events:none;direction:rtl}
+.bm-consent__card{pointer-events:auto;width:min(680px,100%);padding:clamp(18px,2.4vw,26px);border-radius:var(--bm-radius-lg,28px);background:rgba(var(--bm-rgb-cream),.9);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(var(--bm-rgb-white),.9);box-shadow:var(--bm-shadow-lg,0 30px 60px -24px rgba(var(--bm-rgb-black),.45)),0 0 0 1px rgba(var(--bm-rgb-charcoal),.06);color:var(--bbm-charcoal);animation:bmConsentIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bmConsentIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.bm-consent__title{margin:0 0 6px;font-family:var(--serif-he);font-weight:800;font-size:clamp(1.15rem,2vw,1.4rem);color:var(--bbm-burgundy);letter-spacing:-.01em}
+.bm-consent__text{margin:0;font-family:var(--body);font-size:.95rem;line-height:1.65;color:#4a4042}
+.bm-consent__text a{color:var(--bbm-burgundy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bm-consent__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.bm-consent__row .bm-btn{--h:var(--bm-btn-h-sm,44px);flex:0 1 auto}
+.bm-consent__more{margin-inline-start:auto;appearance:none;background:none;border:0;padding:8px 6px;font:600 .9rem var(--body);color:var(--bbm-burgundy);text-decoration:underline;text-underline-offset:4px;cursor:pointer;border-radius:8px}
+.bm-consent__more:focus-visible,.bm-consent-x:focus-visible,.bm-sw:focus-visible,[data-consent-open]:focus-visible{outline:2px solid var(--bbm-burgundy);outline-offset:3px}
+.bm-consent-set{position:fixed;inset:0;z-index:9997;display:grid;place-items:center;padding:16px;direction:rtl;background:rgba(var(--bm-rgb-charcoal),.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:bmFade .3s ease both}
+@keyframes bmFade{from{opacity:0}to{opacity:1}}
+.bm-consent-set__card{position:relative;width:min(560px,100%);max-height:min(88vh,720px);overflow:auto;padding:clamp(20px,3vw,30px);border-radius:var(--bm-radius-lg,28px);background:var(--bm-surface-page,#faf8f5);border:1px solid rgba(var(--bm-rgb-white),.9);box-shadow:var(--bm-shadow-lg,0 30px 60px -24px rgba(var(--bm-rgb-black),.45));color:var(--bbm-charcoal);animation:bmConsentIn .45s cubic-bezier(.2,.8,.2,1) both}
+.bm-consent-x{position:absolute;inset-block-start:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(var(--bm-rgb-charcoal),.14);background:rgba(var(--bm-rgb-white),.7);color:var(--bbm-charcoal);font-size:1.2rem;line-height:1;cursor:pointer}
+.bm-cat{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid rgba(var(--bm-rgb-charcoal),.1)}
+.bm-cat:first-of-type{margin-top:14px}
+.bm-cat b{font:700 1rem var(--body);color:var(--bbm-charcoal)}
+.bm-cat p{grid-column:1;margin:0;font:400 .88rem/1.55 var(--body);color:#5b5053}
+.bm-cat .bm-cat__tag{font:600 .78rem var(--body);color:var(--bbm-burgundy);white-space:nowrap}
+.bm-sw{position:relative;appearance:none;width:48px;height:28px;border-radius:999px;border:0;background:rgba(var(--bm-rgb-charcoal),.22);cursor:pointer;transition:background .25s;flex:none}
+.bm-sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(var(--bm-rgb-black),.3);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.bm-sw[aria-checked=true]{background:linear-gradient(135deg,var(--bbm-burgundy),var(--bbm-burgundy-700))}
+.bm-sw[aria-checked=true]::after{transform:translateX(-20px)}
+.bm-consent-set .bm-consent__row{margin-top:20px}
+[data-consent-open]{appearance:none;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+footer .foot-legal{display:flex;gap:18px;flex-wrap:wrap}
+footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.bm-consent__row .bm-btn{flex:1 1 100%;justify-content:center}.bm-consent__more{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.bm-consent__card,.bm-consent-set,.bm-consent-set__card{animation:none}.bm-sw,.bm-sw::after{transition:none}}
+/* STEP 14b: compact consent card at the side */
+.bm-consent{inset-inline:auto;right:14px;left:auto;bottom:max(92px,env(safe-area-inset-bottom));padding:0;justify-content:flex-start;width:min(330px,calc(100vw - 28px))}
+.bm-consent__card{width:100%;padding:14px 16px 14px;border-radius:22px}
+.bm-consent__title{font-size:1rem;margin-bottom:4px}
+.bm-consent__text{font-size:.8rem;line-height:1.5}
+.bm-consent__row{gap:8px;margin-top:12px}
+.bm-consent__row .bm-btn{--h:36px;flex:1 1 calc(50% - 4px);justify-content:center;padding-inline:12px;font-size:.78rem;white-space:normal;line-height:1.15;text-align:center}
+.bm-consent__more{margin-inline:auto;font-size:.8rem;padding:4px}
+@media(max-width:560px){.bm-consent__row .bm-btn{flex:1 1 calc(50% - 4px)}.bm-consent__more{margin-inline:auto}.bm-consent{right:10px;left:auto;width:min(330px,calc(100vw - 20px))}}
+/* STEP 15: the line under the services in the hero stands out from the video wall */
+.hz .hz-pick{position:relative;z-index:1;font-weight:600;color:var(--bbm-charcoal);text-shadow:0 0 3px rgba(var(--bm-rgb-white),1),0 0 8px rgba(var(--bm-rgb-white),.95),0 0 18px rgba(var(--bm-rgb-white),.85),0 1px 0 rgba(var(--bm-rgb-white),1)}
+.hz .hz-pick .hp-t{color:var(--bbm-charcoal);font-weight:600}
+.hz .hz-pick .hp-a{text-shadow:inherit}
+.hz .hz-q,.hz .hz-q b{color:var(--bbm-charcoal);font-weight:500}
+.hz .hz-search svg{color:var(--bbm-burgundy);opacity:.85}
 </style>
 </head>
 <body>
@@ -1901,6 +1974,59 @@ section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.8
     </div>
   </div>
 </header>
+<script>/* TEST: infinite reel gallery hero, opt-in with ?hero=gallery (default hero untouched) */
+(function(){
+  if(new URLSearchParams(location.search).get('hero')==='classic') return;
+  var de=document.documentElement; de.setAttribute('data-hero','gallery');
+  var hz=document.getElementById('hz'); if(!hz) return;
+  var N=18, rows=3, K=9;
+  var weak=false; try{ weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.connection&&navigator.connection.saveData)||false; }catch(e){}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n;}
+  var gal=document.createElement('div'); gal.className='hz-gal'; gal.setAttribute('aria-hidden','true');
+  var vids=[];
+  for(var r=0;r<rows;r++){
+    var row=document.createElement('div'); row.className='hz-gal-row'+(r%2?' rev':'');
+    row.style.setProperty('--gd',(34+((r*7)%3)*9)+'s');   /* ~ 40-60 px/s: quick, but a background */
+    for(var pass=0;pass<3;pass++){
+      var t=document.createElement('div'); t.className='hz-gal-v'; t.style.backgroundImage='url(hero/wall/row'+r+'.webp)';
+      if(!weak&&!reduce){ var v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.preload='none'; v.disablePictureInPicture=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.src='hero/wall/row'+r+'.mp4'; v.poster='hero/wall/row'+r+'.webp'; t.appendChild(v); vids.push(v); }
+      row.appendChild(t);
+    }
+    gal.appendChild(row);
+  }
+  /* search bar: types "Social & content" (the flying-reels script that used to do it is off in wall mode) */
+  (function(){ var tx=hz.querySelector('.hz-q b'); if(!tx) return; var WORD='Social & content', T=null;
+    if(reduce){ tx.textContent=WORD; return; }
+    function type(){ clearTimeout(T); tx.textContent=''; var i=0; T=setTimeout(function step(){ i++; tx.textContent=WORD.slice(0,i); if(i<WORD.length) T=setTimeout(step,45+Math.random()*55); },500); }
+    var started=false; function ready(){ var c=document.documentElement.classList; return !c.contains('vi-pre')||c.contains('vi-show'); }
+    (function w(){ if(!ready()){ setTimeout(w,150); return; } started=true; if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) type(); else { clearTimeout(T); tx.textContent=''; } }); },{threshold:[.15]}).observe(hz); } else type(); })();
+  })();
+  var veil=document.createElement('div'); veil.className='hz-gal-veil';
+  hz.insertBefore(veil,hz.firstChild); hz.insertBefore(gal,hz.firstChild);
+  /* play only the clips that are on screen */
+  if('IntersectionObserver' in window){
+    var warm=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target; if(en.isIntersecting){ if(v.preload!=='auto') v.preload='auto'; warm.unobserve(v); } }); },{rootMargin:'1000px 1000px'});
+    function go(v){ if(v._vis&&v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target; v._vis=en.isIntersecting; if(v._vis){ if(v.preload!=='auto') v.preload='auto'; go(v); } else v.pause(); }); },{rootMargin:'160px 160px'});
+    vids.forEach(function(v){ v.addEventListener('canplay',function(){ go(v); }); v.addEventListener('pause',function(){ if(v._vis&&!document.hidden) setTimeout(function(){ go(v); },120); }); warm.observe(v); io.observe(v); });
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden) vids.forEach(go); });
+  } else vids.forEach(function(v){ v.preload='auto'; v.play&&v.play(); });
+  /* SCROLL MOTION: rows keep their own drift and also slide with the scroll. 3 identical passes per row + the offset wrapped to ONE pass width = a seamless loop, never an empty gap. */
+  if(!reduce){
+    var rowEls=[].slice.call(gal.children), tick=false;
+    function sm(){ tick=false; var h=hz.offsetHeight||innerHeight, y=Math.max(0,Math.min(window.scrollY,h*1.2)), p=Math.min(1,y/h);
+      rowEls.forEach(function(el,i){ var W=el.scrollWidth/3; if(!W) return; var o=(y*(0.55+i*0.12))%W; el.style.translate=((i%2?o-W:-o)).toFixed(1)+'px 0'; });
+      gal.style.transform='translate3d(0,'+(-p*4).toFixed(2)+'%,0) scale('+(1+p*0.12).toFixed(3)+')';
+      gal.style.opacity=(0.7*(1-p*0.85)).toFixed(3); }
+    addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(sm); } },{passive:true}); addEventListener('resize',sm); sm();
+  }
+  /* SCROLL MOTION for the section after the hero (feed carousel): rises into place, scaling up and fading in, scrubbed to the scroll (GSAP ScrollTrigger from the hero script) */
+  function ld(src,cb){ var e=document.createElement("script"); e.src=src; e.async=true; e.onload=cb; document.head.appendChild(e); }
+  if(!reduce&&!window.gsap){ ld("hero/gsap.min.js",function(){ ld("hero/ScrollTrigger.min.js",function(){ try{ gsap.registerPlugin(ScrollTrigger); }catch(e){} }); }); }
+  if(!reduce){ var tries=0; (function wait(){ if(window.gsap&&window.ScrollTrigger){ try{ gsap.registerPlugin(ScrollTrigger); }catch(e){} var st=document.querySelector("#feed3d .feed-stage"); if(!st) return; gsap.fromTo(st,{scale:.86,y:70,opacity:.25,transformOrigin:"50% 0%"},{scale:1,y:0,opacity:1,ease:"none",scrollTrigger:{trigger:"#feed3d",start:"top 100%",end:"top 20%",scrub:.7}}); gsap.fromTo("#feed",{y:40,opacity:0},{y:0,opacity:1,ease:"none",scrollTrigger:{trigger:"#feed",start:"top 98%",end:"top 60%",scrub:.7}}); } else if(tries++<60) setTimeout(wait,250); })(); }
+})();
+</script>
 <div class="hz-feedwrap">
   <div class="sec-hd reveal" id="feed" style="text-align:center;max-width:940px;margin:clamp(42px,6vw,72px) auto clamp(28px,4vw,40px)"></div>
   <div class="feed" id="feed3d" aria-label="פוסטים מהפיד"><div class="feed-pin"><div class="feed-stage"></div><div class="feed-count" aria-hidden="true"></div></div></div>
@@ -1928,7 +2054,7 @@ section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.8
 <section class="intro">
   <div class="intro-wrap">
     <div class="intro-lines">
-      <p class="reveal intro-pill">ניהול סושיאל · צילומי סושיאל · ליווי ואסטרטגיה</p>
+      <p class="reveal intro-pill">ניהול סושיאל | צילומי סושיאל | ליווי ואסטרטגיה</p>
       <h2 class="reveal intro-headline"><span>למותג שלכם יש סיפור,</span><span>הגיע הזמן שכולם יכירו אותו.</span><img class="intro-emo intro-emo--head" src="אלמנטים/cut/emo-bubble.png" alt="" width="96" height="96" loading="lazy"></h2>
       <div class="reveal intro-para"><p>כל תהליך מתחיל בהיכרות עם המותג, הקהל והיעדים שלו. משם אני בונה אסטרטגיה, מפתחת רעיונות ומתרגמת את הזהות והסיפור של המותג לתוכן שמבטא את הייחוד שלו, מדבר לקהל הנכון ומקדם את המטרות העסקיות שלו.</p></div>
       <div class="reveal intro-act"><a class="bm-btn bm-btn--primary" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">אני רוצה להתחיל</span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><img class="intro-emo intro-emo--brain" src="אלמנטים/cut/emo-brain.png" alt="" width="64" height="64" loading="lazy"></div>
@@ -2023,32 +2149,32 @@ section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.8
 
   <div class="bl-ph reveal">
     <h3>מאיפה <em>מתחילים?</em></h3>
-    <p class="bl-ph-hand">ככה נתחיל לעבוד</p>
+    <p class="bl-ph-hand">ככה נתחיל לעבוד <span class="bl-ph-point" aria-hidden="true">👇</span></p>
   </div>
   <div class="bl-stage" id="blStage">
     <svg class="bl-lay under" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="blMd" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1100" height="720"><path class="bl-draw" pathLength="1" d="M873.5 46.3 C782.0 46.3 782.0 346.2 690.4 346.2 C588.0 346.2 588.0 46.2 485.7 46.2 C393.6 46.2 393.6 346.3 301.5 346.3 C198.0 346.3 198.0 46.2 94.6 46.2"/></mask></defs><g class="d" mask="url(#blMd)"><path class="bl-glow" d="M873.5 46.3 C782.0 46.3 782.0 346.2 690.4 346.2 C588.0 346.2 588.0 46.2 485.7 46.2 C393.6 46.2 393.6 346.3 301.5 346.3 C198.0 346.3 198.0 46.2 94.6 46.2"/><path class="bl-dash" d="M873.5 46.3 C782.0 46.3 782.0 346.2 690.4 346.2 C588.0 346.2 588.0 46.2 485.7 46.2 C393.6 46.2 393.6 346.3 301.5 346.3 C198.0 346.3 198.0 46.2 94.6 46.2"/></g></svg>
     <svg class="bl-lay under m" viewBox="0 0 270 1080" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="blMm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="350" height="1160"><path class="bl-draw" pathLength="1" d="M187.3 16.1 L196.7 194.9 C196.7 213.0 81.9 213.0 81.9 231.1 L74.1 409.9 C74.1 428.0 188.9 428.0 188.9 446.1 L195.1 624.9 C195.1 643.0 82.7 643.0 82.7 661.1 L73.3 839.9 C73.3 858.0 188.1 858.0 188.1 876.1"/></mask></defs><g mask="url(#blMm)"><path class="bl-glow" d="M187.3 16.1 L196.7 194.9 C196.7 213.0 81.9 213.0 81.9 231.1 L74.1 409.9 C74.1 428.0 188.9 428.0 188.9 446.1 L195.1 624.9 C195.1 643.0 82.7 643.0 82.7 661.1 L73.3 839.9 C73.3 858.0 188.1 858.0 188.1 876.1"/><path class="bl-dash" d="M187.3 16.1 L196.7 194.9 C196.7 213.0 81.9 213.0 81.9 231.1 L74.1 409.9 C74.1 428.0 188.9 428.0 188.9 446.1 L195.1 624.9 C195.1 643.0 82.7 643.0 82.7 661.1 L73.3 839.9 C73.3 858.0 188.1 858.0 188.1 876.1"/></g></svg>
     <article class="bl-card" style="--k:0;--dx:88.00%;--dy:26.56%;--mx:71.11%;--my:9.72%;--ds:0.10s;--ms:0.10s;--tilt:-3deg;--note:#E9D2D4;--pin:#6A1E2D">
   <div class="bl-body"><span class="bl-pin"></span>
-    <div class="bl-note"><span class="bl-tag lt">STEP 01 · DISCOVERY</span><span class="bl-num">1</span><h4>אפיון לקוח וחקר שוק</h4><p class="t">מבינים את העסק, השוק והקהל לפני שמייצרים משהו.</p><div class="bl-chips"><span>מטרה עסקית</span><span>קהל</span><span>מיצוב</span></div><div class="bl-hand">כאן אכיר את העסק שלך לעומק</div></div>
+    <div class="bl-note"><span class="bl-tag lt">STEP 01 · DISCOVERY</span><span class="bl-num">1</span><h4>אפיון לקוח וחקר שוק</h4><p class="t">בונים את הבסיס: מבינים את העסק, השוק והקהל לפני שמתחילים.</p><div class="bl-chips"><span>מטרה עסקית</span><span>קהל</span><span>מיצוב</span></div><div class="bl-hand">כאן אכיר את העסק שלך לעומק</div></div>
     <img class="bl-st" src="שירותים/icons/target.png" alt="" loading="lazy" decoding="async" style="--w:4.6em;--r:12deg;right:-1.9em;top:-2.4em"><img class="bl-st" src="שירותים/icons/brain.png" alt="" loading="lazy" decoding="async" style="--w:4.2em;--r:-10deg;left:-2em;bottom:3.4em">
   </div>
 </article>
     <article class="bl-card" style="--k:1;--dx:68.50%;--dy:73.44%;--mx:28.89%;--my:29.63%;--ds:1.28s;--ms:1.30s;--tilt:2.5deg;--note:#EEDFC8;--pin:#C8A97E">
   <div class="bl-body"><span class="bl-pin"></span>
-    <div class="bl-note"><span class="bl-tag lt">STEP 02 · CREATIVE</span><span class="bl-num">2</span><h4>פגישה / שיחת קריאייטיב</h4><p class="t">מתרגמים את האסטרטגיה לרעיונות ופורמטים.</p><div class="bl-chips"><span>⚡ Hooks</span><span>Trend & RTM</span><span>Social Formats</span></div><div class="bl-hand">כאן הרעיון נולד</div></div>
+    <div class="bl-note"><span class="bl-tag lt">STEP 02 · CREATIVE</span><span class="bl-num">2</span><h4>פגישה / שיחת קריאייטיב</h4><p class="t">מתרגמים את הסיפור שלכם לתוכן ומסרים שיווקיים.</p><div class="bl-chips"><span>סיפור</span><span>שיווק</span><span>קריאייטיב</span></div><div class="bl-hand">כאן הרעיון נולד</div></div>
     <img class="bl-st" src="שירותים/icons/macbook.png" alt="" loading="lazy" decoding="async" style="--w:6.6em;--r:8deg;right:-2.4em;top:-2.8em"><img class="bl-st" src="שירותים/icons/light.png" alt="" loading="lazy" decoding="async" style="--w:3.4em;--r:-8deg;left:-1.6em;bottom:4em">
   </div>
 </article>
     <article class="bl-card" style="--k:2;--dx:49.00%;--dy:26.56%;--mx:71.11%;--my:49.54%;--ds:2.50s;--ms:2.50s;--tilt:-2deg;--note:#F6D9DF;--pin:#F2C4CE">
   <div class="bl-body"><span class="bl-pin"></span>
-    <div class="bl-note"><span class="bl-tag lt">STEP 03 · SCRIPTS</span><span class="bl-num">3</span><h4>כתיבת תסריטים</h4><p class="t">הוק, מסר וקריאה לפעולה: מה אנחנו רוצים שהצופה יעשה.</p><div class="bl-chips"><span>Hook</span><span>מסר</span><span>CTA</span></div><div class="bl-hand">כל שנייה מתוכננת</div></div>
+    <div class="bl-note"><span class="bl-tag lt">STEP 03 · SCRIPTS</span><span class="bl-num">3</span><h4>כתיבת תסריטים</h4><p class="t">הקריאייטיב, האסטרטגיה והמסרים מתורגמים לתוכן מסודר.</p><div class="bl-chips"><span>הוק</span><span>מסרים</span><span>CTA</span></div><div class="bl-hand">כל שנייה מתוכננת</div></div>
     <img class="bl-st" src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async" style="--w:5.2em;--r:7deg;right:-2em;top:-2.6em"><img class="bl-st" src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async" style="--w:3.2em;--r:-9deg;left:-1.5em;bottom:4em">
   </div>
 </article>
     <article class="bl-card" style="--k:3;--dx:29.50%;--dy:73.44%;--mx:28.89%;--my:69.44%;--ds:3.68s;--ms:3.70s;--tilt:3deg;--note:#DDD4CE;--pin:#BFD7EA">
   <div class="bl-body"><span class="bl-pin"></span>
-    <div class="bl-note"><span class="bl-tag lt">STEP 04 · SHOOT</span><span class="bl-num">4</span><h4>יום צילום</h4><p class="t">מצלמים את כל החומרים ביום אחד מסודר.</p><div class="bl-chips"><span>מצלמה</span><span>תאורה</span><span>סאונד</span></div><div class="bl-hand">אור, מצלמה, אקשן</div></div>
+    <div class="bl-note"><span class="bl-tag lt">STEP 04 · SHOOT</span><span class="bl-num">4</span><h4>יום צילום</h4><p class="t">מצלמים את כל החומרים ביום אחד מסודר. תוכן לכל החודש.</p><div class="bl-chips"><span>מצלמה</span><span>תאורה</span><span>סאונד</span></div><div class="bl-hand">יאללה אקשן!</div></div>
     <img class="bl-st" src="שירותים/icons/camera.png" alt="" loading="lazy" decoding="async" style="--w:5.2em;--r:8deg;right:-2em;top:-2.6em"><img class="bl-st" src="שירותים/icons/clapper.png" alt="" loading="lazy" decoding="async" style="--w:4.2em;--r:-9deg;left:-1.8em;bottom:3.6em"><img class="bl-st" src="שירותים/icons/tripod.png" alt="" loading="lazy" decoding="async" style="--w:2.6em;--r:6deg;right:-.9em;bottom:1.4em">
   </div>
 </article>
@@ -2367,6 +2493,7 @@ section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.8
 
 <footer>
   <div class="col lt">© Brand by Moriya · 2026</div>
+  <div class="col lt foot-legal"><a href="privacy.html">מדיניות פרטיות</a><button type="button" data-consent-open hidden>הגדרות עוגיות</button></div>
   <div class="mono">M·B</div>
   <div class="col lt">Dare to be Desired · Not for Everyone</div>
 </footer>
@@ -3069,6 +3196,7 @@ if(waFab&&waFooter){
    staggered starts, overlap control, protected text area. Libraries load after the page is ready; everything pauses when the hero is off screen (design-lab). */
 (function(){
   var hz=document.getElementById('hz'); if(!hz) return;
+  if(document.documentElement.getAttribute('data-hero')==='gallery') return;   /* the video wall replaces the flying reels (?hero=classic brings them back) */   /* TEST: infinite gallery replaces the flying reels (?hero=gallery) */
   var scene=hz.querySelector('.hz-scene'), float=hz.querySelector('.hz-float'), tx=hz.querySelector('.hz-q b'), main=hz.querySelector('.hz-main');
   var VIDS=[["hero/f/f00.mp4","Trends","hero/f/th00.webp"],["hero/f/f01.mp4","Behind the scenes","hero/f/th01.webp"],["hero/f/f02.mp4","Reels","hero/f/th02.webp"],["hero/f/f03.mp4","Reels","hero/f/th03.webp"],["hero/f/f04.mp4","Behind the scenes","hero/f/th04.webp"],["hero/f/f05.mp4","Reels","hero/f/th05.webp"],["hero/f/f06.mp4","Reels","hero/f/th06.webp"],["hero/f/f07.mp4","Reels","hero/f/th07.webp"],["hero/f/f08.mp4","Trends","hero/f/th08.webp"],["hero/f/f09.mp4","Reels","hero/f/th09.webp"],["hero/f/f10.mp4","Reels","hero/f/th10.webp"],["hero/f/f11.mp4","Trends","hero/f/th11.webp"],["hero/f/f12.mp4","Reels","hero/f/th12.webp"],["hero/f/f13.mp4","Reels","hero/f/th13.webp"],["hero/f/f14.mp4","Trends","hero/f/th14.webp"],["hero/f/f15.mp4","Reels","hero/f/th15.webp"],["hero/f/f16.mp4","Trends","hero/f/th16.webp"],["hero/f/f17.mp4","Trends","hero/f/th17.webp"]];
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches, mob=matchMedia('(max-width:900px)');
@@ -3496,16 +3624,16 @@ if(waFab&&waFooter){
  function tick(){
   if(done) return; var t=vid.currentTime;
   if(t>=T_SHOW) showHero();
-  if(t>=T_F0&&!fading){ fading=true; vi.style.transition='opacity .7s cubic-bezier(.4,0,.2,1)'; vi.style.opacity='0'; }   // one compositor-driven cross-dissolve from the laptop screen to the site (no per-frame scripting)
+  if(t>=T_F0&&!fading){ fading=true; vi.style.transition='opacity .4s cubic-bezier(.4,0,.2,1)'; vi.style.opacity='0'; }   // one compositor-driven cross-dissolve from the laptop screen to the site (no per-frame scripting)
   if(t>=T_END||vid.ended) finish();
  }
  function begin(){
   if(started||done) return; started=true;
   
   gsap.ticker.add(tick);
-  vid.muted=true; var p=vid.play(); if(p&&p.catch) p.catch(function(){ abort(); });                // autoplay blocked -> just show the site
+  vid.muted=true; vid.playbackRate=2; var p=vid.play(); if(p&&p.catch) p.catch(function(){ abort(); });                // autoplay blocked -> just show the site
  }
- vid.addEventListener('playing',function(){ window.__viPlaying=true; });
+ vid.addEventListener('playing',function(){ window.__viPlaying=true; if(vid.playbackRate!==2) vid.playbackRate=2; });
  vid.addEventListener('error',abort); vid.addEventListener('ended',finish);
  skip.addEventListener('click',function(){ if(done||skipped) return; skipped=true; try{ vid.pause(); }catch(e){} gsap.ticker.remove(tick); showHero(); grid.style.transform='';
   vi.style.transition='opacity .45s ease-out'; vi.style.opacity='0'; setTimeout(finish,500); });   // plain CSS fade: the hero script pauses gsap's global timeline while the hero is hidden
@@ -3518,6 +3646,81 @@ if(waFab&&waFooter){
  var tries=0; (function wait(){ if(done) return; if(window.gsap&&(window.__viPlaying||vid.readyState>=3)){ begin(); } else if(++tries<85){ setTimeout(wait,100); } else { abort(); } })();
  /* hard cap: whatever happens (stalled network, frozen decoder), the cover never stays longer than this */
  setTimeout(function(){ if(!done){ seen(); abort(); } },11000);
+})();
+</script>
+<script>/* COOKIE CONSENT
+   The site itself sets no tracking cookies. This is the gate for anything that would: it shows only when a non-essential service is actually registered
+   (a <script type="text/plain" data-consent="analytics|marketing" data-src="..."> / <iframe data-consent data-src>, or BM_CONSENT.register(cat, fn)), or with ?consent=preview.
+   Nothing non-essential runs before a matching "yes". The choice is kept in localStorage (key bm_consent_v1) and can be reopened from the footer. */
+(function(){
+  var KEY='bm_consent_v1', CATS=['analytics','marketing'];
+  var queue={analytics:[],marketing:[]}, ran=[];
+  function read(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); return (o&&o.v===1)?o:null; }catch(e){ return null; } }
+  function write(o){ o.v=1; o.ts=new Date().toISOString(); try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  function hasServices(){ return CATS.some(function(c){ return queue[c].length>0; }) || !!document.querySelector('[data-consent]'); }
+  function run(cat){
+    if(ran.indexOf(cat)>-1) return; ran.push(cat);
+    queue[cat].forEach(function(fn){ try{ fn(); }catch(e){} });
+    [].slice.call(document.querySelectorAll('script[type="text/plain"][data-consent="'+cat+'"]')).forEach(function(old){
+      var n=document.createElement('script'); [].slice.call(old.attributes).forEach(function(a){ if(a.name!=='type'&&a.name!=='data-src'&&a.name!=='data-consent') n.setAttribute(a.name,a.value); });
+      if(old.dataset.src) n.src=old.dataset.src; else n.text=old.text; old.parentNode.replaceChild(n,old); });
+    [].slice.call(document.querySelectorAll('iframe[data-consent="'+cat+'"][data-src]')).forEach(function(i){ i.src=i.dataset.src; });
+  }
+  function apply(c){ CATS.forEach(function(k){ if(c&&c[k]) run(k); }); }
+  var API=window.BM_CONSENT={ register:function(cat,fn){ if(!queue[cat]) return; queue[cat].push(fn); var c=read(); if(c&&c[cat]){ if(ran.indexOf(cat)>-1){ try{ fn(); }catch(e){} } else run(cat); } ready(evaluate); }, get:read, open:function(){ openSettings(); } };
+  var ui={built:false}, bannerEl, setEl, lastFocus, preview=new URLSearchParams(location.search).get('consent')==='preview';
+  function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstChild; }
+  function save(c){ var prev=read(), shrink=prev&&CATS.some(function(k){ return prev[k]&&!c[k]; }); write(c); apply(c); hide(bannerEl); closeSettings(); syncOpeners(); if(shrink) location.reload(); }
+  function hide(n){ if(n) n.hidden=true; }
+  function showBanner(){
+    if(!bannerEl){
+      bannerEl=el('<div class="bm-consent" role="region" aria-label="הסכמה לעוגיות" hidden><div class="bm-consent__card" role="dialog" aria-modal="false" aria-labelledby="bmcT" aria-describedby="bmcD">'
+        +'<h2 class="bm-consent__title" id="bmcT">הפרטיות שלך חשובה לנו</h2>'
+        +'<p class="bm-consent__text" id="bmcD">אנחנו משתמשים בעוגיות לתפעול, מדידה ושיווק. מדידה ושיווק יופעלו רק באישורכם. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
+        +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="all">אישור הכל</button><button type="button" class="bm-btn bm-btn--secondary" data-act="none">דחיית עוגיות לא חיוניות</button><button type="button" class="bm-consent__more" data-act="set">הגדרות עוגיות</button></div></div></div>');
+      document.body.appendChild(bannerEl);
+      bannerEl.addEventListener('click',function(e){ var a=e.target.closest('[data-act]'); if(!a) return; var t=a.dataset.act; if(t==='all') save({analytics:true,marketing:true}); else if(t==='none') save({analytics:false,marketing:false}); else openSettings(); });
+    }
+    bannerEl.hidden=false;
+  }
+  function openSettings(){
+    var c=read()||{analytics:false,marketing:false}; lastFocus=document.activeElement;
+    if(!setEl){
+      setEl=el('<div class="bm-consent-set" hidden><div class="bm-consent-set__card" role="dialog" aria-modal="true" aria-labelledby="bmsT">'
+        +'<button type="button" class="bm-consent-x" data-act="x" aria-label="סגירה">×</button>'
+        +'<h2 class="bm-consent__title" id="bmsT">הגדרות עוגיות</h2><p class="bm-consent__text">בחרו אילו עוגיות להפעיל. הבחירה נשמרת בדפדפן ואפשר לשנות אותה בכל עת. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
+        +'<div class="bm-cat"><b>חיוניות</b><span class="bm-cat__tag">תמיד פעילות</span><p>נדרשות לתפעול האתר, לאבטחה ולשמירת בחירת הפרטיות שלך. לא ניתן לכבות אותן.</p></div>'
+        +'<div class="bm-cat"><b id="bmA">מדידה ואנליטיקה</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmA" aria-checked="false" data-cat="analytics"></button><p>עוזרות להבין כיצד משתמשים באתר, באופן מצטבר, כדי לשפר אותו.</p></div>'
+        +'<div class="bm-cat"><b id="bmM">שיווק ופרסום</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmM" aria-checked="false" data-cat="marketing"></button><p>מאפשרות להציג תכנים ופרסומות רלוונטיים ולמדוד את יעילותם.</p></div>'
+        +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="save">שמירת הבחירה</button><button type="button" class="bm-btn bm-btn--secondary" data-act="all">אישור הכל</button><button type="button" class="bm-consent__more" data-act="none">דחיית הכל</button></div></div></div>');
+      document.body.appendChild(setEl);
+      setEl.addEventListener('click',function(e){
+        if(e.target===setEl){ closeSettings(); return; }
+        var sw=e.target.closest('.bm-sw'); if(sw){ sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')==='true'?'false':'true'); return; }
+        var a=e.target.closest('[data-act]'); if(!a) return; var t=a.dataset.act;
+        if(t==='x') closeSettings(); else if(t==='all') save({analytics:true,marketing:true}); else if(t==='none') save({analytics:false,marketing:false});
+        else if(t==='save'){ var o={}; [].forEach.call(setEl.querySelectorAll('.bm-sw'),function(b){ o[b.dataset.cat]=b.getAttribute('aria-checked')==='true'; }); save(o); }
+      });
+      setEl.addEventListener('keydown',function(e){
+        if(e.key==='Escape'){ closeSettings(); return; }
+        if(e.key!=='Tab') return; var f=[].slice.call(setEl.querySelectorAll('button,a[href]')).filter(function(n){ return n.offsetParent!==null; }); if(!f.length) return;
+        var first=f[0], last=f[f.length-1]; if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+      });
+    }
+    [].forEach.call(setEl.querySelectorAll('.bm-sw'),function(b){ b.setAttribute('aria-checked',c[b.dataset.cat]?'true':'false'); });
+    setEl.hidden=false; var x=setEl.querySelector('.bm-consent-x'); if(x) x.focus();
+  }
+  function closeSettings(){ if(setEl&&!setEl.hidden){ setEl.hidden=true; if(lastFocus&&lastFocus.focus) try{ lastFocus.focus(); }catch(e){} } }
+  function syncOpeners(){ [].forEach.call(document.querySelectorAll('[data-consent-open]'),function(b){ b.hidden=!ui.active; }); }
+  var wired=false;
+  function evaluate(){
+    ui.active=hasServices()||preview; var c=read();
+    if(!wired){ wired=true; if(c) apply(c); document.addEventListener("click",function(e){ var o=e.target.closest("[data-consent-open]"); if(o){ e.preventDefault(); openSettings(); } }); }
+    syncOpeners();
+    if(ui.active&&!c&&(!bannerEl||bannerEl.hidden)) showBanner();   /* nothing that needs consent: no banner, no footer link */
+  }
+  function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+  ready(evaluate);
 })();
 </script>
 </body>
