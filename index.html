@@ -1236,7 +1236,7 @@ footer{margin:0 var(--bm-gap-cards) var(--bm-gap-cards);border-radius:28px;backg
 .closing .contact .ct-ico{flex:none;width:30px;height:30px;object-fit:contain;border-radius:8px;display:block}
 .closing .contact .bm-btn__chip{margin-inline-start:auto}
 /* contact buttons: strong brand-charcoal grey, soft glass (blur over the video wall, light rim) */
-.closing .contact{--bm-lens-s-fill:rgba(var(--bm-rgb-charcoal),.66);--bm-lens-s-ink:var(--bbm-pearl);--bm-lens-s-rim1:rgba(var(--bm-rgb-white),.34);--bm-lens-s-rim0:rgba(var(--bm-rgb-white),.08);--bm-lens-s-rim2:rgba(var(--bm-rgb-white),.26);--bm-lens-s-lit:rgba(var(--bm-rgb-white),.3);--bm-lens-s-litb:rgba(var(--bm-rgb-white),.08);--bm-lens-s-glow:.06;--bm-lens-s-crest:rgba(var(--bm-rgb-white),.22);--bm-lens-s-sweep:rgba(var(--bm-rgb-white),.22);--bm-lens-s-press:rgba(var(--bm-rgb-black),.4);--bm-lens-shd:rgba(var(--bm-rgb-black),.5)}
+/* (contact pills now use the standard on-dark secondary lens; charcoal override removed in STEP 9) */
 
 /* ---- scrapbook stickers + parallax (decorative only, no text) ---- */
 .stk{position:absolute;z-index:4;pointer-events:none;translate:calc(var(--px,0)*var(--k,10)*1px) calc(var(--py,0)*var(--k,10)*1px);transition:translate var(--bm-dur-fast) ease-out}
@@ -1769,6 +1769,96 @@ html.vi-pre:not(.vi-show) #hz{display:none}
 .vi-skip:hover,.vi-skip:focus-visible{background:rgba(106,30,45,.85)}
 @media(prefers-reduced-motion:reduce){.vi{display:none!important}}
 </style>
+<style id="bm-clean">
+/* ===== CLEAN LAYER · stage 1 (2026-12-07) — one editorial type scale + quieter titles. Delete this whole block to undo. ===== */
+:root{--bm-h2:clamp(2rem,3.9vw,3.1rem)}
+/* one size for the main section titles (was 80 / 61 / 45 px on the same screen) */
+section.bts .bts-copy h2,section.desk h2,section.about h2,section.bl h2.reveal,section.bl .bl-ph h3,section.bl .bl-found h3{font-size:var(--bm-h2);line-height:1.1;letter-spacing:-.012em}
+/* the work headline stays on ONE line on every screen: it scales with the width instead of wrapping */
+.work .sec-hd h2.work-title{font-size:clamp(.74rem,3.9vw,2.7rem);line-height:1.2;letter-spacing:-.012em;white-space:nowrap;max-width:none;margin-inline:auto}
+.work .sec-hd h2.work-title .line1{white-space:nowrap}
+@media(min-width:600px){.work .sec-hd h2.work-title{font-size:clamp(1rem,3.6vw,2.7rem)}}
+/* second level: small section titles (logo strip, contact form) */
+:root{--bm-h3:clamp(1.4rem,2.6vw,2.1rem)}
+#brands .trusted-title,.cf-title{font-size:var(--bm-h3)}
+
+/* ---- STEP 2 · shadows: two tiers. Tiles/cards share one soft shadow, the big section cards share --bm-shadow-lg (buttons/glass keep their own lens shadows) ---- */
+:root{--bm-shadow-tile:0 14px 24px -16px rgba(var(--bm-rgb-charcoal),.34)}
+.vs-t:not(:hover):not(:focus-visible),.ai-projects img,#brands .tile,section.bts .im,.feed-card{box-shadow:var(--bm-shadow-tile)}
+.work .vs-card,.rs-stage,section.trusted,.ai-projects{box-shadow:var(--bm-shadow-lg)}
+
+/* ---- STEP 3 · corners: images and cards sit on the existing scale (12 / 20 / 30 / section 40) instead of 22 / 24 / 34 ---- */
+.ai-projects img,.about img.about-pic,section.about .about-pic img{border-radius:var(--bm-radius-md)}
+.about-pic{border-radius:var(--bm-radius-lg)}
+section.intro .intro-lines{border-radius:var(--bm-radius-section)}
+footer{border-radius:var(--bm-radius-lg)}
+
+/* ---- intro portrait (2026-12-07): her new studio photo, rounded like the other image cards ---- */
+section.intro .intro-photo>img:first-child{border-radius:var(--bm-radius-lg);aspect-ratio:1122/1402;object-fit:cover}
+
+/* ---- STEP 4 · quieter backgrounds and one vertical rhythm ---- */
+.desk{background-image:none}                                  /* the dot grid behind the services folders */
+section.desk{padding-block:clamp(48px,6.13vw,78.5px)}
+section.bl{padding-block:clamp(48px,6.13vw,78.5px)}
+/* titles on the light sections: a hairline shadow instead of the heavy one (the dark sections keep their soft glow) */
+section.desk h2,section.about h2,section.bl h2,section.bl .bl-head h2,.work .sec-hd h2.work-title,.sk-head h2{filter:drop-shadow(0 1px 2px rgba(var(--bm-rgb-black),.10))}
+
+/* ---- FAQ (2026-12-07): five questions answered only with what the site already says; no prices / terms invented ---- */
+section.faq{padding-block:clamp(48px,6.13vw,78.5px)}
+section.faq .faq-wrap{max-width:820px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+section.faq h2{font-family:var(--serif-he);font-weight:800;font-size:var(--bm-h2);line-height:1.1;letter-spacing:-.012em;text-align:center;margin:0 0 clamp(20px,3vw,34px);background:var(--gt-dark);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 2px rgba(var(--bm-rgb-black),.10))}
+.faq-i{background:rgba(var(--bm-rgb-white),.72);border:1px solid rgba(var(--bm-rgb-charcoal),.08);border-radius:var(--bm-radius-md);box-shadow:var(--bm-shadow-tile);margin-bottom:12px;overflow:hidden}
+.faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:18px 22px;font:700 clamp(1rem,1.4vw,1.12rem)/1.4 var(--body,"Heebo",sans-serif);color:var(--bbm-charcoal)}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:var(--bm-radius-round);background:var(--bbm-burgundy);color:var(--bbm-pearl);font:700 1.3rem/1 var(--body,"Heebo",sans-serif);transition:transform .25s var(--bm-ease-standard,ease)}
+.faq-i[open] summary::after{transform:rotate(45deg)}
+.faq-i summary:focus-visible{outline:2px solid var(--bbm-burgundy);outline-offset:-2px;border-radius:var(--bm-radius-md)}
+.faq-i p{margin:0;padding:0 22px 20px;color:rgba(var(--bm-rgb-charcoal),.82);line-height:1.75;font-size:clamp(.95rem,1.25vw,1.04rem)}
+@media(prefers-reduced-motion:reduce){.faq-i summary::after{transition:none}}
+/* STEP 5: one body-copy size (16px / 1.75) for the main paragraphs */
+.work .mission-note,section.bts .bts-copy p,section.about p,section.desk .desk-hint{font-size:1rem;line-height:1.75}
+/* STEP 6: intro portrait in the same glass frame as the about portrait */
+section.intro .intro-photo{background:var(--bm-surface-white);padding:10px;border-radius:var(--bm-radius-lg);box-shadow:var(--bm-shadow-lg),inset 0 0 0 1px rgba(var(--bm-rgb-charcoal),.06)}
+section.intro .intro-photo>img:first-child{border-radius:22px;filter:none}
+section.about .about-grid p strong{color:var(--bbm-burgundy);font-weight:700}
+/* about: wider text column so the longer bio does not tower over the portrait */
+@media(min-width:761px){section.about .about-grid{grid-template-columns:.85fr 1.3fr;max-width:1140px;align-items:center}}
+
+/* STEP 7: intro = pill + editorial headline + paragraph (iOS emoji as images) */
+section.intro .intro-lines{text-align:right;container-type:inline-size}
+section.intro .intro-pill{display:inline-block;margin:0 0 clamp(18px,2.4vw,26px);padding:.7em 1.4em;white-space:nowrap;border-radius:var(--bm-radius-pill);font-family:var(--serif-he);font-weight:600;font-size:clamp(.66rem,4.1cqi,.92rem);line-height:1.3;letter-spacing:.01em;color:var(--bbm-stone);background:linear-gradient(135deg,var(--bbm-burgundy) 0%,var(--bbm-burgundy-700) 55%,var(--bbm-burgundy-900) 100%);border:1px solid rgba(var(--bm-rgb-champagne),.38);box-shadow:0 8px 18px -10px rgba(var(--bm-rgb-black),.55),inset 0 1px 0 rgba(var(--bm-rgb-white),.16)}
+section.intro .intro-headline{position:relative;margin:0 0 clamp(16px,2vw,22px);font-family:var(--serif-he);font-weight:800;font-size:clamp(1.2rem,7.8cqi,2.35rem);line-height:1.22;color:var(--bm-surface-page);-webkit-text-fill-color:var(--bm-surface-page);background:none;filter:none;text-shadow:none}
+section.intro .intro-headline>span{display:block}
+section.intro .intro-emo{display:block;height:auto;filter:drop-shadow(0 8px 10px rgba(var(--bm-rgb-black),.35))}
+section.intro .intro-emo--head{position:absolute;inset-inline-end:0;top:-.08em;width:1.5em;aspect-ratio:1;rotate:-8deg}
+section.intro .intro-para{display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,18px)}
+section.intro .intro-para p{flex:1;margin:0;font-family:var(--body);font-weight:400;font-size:clamp(.94rem,1.4vw,1rem);line-height:1.85;color:rgba(var(--bm-rgb-cream),.9)}
+section.intro .intro-emo--brain{flex:none;width:clamp(30px,3.2vw,38px);aspect-ratio:1;margin-top:.2em}
+
+/* STEP 7b: intro on the cream page, no card (chosen variant A) */
+section.intro .intro-lines{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;padding:0;overflow:visible}
+section.intro .intro-lines::before{display:none}
+section.intro .intro-headline{background:var(--bm-gradient-wine);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+section.intro .intro-emo{filter:drop-shadow(0 8px 10px rgba(var(--bm-rgb-charcoal),.22))}
+section.intro .intro-para{position:relative;display:block;padding-inline-end:clamp(46px,5vw,60px)}
+section.intro .intro-para p{font-weight:700;font-size:clamp(1rem,1.75vw,1.18rem);line-height:1.8;color:var(--bbm-charcoal)}
+section.intro .intro-emo--brain{position:absolute;inset-inline-end:0;top:.1em;width:clamp(34px,3.8vw,46px);margin:0}
+/* STEP 7c: brain under the text, CTA, stats */
+section.intro .intro-para{padding-inline-end:0}
+section.intro .intro-act{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:clamp(16px,2vw,22px)}
+section.intro .intro-act .bm-btn{align-self:flex-start}
+section.intro .intro-emo--brain{position:static;width:clamp(36px,3.8vw,46px);margin:0}
+section.intro .intro-stats{list-style:none;margin:clamp(22px,2.6vw,30px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px)}
+section.intro .intro-stats li{display:flex;flex-direction:column;gap:6px;padding:clamp(12px,1.6vw,18px) clamp(10px,1.4vw,16px);background:rgba(var(--bm-rgb-white),.72);border:1px solid rgba(var(--bm-rgb-charcoal),.08);border-radius:var(--bm-radius-md);box-shadow:var(--bm-shadow-tile)}
+section.intro .intro-stats b{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--serif-he);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1;background:var(--bm-gradient-wine);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+section.intro .intro-stats span{font-family:var(--body);font-weight:500;font-size:clamp(.74rem,1.05vw,.86rem);line-height:1.35;color:#473d3f}
+/* STEP 8: work title without the pill around "אסטרטגיית סושיאל"; brain emoji to the side */
+.work .sec-hd h2.work-title b{display:inline;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+section.intro .intro-act{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+/* STEP 10: gentle waving hand next to "נעים להכיר" */
+section.about h2 .about-wave{display:inline-block;vertical-align:-.08em;width:.82em;height:auto;margin-inline-start:.12em;transform-origin:70% 75%;animation:hiWave 3.6s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(var(--bm-rgb-charcoal),.22));-webkit-text-fill-color:initial}
+@media(prefers-reduced-motion:reduce){section.about h2 .about-wave{animation:none}}
+</style>
 </head>
 <body>
 <!-- INTRO: fixed cover that autoplays the camera-into-the-laptop video on arrival, then melts into the real site (see the script at the end of the page) -->
@@ -1838,16 +1928,17 @@ html.vi-pre:not(.vi-show) #hz{display:none}
 <section class="intro">
   <div class="intro-wrap">
     <div class="intro-lines">
-      <p class="reveal intro-title">היי, אני מוריה <span class="wave" aria-hidden="true">👋</span></p>
-      <p class="reveal intro-subtitle">אסטרטגית סושיאל, משווקת ומנהלת סושיאל ודיגיטל לעסקים, חברות ומותגים גדולים.</p>
-      <p class="reveal intro-body">עם ניסיון מקצועי בתחום מאז 2023.</p>
-      <p class="reveal intro-body">🎯 אני מלווה עסקים בייעוץ ובבניית אסטרטגיות סושיאל, הפקת ימי צילום ותוכן שמחבר בין המותג למטרות העסקיות שלו.</p>
-      <p class="reveal intro-body">אני מתאימה לכל מותג שפה שמשלבת בין הקידמה (טרנדים, AI וכו׳), שפת הסושיאל והרלוונטיות ברשת.</p>
-      <p class="reveal intro-body">🧠 אני מחברת בין חשיבה עסקית, פסיכולוגיה צרכנית, אסטרטגיה וקריאייטיב, כדי לבנות למותגים נוכחות מדויקת שמחוברת למטרות העסקיות שלהם.</p>
-      <p class="reveal intro-body">📌 אני מתחילה בהבנת המותג, הקהל והיעדים.</p>
-      <p class="reveal intro-body">משם אני בונה אסטרטגיה, מפתחת רעיונות ומתרגמת אותם לתוכן סושיאל שמייצר חיבור ותוצאות 💸</p>
+      <p class="reveal intro-pill">ניהול סושיאל · צילומי סושיאל · ליווי ואסטרטגיה</p>
+      <h2 class="reveal intro-headline"><span>למותג שלכם יש סיפור,</span><span>הגיע הזמן שכולם יכירו אותו.</span><img class="intro-emo intro-emo--head" src="אלמנטים/cut/emo-bubble.png" alt="" width="96" height="96" loading="lazy"></h2>
+      <div class="reveal intro-para"><p>כל תהליך מתחיל בהיכרות עם המותג, הקהל והיעדים שלו. משם אני בונה אסטרטגיה, מפתחת רעיונות ומתרגמת את הזהות והסיפור של המותג לתוכן שמבטא את הייחוד שלו, מדבר לקהל הנכון ומקדם את המטרות העסקיות שלו.</p></div>
+      <div class="reveal intro-act"><a class="bm-btn bm-btn--primary" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">אני רוצה להתחיל</span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><img class="intro-emo intro-emo--brain" src="אלמנטים/cut/emo-brain.png" alt="" width="64" height="64" loading="lazy"></div>
+      <ul class="reveal intro-stats">
+        <li><b>3+</b><span>שנות ניסיון</span></li>
+        <li><b>12+</b><span>עסקים ומותגים בליווי</span></li>
+        <li><b>100+</b><span>צילומי סושיאל</span></li>
+      </ul>
     </div>
-    <div class="intro-photo reveal"><img src="תמונות/intro-moriya-frame.webp" alt="מוריה מימון" loading="lazy" width="1192" height="1320"><span class="stk intro-apps" aria-hidden="true" style="--k:10"><img src="כישורים/logos/instagram.png" alt="" loading="lazy"><img src="כישורים/logos/tiktok.png" alt="" loading="lazy"><img src="אלמנטים/cut/ic-meta.webp" alt="" loading="lazy"></span></div>
+    <div class="intro-photo reveal"><img src="תמונות/moriya-intro.webp" alt="מוריה מימון" loading="lazy" width="1122" height="1402"><span class="stk intro-apps" aria-hidden="true" style="--k:10"><img src="כישורים/logos/instagram.png" alt="" loading="lazy"><img src="כישורים/logos/tiktok.png" alt="" loading="lazy"><img src="אלמנטים/cut/ic-meta.webp" alt="" loading="lazy"></span></div>
   </div>
   <div class="intro-dock reveal" aria-hidden="true"><img src="אלמנטים/cut/sc-dock.webp" alt="" loading="lazy"></div>
 </section>
@@ -2115,13 +2206,27 @@ html.vi-pre:not(.vi-show) #hz{display:none}
   <div class="about-grid">
     <div class="about-pic reveal has-img"><img src="תמונות/about-moriya.webp" alt="מוריה מימון" loading="lazy"></div>
     <div class="reveal">
-      <h2>נעים להכיר</h2>
-      <div class="role">מוריה מימון · אסטרטגית סושיאל ודיגיטל · מנהלת סושיאל · קריאייטיב ותוכן</div>
-      <p>הקריירה שלי התחילה בעולם הביטוח התאגידי, שם למדתי להבין צרכים עסקיים, לעבוד עם ארגונים ולנהל תהליכים מורכבים. אחרי כמעט עשור בחרתי לקחת את הניסיון הזה לעולם השיווק והדיגיטל.</p>
-      <p>למדתי שיווק דיגיטלי, פסיכולוגיה צרכנית, מיתוג ועיצוב, ומאז אני מחברת בין חשיבה עסקית, אסטרטגיית סושיאל, קריאייטיב, תוכן וטכנולוגיה.</p>
-      <p>אני עובדת עם מותגים ועסקים שרוצים לבנות נוכחות דיגיטלית עם תפקיד ברור, למשוך את הקהל הנכון, לבנות העדפה ולחבר בין תוכן לתוצאה.</p>
-      <a class="mini-cta bm-btn bm-btn--primary bm-btn--wide" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">אם אתם מחפשים מישהי שחושבת אסטרטגיה ומביאה אותה לביצוע, בואו נדבר </span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <h2>נעים להכיר <img class="about-wave" src="אלמנטים/cut/wave.png" alt="" width="253" height="251" loading="lazy"></h2>
+      <div class="role">מוריה מימון | משווקת ואסטרטגית | מנהלת סושיאל ויוצרת תוכן</div>
+      <p>את דרכי בתחום הסושיאל התחלתי בשנת 2023. למדתי שיווק דיגיטלי, פסיכולוגיה צרכנית וכתיבת תוכן, והעמקתי בהבנת הקשר בין מותגים, קהלים והתנהגות צרכנית.</p>
+      <p>כיום אני מלווה עסקים, חברות ומותגים בבניית נוכחות דיגיטלית שמקדמת את היעדים העסקיים שלהם. הגישה שלי משלבת חשיבה עסקית, הבנת הקהל, שפת הסושיאל והיכרות עם מגמות, אלגוריתמים וכלי AI.</p>
+      <p>כל תהליך מתחיל בהבנת המותג, הקהל והיעדים. משם אני בונה אסטרטגיה ומובילה את התהליך משלב הרעיון והתכנון ועד ליצירת התוכן, ימי הצילום והניהול השוטף.</p>
+      <p>המטרה שלי היא לתרגם את הסיפור והערכים של המותג שלכם לנוכחות דיגיטלית שמושכת את הקהל הנכון, בונה רלוונטיות ומחברת בין תוכן לתוצאות עסקיות. 💰</p>
+      <a class="mini-cta bm-btn bm-btn--primary bm-btn--wide" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">בואו נדבר</span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
     </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faqT">
+  <div class="faq-wrap reveal">
+    <h2 id="faqT">שאלות שבטח תרצו לשאול</h2>
+    <details class="faq-i"><summary>איך מתחילים לעבוד יחד?</summary><p>משאירים פרטים ומתחילים בשיחת היכרות, שבה אנחנו מבינים מה העסק צריך ומה המטרה שלכם. משם אני ממשיכה לתהליך אפיון ובניית אסטרטגיה, כדי שהתוכן יוביל לתוצאות למטרה העסקית שלכם.</p></details>
+    <details class="faq-i"><summary>הצילומים נעשים על ידך?</summary><p>כן. הצילומים הם חלק מרכזי בתהליך בניית התוצרים, ולכן אני מגיעה לצלם בעצמי.</p></details>
+    <details class="faq-i"><summary>כמה פעמים בחודש נפגשים?</summary><p>בדרך כלל יש יום צילום אחד בחודש. שיחת ההיכרות הראשונה יכולה להתקיים גם בזום, וכל שאר המפגשים מתקיימים בזום.</p></details>
+    <details class="faq-i"><summary>יש התחייבות?</summary><p>כדי להספיק לראות תוצאות, ההתקשרות המומלצת היא ליווי של 3 חודשים לפחות.</p></details>
+    <details class="faq-i"><summary>את מנהלת גם קמפיינים ממומנים?</summary><p>לא. אני בונה את התשתית הנכונה לעמוד ומכינה אותו גם לקמפיינים ממומנים.</p></details>
+    <details class="faq-i"><summary>את עובדת גם עם לקוחות מחוץ למרכז?</summary><p>כן. כשנדרשת הגעה לצילומים, אני מגיעה לכל האזור שבין נתניה בצפון לאשדוד בדרום.</p></details>
   </div>
 </section>
 
@@ -3257,7 +3362,7 @@ if(waFab&&waFooter){
  var lb=el('div','lb'); lb.setAttribute('aria-hidden','true'); var a=el('i'), b=el('i'); lb.appendChild(a); lb.appendChild(b); sec.insertBefore(lb,sec.firstChild);
  var cur=a, last='';
  function show(u){ if(u===last) return; last=u; var n=(cur===a)?b:a, prev=cur; cur=n; var im=new Image(); im.onload=function(){ if(cur!==n) return; n.style.backgroundImage='url("'+u+'")'; n.classList.add('on'); prev.classList.remove('on'); }; im.src=u; }
- var play=el('button','bts-play bm-btn bm-btn--primary bm-btn--sm'); play.type='button'; play.innerHTML='<span class="bm-btn__label">צפו עכשיו</span><span class="bm-btn__chip"><svg class="is-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'; copy.insertBefore(play,copy.querySelector('h2'));
+ var play=el('button','bts-play bm-btn bm-btn--primary'); play.type='button'; play.innerHTML='<span class="bm-btn__label">צפו עכשיו</span><span class="bm-btn__chip"><svg class="is-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'; copy.insertBefore(play,copy.querySelector('h2'));
  play.addEventListener('click',function(){ var c=sec.querySelector('.slide.active .reel'); if(c) c.click(); });
  var nf=el('div','bts-nflx'); nf.appendChild(el('h4',null,'פרקים')); var row=el('div','bts-row'); nf.appendChild(row); sec.appendChild(nf);
  var tops=[];
