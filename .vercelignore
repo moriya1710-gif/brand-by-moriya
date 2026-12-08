@@ -1,0 +1,2 @@
+# Netlify-only config: Vercel ignores it, so it must not be served as a public file there.
+_headers
