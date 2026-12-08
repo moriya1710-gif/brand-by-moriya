@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BRAND BY MORIYA · Dare to be Desired</title>
-<meta name="description" content="מוריה מימון - אסטרטגית סושיאל ודיגיטל, משווקת ומנהלת סושיאל לעסקים, חברות ומותגים גדולים. אסטרטגיית סושיאל, ניהול סושיאל, קריאייטיב ותוכן, ליווי וייעוץ.">
+<meta name="description" content="מוריה מימון - אסטרטגית סושיאל ודיגיטל, משווקת ומנהלת סושיאל לעסקים, חברות ומותגים גדולים. ניהול סושיאל, קריאייטיב ותוכן, ליווי, ייעוץ ואסטרטגיה.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://brandbymoriya.netlify.app/">
 <meta name="theme-color" content="#131011">
@@ -598,7 +598,7 @@ body{font-weight:400}
   --fs:calc((100vw - 2*var(--pad))/68);
   font-size:min(var(--fs),16.5px);
   max-width:68em;margin:0 auto;position:relative;z-index:2;
-  display:grid;grid-template-columns:16em minmax(0,1fr) 16em;grid-template-rows:auto auto auto;column-gap:1em;row-gap:2.2em;
+  display:grid;grid-template-columns:16em minmax(0,1fr) 16em;grid-template-rows:auto auto;column-gap:1em;row-gap:2.2em;
 }
 .desk-photo{grid-column:2;grid-row:1/3;align-self:center;position:relative;justify-self:center;width:min(100%,33em)}
 .desk-photo img{width:100%;height:auto;display:block;mix-blend-mode:multiply;filter:contrast(1.07) brightness(1.015);
@@ -613,9 +613,8 @@ body{font-weight:400}
 .desk-stage.on .unit{opacity:1;transform:rotate(var(--tilt,0deg))}
 .u1{grid-column:1;grid-row:1;align-self:start;--tilt:-2.5deg;margin-top:-1.4em}
 .u2{grid-column:1;grid-row:2;align-self:end;--tilt:2deg;margin-bottom:-.6em}
-.u3{grid-column:3;grid-row:2;align-self:end;--tilt:-2deg;margin-bottom:-1.2em}
-.u4{grid-column:3;grid-row:1;align-self:start;--tilt:2.5deg;margin-top:.6em}
-.u5{grid-column:2;grid-row:3;justify-self:center;align-self:start;--tilt:-1.5deg;margin-top:-1.2em}
+.u3{grid-column:3;grid-row:1;align-self:start;--tilt:2.5deg;margin-top:.6em}
+.u5{grid-column:3;grid-row:2;align-self:end;--tilt:-2deg;margin-bottom:-1.2em}
 
 .fold{position:absolute;left:50%;bottom:4.9em;width:11.2em;height:8.9em;transform:translateX(-50%);filter:drop-shadow(0 .5em 1em rgba(var(--bm-rgb-charcoal),.14));transition:transform .6s var(--bm-ease-spring)}
 .fold svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -679,9 +678,8 @@ html.win-open{overflow:hidden}
 @media(max-width:980px){
   .desk-stage{--fs:calc((100vw - 2*var(--pad) - 10px)/32.8);font-size:min(var(--fs),16px);display:grid;grid-template-columns:repeat(2,16em);justify-content:center;gap:1.4em .8em;max-width:none}
   .desk-photo{grid-column:1/3;grid-row:1;width:min(100%,32em);margin-bottom:.4em}
-  .u1,.u2,.u3,.u4{grid-column:auto;grid-row:auto;margin:0;align-self:auto}
-  .u1{grid-column:1;grid-row:2}.u2{grid-column:2;grid-row:2}.u4{grid-column:1;grid-row:3}.u3{grid-column:2;grid-row:3}
-  .u5{grid-column:1/3;grid-row:4;justify-self:center;margin:0;align-self:auto}
+  .u1,.u2,.u3,.u5{grid-column:auto;grid-row:auto;margin:0;align-self:auto}
+  .u1{grid-column:1;grid-row:2}.u2{grid-column:2;grid-row:2}.u3{grid-column:1;grid-row:3}.u5{grid-column:2;grid-row:3}
   .unit{height:18.4em}
 }
 @media(max-width:560px){.win-cols{grid-template-columns:1fr}.desk h2{max-width:13ch}}
@@ -1552,7 +1550,7 @@ section.bts h2,#brands h2,#brands .trusted-title,section.intro h2,.feed-pin h2{f
 
 /* ---- round 22: 5th hero chip (AI videos), feed without the burgundy card, bold brands line ---- */
 @media(max-width:700px){.hz .hz-caps .bm-pill{padding:6px 14px 6px 10px;font-size:.875rem}}
-@media(max-width:900px){.hz .hz-caps .hz-cap[data-svc="ai"]{grid-column:1/3;justify-self:center}}
+
 /* scroll-down glass arrow: fixed round Lens glass (wine), jumps straight to the contact form; fades out while the contact section / footer is on screen */
 .bm-round.down-fab{--s:52px;--fill:var(--bm-lens-p-fill);--ink:var(--bm-lens-p-ink);--r1:var(--bm-lens-p-rim1);--r0:var(--bm-lens-p-rim0);--r2:var(--bm-lens-p-rim2);--lit:var(--bm-lens-p-lit);--litb:var(--bm-lens-p-litb);--glow:var(--bm-lens-p-glow);--crest:var(--bm-lens-p-crest);--sweep:var(--bm-lens-p-sweep);--press:var(--bm-lens-p-press);
   position:fixed;z-index:500;bottom:calc(24px + env(safe-area-inset-bottom));right:calc(24px + env(safe-area-inset-right));cursor:pointer;
@@ -1943,6 +1941,16 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
   .rs-search{width:min(23em,calc(100% - 24px))}
   .rs-t img{max-width:96%;max-height:92%}
 }
+
+/* STEP 17 · hero service pills = pearl glass (burgundy stays reserved for the call-to-action buttons); social icons are the real app icons, no circles */
+.hz .hz-cap.bm-pill,.hz .hz-cap.bm-pill[aria-pressed=true]{--fill:rgba(var(--bm-rgb-white),.66);--ink:var(--bbm-charcoal);--r1:rgba(var(--bm-rgb-white),.95);--r0:rgba(var(--bm-rgb-champagne),.5);--r2:rgba(var(--bm-rgb-white),.95);--lit:rgba(var(--bm-rgb-white),.9);--crest:rgba(var(--bm-rgb-white),.5);--sweep:rgba(var(--bm-rgb-white),.7);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 10px 20px -12px rgba(var(--bm-rgb-charcoal),.4),0 2px 6px -2px rgba(var(--bm-rgb-charcoal),.12),inset 0 1px 0 rgba(var(--bm-rgb-white),.95)}
+.hz .hz-cap.bm-pill[aria-pressed=true]{--fill:rgba(var(--bm-rgb-white),.94);--ink:var(--bbm-burgundy);--r1:rgba(var(--bm-rgb-burgundy),.7);--r0:rgba(var(--bm-rgb-burgundy),.5);--r2:rgba(var(--bm-rgb-burgundy),.7);box-shadow:0 10px 22px -10px rgba(var(--bm-rgb-burgundy),.5),inset 0 1px 0 rgba(var(--bm-rgb-white),.95)}
+.hz .ig-social a.bm-round{background:none;box-shadow:none;border-radius:12px;width:46px;height:46px;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.hz .ig-social a.bm-round::before,.hz .ig-social a.bm-round::after{display:none}
+.hz .ig-social a.bm-round img{width:100%;height:100%;border-radius:11px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(var(--bm-rgb-charcoal),.3))}
+@media(hover:hover){.hz .ig-social a.bm-round:hover{box-shadow:none;transform:translateY(-3px) scale(1.06)}}
+@media(max-width:700px){.hz .ig-social a.bm-round{width:42px;height:42px}}
 </style>
 </head>
 <body>
@@ -1971,7 +1979,7 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
     <div class="hz-main">
       <div class="hz-search" role="img" aria-label="Social &amp; content"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="hz-q"><b class="tx"></b></span><span class="hz-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
       <h1><span class="en">Brand <em>by</em> Moriya</span><span class="he">מוריה מימון</span></h1>
-      <div class="hz-caps" role="group" aria-label="בחרו שירות"><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="manage" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-phone.png" alt=""></span>ניהול סושיאל מדיה</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="shoot" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-camera.png" alt=""></span>ימי צילום ויצירת תוכן</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="strategy" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-brain.png" alt=""></span>אסטרטגיית סושיאל</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="consult" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-handshake.png" alt=""></span>ליווי וייעוץ</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="ai" aria-pressed="false"><span class="bm-pill__ico"><img src="שירותים/icons/ai-1.webp" alt=""></span>סרטוני AI</button></div>
+      <div class="hz-caps" role="group" aria-label="בחרו שירות"><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="manage" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-phone.png" alt=""></span>ניהול סושיאל מדיה</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="shoot" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-camera.png" alt=""></span>ימי צילום ויצירת תוכן</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="consult" aria-pressed="false"><span class="bm-pill__ico"><img src="אלמנטים/cut/emo-handshake.png" alt=""></span>ליווי, ייעוץ ואסטרטגיה</button><button type="button" class="hz-cap bm-pill bm-pill--icon" data-svc="ai" aria-pressed="false"><span class="bm-pill__ico"><img src="שירותים/icons/ai-1.webp" alt=""></span>סרטוני AI</button></div>
       <p class="hz-pick" aria-live="polite"><span class="hp-t">לחצו על שירות כדי לראות במה מדובר</span> <a class="hp-a bm-link" href="#services"><span class="hp-a-t">לשירותים</span><span class="bm-btn__chip"><svg class="is-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></p>
       <div class="ig-actions">
         <a class="btn-primary bm-btn bm-btn--primary" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor>בואו נדבר<span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
@@ -1980,7 +1988,7 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
       <div class="ig-social">
         <a href="https://instagram.com/moriya_maymon_social" target="_blank" rel="noopener" aria-label="Instagram" data-cursor class="bm-round bm-round--sm"><img src="כלים/instagram-logo.webp" alt="Instagram"></a>
         <a href="https://www.tiktok.com/@moriya_sociali" target="_blank" rel="noopener" aria-label="TikTok" data-cursor class="bm-round bm-round--sm"><img src="כלים/tiktok-logo.webp" alt="TikTok"></a>
-        <a class="bm-round bm-round--sm" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" aria-label="WhatsApp" data-cursor><img src="כלים/whatsapp-logo.webp" alt="WhatsApp"></a>
+        <a class="bm-round bm-round--sm" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" aria-label="WhatsApp" data-cursor><img src="כלים/whatsapp-icon.png" alt="WhatsApp"></a>
         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=moriya1710@gmail.com" target="_blank" rel="noopener" aria-label="Email" data-cursor class="bm-round bm-round--sm"><img src="כלים/GMAIL LOGO.png" alt="Gmail"></a>
       </div>
     </div>
@@ -2066,7 +2074,7 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
 <section class="intro">
   <div class="intro-wrap">
     <div class="intro-lines">
-      <p class="reveal intro-pill">ניהול סושיאל | צילומי סושיאל | ליווי ואסטרטגיה</p>
+      <p class="reveal intro-pill">ניהול סושיאל | צילומי סושיאל | ליווי, ייעוץ ואסטרטגיה</p>
       <h2 class="reveal intro-headline"><span>למותג שלכם יש סיפור,</span><span>הגיע הזמן שכולם יכירו אותו.</span><img class="intro-emo intro-emo--head" src="אלמנטים/cut/emo-bubble.png" alt="" width="96" height="96" loading="lazy"></h2>
       <div class="reveal intro-para"><p>כל תהליך מתחיל בהיכרות עם המותג, הקהל והיעדים שלו. משם אני בונה אסטרטגיה, מפתחת רעיונות ומתרגמת את הזהות והסיפור של המותג לתוכן שמבטא את הייחוד שלו, מדבר לקהל הנכון ומקדם את המטרות העסקיות שלו.</p></div>
       <div class="reveal intro-act"><a class="bm-btn bm-btn--primary" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">אני רוצה להתחיל</span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><img class="intro-emo intro-emo--brain" src="אלמנטים/cut/emo-brain.png" alt="" width="64" height="64" loading="lazy"></div>
@@ -2272,30 +2280,25 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
   </div>
   <div class="desk-stage">
     <div class="desk-photo"><img src="שירותים/moriya-services.webp" alt="מוריה מימון יושבת על הרצפה עם אייפון, חצובה, מצלמה, אייפד ומחשב" loading="lazy" width="1248" height="1261"></div>
-    <button class="unit u1" type="button" style="--n:0" data-svc="manage" data-n="01 / 05" data-en="SOCIAL MANAGEMENT" aria-haspopup="dialog" aria-label="ניהול סושיאל: לפתיחת פרטי השירות">
+    <button class="unit u1" type="button" style="--n:0" data-svc="manage" data-n="01 / 04" data-en="SOCIAL MANAGEMENT" aria-haspopup="dialog" aria-label="ניהול סושיאל: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.7em;--y:-5em;--r:-8deg;--w:4.4em;--p:1.4;--z:2;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/calendar.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:0.2em;--y:-8.4em;--r:4deg;--w:3.8em;--p:0.9;--z:3;--d:-0.7s"><span class="par"><span class="bob"><span class="cb"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"><svg class="ov" viewBox="0 0 228 360" aria-hidden="true"><rect x="26" y="62" width="66" height="9" rx="4.5" fill="#6A1E2D"/><g stroke="#2B2B2B" stroke-opacity=".12"><path d="M62 84v236M96 84v236M130 84v236M164 84v236M198 84v236"/></g><rect x="26" y="92" width="100" height="14" rx="7" fill="#6A1E2D"/><rect x="62" y="118" width="96" height="14" rx="7" fill="#C8A97E"/><rect x="92" y="144" width="86" height="14" rx="7" fill="#C9A7AA"/><rect x="40" y="170" width="70" height="14" rx="7" fill="#F2C4CE"/><rect x="110" y="196" width="86" height="14" rx="7" fill="#6A1E2D"/><rect x="66" y="222" width="92" height="14" rx="7" fill="#C8A97E"/><rect x="30" y="248" width="62" height="14" rx="7" fill="#C9A7AA"/><rect x="120" y="274" width="76" height="14" rx="7" fill="#F2C4CE"/></svg></span></span></span></span><span class="ico" style="--i:2;--x:5.9em;--y:-5em;--r:9deg;--w:2.7em;--p:1.7;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/iphone.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">01</b><span>ניהול סושיאל</span></span>
     </button>
-    <button class="unit u2" type="button" style="--n:1" data-svc="shoot" data-n="02 / 05" data-en="CONTENT PRODUCTION" aria-haspopup="dialog" aria-label="הפקת ימי צילום ותוכן לעסקים: לפתיחת פרטי השירות">
+    <button class="unit u2" type="button" style="--n:1" data-svc="shoot" data-n="02 / 04" data-en="CONTENT PRODUCTION" aria-haspopup="dialog" aria-label="הפקת ימי צילום ותוכן לעסקים: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.8em;--y:-4.8em;--r:-6deg;--w:4.8em;--p:1.4;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/camera.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-2.2em;--y:-9.2em;--r:-5deg;--w:3em;--p:0.9;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/light.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:2.2em;--y:-9.4em;--r:6deg;--w:4.2em;--p:1.2;--z:3;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/mic.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:3;--x:0.2em;--y:-5.4em;--r:3deg;--w:2.5em;--p:1;--z:2;--d:-2.1s"><span class="par"><span class="bob"><img src="שירותים/icons/tripod.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:4;--x:5.8em;--y:-4.6em;--r:-8deg;--w:4.4em;--p:1.7;--z:4;--d:-2.8s"><span class="par"><span class="bob"><img src="שירותים/icons/clapper.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
       <span class="lab"><b class="lt">02</b><span>הפקת ימי צילום ותוכן לעסקים</span></span>
     </button>
-    <button class="unit u3" type="button" style="--n:2" data-svc="consult" data-n="03 / 05" data-en="GUIDANCE & CONSULTING" aria-haspopup="dialog" aria-label="ליווי וייעוץ סושיאל: לפתיחת פרטי השירות">
-      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.4em;--y:-5.8em;--r:-6deg;--w:4.8em;--p:1.3;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-1em;--y:-9.4em;--r:9deg;--w:3.3em;--p:0.8;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:3.7em;--y:-8.6em;--r:-8deg;--w:3.5em;--p:1.5;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img class="app" src="כלים/instagram-logo.webp" alt="" loading="lazy"></span></span></span><span class="ico" style="--i:3;--x:6.3em;--y:-4em;--r:8deg;--w:3.5em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img class="app" src="כלים/tiktok-logo.webp" alt="" loading="lazy"></span></span></span></span>
+    <button class="unit u3" type="button" style="--n:2" data-svc="consult" data-n="03 / 04" data-en="GUIDANCE, CONSULTING & STRATEGY" aria-haspopup="dialog" aria-label="ליווי, ייעוץ ואסטרטגיה: לפתיחת פרטי השירות">
+      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.4em;--y:-5.8em;--r:-6deg;--w:4.8em;--p:1.3;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/ipad.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:-1em;--y:-9.4em;--r:9deg;--w:4em;--p:0.8;--z:2;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/brain.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:3.7em;--y:-8.6em;--r:-8deg;--w:3.5em;--p:1.5;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img class="app" src="כלים/instagram-logo.webp" alt="" loading="lazy"></span></span></span><span class="ico" style="--i:3;--x:6.3em;--y:-4em;--r:8deg;--w:3.5em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img class="app" src="כלים/tiktok-logo.webp" alt="" loading="lazy"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
-      <span class="lab"><b class="lt">03</b><span>ליווי וייעוץ סושיאל</span></span>
+      <span class="lab"><b class="lt">03</b><span>ליווי, ייעוץ ואסטרטגיה</span></span>
     </button>
-    <button class="unit u4" type="button" style="--n:3" data-svc="strategy" data-n="04 / 05" data-en="SOCIAL STRATEGY" aria-haspopup="dialog" aria-label="אסטרטגיית סושיאל: לפתיחת פרטי השירות">
-      <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-4.8em;--y:-6em;--r:-4deg;--w:7em;--p:1.2;--z:3;--d:-0.0s"><span class="par"><span class="bob"><img src="שירותים/icons/macbook.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:3.4em;--y:-9.4em;--r:8deg;--w:4.4em;--p:1.6;--z:4;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/brain.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:1.2em;--y:-5.2em;--r:7deg;--w:3.2em;--p:0.9;--z:2;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/clipboard.png" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:3;--x:6.2em;--y:-4.2em;--r:-10deg;--w:4.1em;--p:1.9;--z:4;--d:-2.1s"><span class="par"><span class="bob"><img src="שירותים/icons/target.png" alt="" loading="lazy" decoding="async"></span></span></span></span>
-      <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
-      <span class="lab"><b class="lt">04</b><span>אסטרטגיית סושיאל</span></span>
-    </button>
-    <button class="unit u5" type="button" style="--n:4" data-svc="ai" data-n="05 / 05" data-en="AI VIDEO CREATION" aria-haspopup="dialog" aria-label="יצירת סרטוני AI: לפתיחת פרטי השירות">
+    <button class="unit u5" type="button" style="--n:4" data-svc="ai" data-n="04 / 04" data-en="AI VIDEO CREATION" aria-haspopup="dialog" aria-label="יצירת סרטוני AI: לפתיחת פרטי השירות">
       <span class="icons" aria-hidden="true"><span class="ico" style="--i:0;--x:-5.2em;--y:-5.6em;--r:-7deg;--w:4.4em;--p:1.3;--z:3;--d:0s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-1.webp" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:1;--x:0.2em;--y:-9em;--r:5deg;--w:4.2em;--p:0.9;--z:4;--d:-0.7s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-2.webp" alt="" loading="lazy" decoding="async"></span></span></span><span class="ico" style="--i:2;--x:5.4em;--y:-5em;--r:-9deg;--w:4.2em;--p:1.7;--z:4;--d:-1.4s"><span class="par"><span class="bob"><img src="שירותים/icons/ai-3.webp" alt="" loading="lazy" decoding="async"></span></span></span></span>
       <span class="fold" aria-hidden="true"><svg class="fb" viewBox="0 3 24 19"><path fill="url(#fb-blue)" d="M2.2 6.2A1.7 1.7 0 0 1 3.9 4.5h4.6c.5 0 .9.2 1.2.5l1.3 1.4h9.1a1.7 1.7 0 0 1 1.7 1.7v10.2a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/></svg><svg class="ff" viewBox="0 3 24 19"><path fill="url(#ff-blue)" d="M2.2 9.3a1.5 1.5 0 0 1 1.5-1.5h16.6a1.5 1.5 0 0 1 1.5 1.5v9a1.7 1.7 0 0 1-1.7 1.7H3.9a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.7 8.35h16.6" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></svg></span>
-      <span class="lab"><b class="lt">05</b><span>יצירת סרטוני AI</span></span>
+      <span class="lab"><b class="lt">04</b><span>יצירת סרטוני AI</span></span>
     </button>
   </div>
   <div class="win-layer" aria-hidden="true">
@@ -2319,16 +2322,10 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
     <div class="win-cols"><div><span class="tag">התוצאה</span><p>בנק תוכן ממוקד ואסטרטגי, מוכן לפרסום בעמוד, עם תכנים שנבנו מראש סביב המסרים, הקהל והמטרות של העסק.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שרוצים להוציא את המסרים שלהם החוצה, לבנות נוכחות חזקה בסושיאל ולייצר תוכן מדויק, עקבי ומחובר למטרות העסקיות שלהם.</p></div></div>
   </div>
   <div class="svc-data" data-for="consult" hidden>
-    <h3 class="svc-name-h">ליווי וייעוץ סושיאל</h3>
-    <p class="headline">מישהי לחשוב איתכם, להתייעץ איתה ולקבל ממנה כיוון.</p>
-    <p class="text">ייעוץ שוטף בקבלת החלטות, פיתוח רעיונות, בחינת מהלכים ודיוק התוכן והפעילות בסושיאל. אני כאן כדי לתת נקודת מבט מקצועית, לשאול את השאלות הנכונות ולעזור לכם להבין מה נכון לעשות בכל שלב.</p>
-    <div class="win-cols"><div><span class="tag">התוצאה</span><p>יש לכם עם מי להתייעץ לפני החלטות, לקבל פידבק על רעיונות ומהלכים, לדייק כיוונים ולהימנע מניסוי וטעייה מיותר.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים שכבר יש להם פעילות שוטפת בסושיאל, אבל רוצים מישהי מקצועית לחשוב איתם ולהתייעץ איתה לאורך הדרך.</p></div></div>
-  </div>
-  <div class="svc-data" data-for="strategy" hidden>
-    <h3 class="svc-name-h">אסטרטגיית סושיאל</h3>
-    <p class="headline">לא רק מה לפרסם, אלא איך התוכן צריך לעבוד עבור העסק.</p>
-    <p class="text">אני מנתחת את המותג, הקהל והמטרות העסקיות, ומתרגמת אותם לאסטרטגיית סושיאל שמגיעה עד לתוכן עצמו: מסרים, עולמות תוכן, רעיונות, פורמטים, כתיבה וקריאייטיב חכם שמחובר למותג ולמטרות שלו.</p>
-    <div class="win-cols"><div><span class="tag">התוצאה</span><p>אתם מקבלים כיוון ברור לסושיאל ותוכן עם מטרה. כל רעיון, פוסט או סרטון נבנה כדי לשרת את המותג ואת היעדים העסקיים.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שיש להם ניהול סושיאל או צוות תוכן, אבל חסר להם כיוון אסטרטגי ברור ותוכן שמחובר באמת למטרות העסקיות.</p></div></div>
+    <h3 class="svc-name-h">ליווי, ייעוץ ואסטרטגיה</h3>
+    <p class="headline">מישהי לחשוב איתכם, לבנות כיוון ולדייק את הדרך.</p>
+    <p class="text">הליווי והייעוץ כוללים גם אסטרטגיית סושיאל. אני מנתחת את המותג, הקהל והמטרות העסקיות, ומתרגמת אותם לכיוון ברור: מסרים, עולמות תוכן, רעיונות ופורמטים. לאורך הדרך אני מלווה ומייעצת בקבלת החלטות, בוחנת מהלכים ומדייקת את התוכן והפעילות בסושיאל, כדי שכל צעד ישרת את המותג ואת היעדים שלו.</p>
+    <div class="win-cols"><div><span class="tag">התוצאה</span><p>כיוון ברור לסושיאל ותוכן עם מטרה, ויש לכם עם מי להתייעץ לפני החלטות, לקבל פידבק על רעיונות ומהלכים ולהימנע מניסוי וטעייה מיותר.</p></div><div><span class="tag">למי זה מתאים</span><p>לעסקים, מותגים וחברות שכבר פעילים בסושיאל, עם ניהול או צוות תוכן, אבל רוצים כיוון אסטרטגי ברור ומישהי מקצועית לחשוב איתם ולהתייעץ איתה לאורך הדרך.</p></div></div>
   </div>
   <div class="svc-data" data-for="ai" hidden>
     <h3 class="svc-name-h">יצירת סרטוני AI</h3>
@@ -2432,8 +2429,7 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
             <option value="" selected disabled>בחרו שירות</option>
             <option value="manage">ניהול סושיאל מדיה</option>
             <option value="shoot">ימי צילום ויצירת תוכן</option>
-            <option value="strategy">אסטרטגיית סושיאל</option>
-            <option value="consult">ליווי וייעוץ</option>
+            <option value="consult">ליווי, ייעוץ ואסטרטגיה</option>
             <option value="ai">סרטוני AI</option>
           </select></div>
           <div class="cf-err" id="cf-service-e">נא לבחור סוג שירות</div>
@@ -3395,7 +3391,7 @@ if(waFab&&waFooter){
   var caps=[].slice.call(document.querySelectorAll('.hz-cap')), pick=document.querySelector('.hz-pick');
   if(!caps.length||!pick) return;
   var pt=pick.querySelector('.hp-t'), pa=pick.querySelector('.hp-a'), pat=pa.querySelector('.hp-a-t')||pa, idle=pt.textContent, idleA=pat.textContent, cur=null;
-  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',strategy:'בונים אסטרטגיית סושיאל לפי מטרות עסקיות',consult:'מישהי לחשוב איתכם ולתת כיוון',ai:'יצירת סרטוני AI ייחודיים לעמוד שלכם'};
+  var SHORT={manage:'אתם מנהלים את העסק, אני מנהלת את הסושיאל',shoot:'מגיעים ליום צילום אחרי שהכול כבר מתוכנן',consult:'מישהי לחשוב איתכם, לבנות אסטרטגיה ולתת כיוון',ai:'יצירת סרטוני AI ייחודיים לעמוד שלכם'};
   function set(k){
     cur=(k===cur)?null:k;
     caps.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.svc===cur?'true':'false');});
