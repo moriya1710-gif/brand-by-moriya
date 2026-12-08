@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brandbymoriya.netlify.app/sitemap.xml
+Sitemap: https://brandbymoriya.vercel.app/sitemap.xml
