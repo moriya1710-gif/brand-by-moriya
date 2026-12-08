@@ -3595,7 +3595,7 @@ if(waFab&&waFooter){
     var v=validateAll(); if(!v.ok){ if(v.first) v.first.focus(); return; }
     if(Date.now()-openedAt<MIN_FILL_MS){ setTimeout(function(){ form.requestSubmit(); },MIN_FILL_MS-(Date.now()-openedAt)); return; }   // too fast to be a person: wait, then go
     busy(true);
-    send().then(function(ok){ busy(false); setState(ok?'success':'fail'); if(ok) form.reset(); });
+    send().then(function(ok){ busy(false); setState(ok?'success':'fail'); if(ok){ form.reset(); if(window.bmTrack) bmTrack('generate_lead'); } });   /* analytics event only after consent, no personal data */
   });
   cf.addEventListener('click',function(e){ var b=e.target.closest('[data-cf=retry]'); if(b){ setState('form'); } });
 
@@ -3730,6 +3730,29 @@ if(waFab&&waFooter){
   }
   function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
   ready(evaluate);
+})();
+</script>
+<script>/* GOOGLE ANALYTICS 4 (direct Google tag, no Tag Manager).
+   Nothing is loaded and no request leaves the browser until the visitor accepts "analytics" in the cookie banner (BM_CONSENT, above).
+   Google Signals and ad personalisation are off; no personal data (form fields) is ever sent. Withdrawing consent reloads the page and removes the _ga cookies. */
+(function(){
+  var ID='G-ZH97LVE63C';
+  function clearGa(){
+    var host=location.hostname.split('.'), doms=['',' domain='+location.hostname];
+    if(host.length>2) doms.push(' domain=.'+host.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function(c){ var n=c.split('=')[0].trim(); if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n.indexOf('_gat')===0) doms.forEach(function(d){ document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;'+d; }); });
+  }
+  if(!window.BM_CONSENT) return;
+  var c=BM_CONSENT.get(); if(!c||!c.analytics) clearGa();
+  BM_CONSENT.register('analytics',function(){
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date());
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    window.bmTrack=function(name,params){ gtag('event',name,params||{}); };
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
+  });
 })();
 </script>
 </body>
