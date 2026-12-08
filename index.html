@@ -217,6 +217,7 @@ section{padding:clamp(64px,10vw,130px) clamp(18px,5vw,56px)}
 .about .role{font-style:italic;color:var(--burgundy);font-size:1.2rem;margin-bottom:22px}
 .about p{font-size:1.04rem;color:#473d3f;line-height:1.85;margin-bottom:14px}
 .about p strong{color:var(--charcoal);font-weight:500}
+.about p.about-key{font-weight:700;color:var(--charcoal)}
 .about .mini-cta{margin-top:24px}
 
 /* SERVICES */
@@ -1923,6 +1924,33 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
 .bm-consent__row .bm-btn{--h:36px;flex:1 1 calc(50% - 4px);justify-content:center;padding-inline:12px;font-size:.78rem;white-space:normal;line-height:1.15;text-align:center}
 .bm-consent__more{margin-inline:auto;font-size:.8rem;padding:4px}
 @media(max-width:560px){.bm-consent__row .bm-btn{flex:1 1 calc(50% - 4px)}.bm-consent__more{margin-inline:auto}.bm-consent{right:10px;left:auto;width:min(330px,calc(100vw - 20px))}}
+/* STEP 14c: compact consent bar. Small light card at the bottom (sized to its text on desktop, nearly full width on phones), 2-3 lines of text,
+   both choices on one balanced row. Looks only; the consent logic, storage and Analytics gating are untouched. Scoped to the banner: the preferences dialog keeps its own look. */
+.bm-consent{inset-inline:auto;left:104px;right:auto;margin:0;width:min(480px,calc(100vw - 140px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 10px));justify-content:stretch}   /* desktop: bottom corner like the reference, just right of the WhatsApp button */
+.bm-consent .bm-consent__card{width:100%;padding:14px 16px;border-radius:18px;background:var(--bm-surface-page,#faf8f5);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(var(--bm-rgb-charcoal),.1);box-shadow:0 12px 34px -12px rgba(var(--bm-rgb-charcoal),.3),0 2px 8px rgba(var(--bm-rgb-charcoal),.08)}
+.bm-consent .bm-consent__title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* kept for screen readers (aria-labelledby), not shown */
+.bm-consent .bm-consent__text{font-size:.8125rem;line-height:1.55;color:var(--bbm-charcoal)}
+.bm-consent .bm-consent__text .bm-consent__more{display:inline;margin:0;padding:0;line-height:inherit;vertical-align:baseline;font-size:inherit;font-weight:600;color:var(--bbm-burgundy);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;font-family:inherit}
+.bm-consent .bm-consent__row{flex-wrap:nowrap;gap:8px;margin-top:10px}
+.bm-consent .bm-consent__row .bm-btn{flex:1 1 0;min-width:0;height:auto;min-height:40px;padding:8px 10px;font-size:.8125rem;line-height:1.15;white-space:normal;text-align:center;justify-content:center}
+.bm-consent .bm-consent__row .bm-btn--secondary{background:#fff;background-image:none;color:var(--bbm-burgundy);box-shadow:inset 0 0 0 1.5px var(--bbm-burgundy)}   /* same size and weight as "accept": equal, balanced choices */
+.bm-consent .bm-consent__row .bm-btn--secondary::before,.bm-consent .bm-consent__row .bm-btn--secondary::after{display:none}
+@media(max-width:640px){.bm-consent{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.bm-consent .bm-consent__card{padding:10px 12px;border-radius:16px}.bm-consent .bm-consent__text{font-size:.75rem;line-height:1.45}.bm-consent .bm-consent__row{margin-top:8px}.bm-consent .bm-consent__row .bm-btn{min-height:36px;padding:6px 8px;font-size:.78rem}}   /* phones: nearly full width, as short as possible, just above the WhatsApp / scroll buttons so they stay reachable */
+.bm-consent .bm-consent__row{align-items:stretch}   /* both buttons always the same height, even if one label wraps */
+@media(max-width:380px){.bm-consent .bm-consent__text{font-size:.72rem;line-height:1.42}.bm-consent .bm-consent__row .bm-btn{font-size:.74rem;padding-inline:6px}.bm-consent .bm-consent__card{padding:9px 10px}}
+/* the two links inside the text: larger hit area (padding on inline boxes adds touch area, not height) */
+.bm-consent .bm-consent__text a,.bm-consent .bm-consent__text .bm-consent__more{position:relative;white-space:nowrap;font-weight:700}
+.bm-consent .bm-consent__text a::after,.bm-consent .bm-consent__text .bm-consent__more::after{content:"";position:absolute;inset:-9px -6px}   /* invisible touch area (>=44px tall) that does not change the line height */
+/* STEP 17: every white button / field uses the hero search-bar glass (same fill, blur, white rim and soft shadow as .hz-search).
+   Applies to the hero service pills (not the pressed state), the contact form fields / dropdowns / checkbox. Looks only. */
+:root{--bm-srch-fill:linear-gradient(180deg,rgba(var(--bm-rgb-white),.74),rgba(var(--bm-rgb-white),.46));--bm-srch-blur:blur(24px) saturate(1.9);--bm-srch-rim:1px solid rgba(var(--bm-rgb-white),.8);
+  --bm-srch-shadow:0 18px 34px -16px rgba(var(--bm-rgb-charcoal),.38),0 2px 6px rgba(var(--bm-rgb-charcoal),.08),inset 0 1px 0 rgba(var(--bm-rgb-white),.95),inset 0 -1px 0 var(--bm-white-35)}
+.hz .hz-cap.bm-pill:not([aria-pressed=true]){background:var(--bm-srch-fill);-webkit-backdrop-filter:var(--bm-srch-blur);backdrop-filter:var(--bm-srch-blur);border:var(--bm-srch-rim);box-shadow:var(--bm-srch-shadow)}
+.hz .hz-cap.bm-pill:not([aria-pressed=true])::before{display:none}
+.cf-box{background:var(--bm-srch-fill);-webkit-backdrop-filter:var(--bm-srch-blur);backdrop-filter:var(--bm-srch-blur);border:var(--bm-srch-rim);box-shadow:var(--bm-srch-shadow)}
+.cf-box::before{display:none}
+.cf-tick{background:var(--bm-srch-fill);-webkit-backdrop-filter:var(--bm-srch-blur);backdrop-filter:var(--bm-srch-blur);border:var(--bm-srch-rim);box-shadow:var(--bm-srch-shadow)}
+.cf-tick::before{display:none}
 /* STEP 15: the line under the services in the hero stands out from the video wall */
 .hz .hz-pick{position:relative;z-index:1;font-weight:600;color:var(--bbm-charcoal);text-shadow:0 0 3px rgba(var(--bm-rgb-white),1),0 0 8px rgba(var(--bm-rgb-white),.95),0 0 18px rgba(var(--bm-rgb-white),.85),0 1px 0 rgba(var(--bm-rgb-white),1)}
 .hz .hz-pick .hp-t{color:var(--bbm-charcoal);font-weight:600}
@@ -2346,7 +2374,7 @@ footer .foot-legal a{color:inherit;text-decoration:underline;text-underline-offs
       <p>את דרכי בתחום הסושיאל התחלתי בשנת 2023. למדתי שיווק דיגיטלי, פסיכולוגיה צרכנית וכתיבת תוכן, והעמקתי בהבנת הקשר בין מותגים, קהלים והתנהגות צרכנית.</p>
       <p>כיום אני מלווה עסקים, חברות ומותגים בבניית נוכחות דיגיטלית שמקדמת את היעדים העסקיים שלהם. הגישה שלי משלבת חשיבה עסקית, הבנת הקהל, שפת הסושיאל והיכרות עם מגמות, אלגוריתמים וכלי AI.</p>
       <p>כל תהליך מתחיל בהבנת המותג, הקהל והיעדים. משם אני בונה אסטרטגיה ומובילה את התהליך משלב הרעיון והתכנון ועד ליצירת התוכן, ימי הצילום והניהול השוטף.</p>
-      <p>המטרה שלי היא לתרגם את הסיפור והערכים של המותג שלכם לנוכחות דיגיטלית שמושכת את הקהל הנכון, בונה רלוונטיות ומחברת בין תוכן לתוצאות עסקיות. 💰</p>
+      <p class="about-key">המטרה שלי היא לתרגם את הסיפור והערכים של המותג שלכם לנוכחות דיגיטלית שמושכת את הקהל הנכון, בונה רלוונטיות ומחברת בין תוכן לתוצאות עסקיות. 💰</p>
       <a class="mini-cta bm-btn bm-btn--primary bm-btn--wide" href="https://wa.me/972509201625?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%99%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A." target="_blank" rel="noopener" data-cursor><span class="bm-btn__label">בואו נדבר</span><span class="bm-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
     </div>
   </div>
@@ -3685,11 +3713,11 @@ if(waFab&&waFooter){
   function hide(n){ if(n) n.hidden=true; }
   function showBanner(){
     if(!bannerEl){
-      var bannerTxt=has('marketing')?'האתר משתמש בעוגיות מדידה ושיווק. הן יופעלו רק באישורכם.':'האתר משתמש בעוגיות מדידה של Google Analytics כדי להבין, באופן מצטבר, איך משתמשים בו. הן יופעלו רק באישורכם.';
+      var bannerTxt=has('marketing')?'האתר משתמש בעוגיות מדידה ושיווק. הן יופעלו רק באישורכם.':'האתר משתמש בעוגיות למדידת השימוש ולשיפור חוויית הגלישה. העוגיות יופעלו רק לאחר אישורך.';
       bannerEl=el('<div class="bm-consent" role="region" aria-label="הסכמה לעוגיות" hidden><div class="bm-consent__card" role="dialog" aria-modal="false" aria-labelledby="bmcT" aria-describedby="bmcD">'
         +'<h2 class="bm-consent__title" id="bmcT">הפרטיות שלך חשובה לנו</h2>'
-        +'<p class="bm-consent__text" id="bmcD">'+bannerTxt+' <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
-        +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="all">אישור הכל</button><button type="button" class="bm-btn bm-btn--secondary" data-act="none">דחיית עוגיות לא חיוניות</button><button type="button" class="bm-consent__more" data-act="set">הגדרות עוגיות</button></div></div></div>');
+        +'<p class="bm-consent__text" id="bmcD">'+bannerTxt+' <a href="privacy.html" target="_blank" rel="noopener">למדיניות פרטיות</a> · <button type="button" class="bm-consent__more" data-act="set">הגדרות עוגיות</button></p>'
+        +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="all">אישור הכל</button><button type="button" class="bm-btn bm-btn--secondary" data-act="none">דחיית עוגיות לא חיוניות</button></div></div></div>');
       document.body.appendChild(bannerEl);
       bannerEl.addEventListener('click',function(e){ var a=e.target.closest('[data-act]'); if(!a) return; var t=a.dataset.act; if(t==='all') save({analytics:true,marketing:true}); else if(t==='none') save({analytics:false,marketing:false}); else openSettings(); });
     }
