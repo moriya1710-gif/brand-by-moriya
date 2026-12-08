@@ -3666,7 +3666,8 @@ if(waFab&&waFooter){
   var queue={analytics:[],marketing:[]}, ran=[];
   function read(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); return (o&&o.v===1)?o:null; }catch(e){ return null; } }
   function write(o){ o.v=1; o.ts=new Date().toISOString(); try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
-  function hasServices(){ return CATS.some(function(c){ return queue[c].length>0; }) || !!document.querySelector('[data-consent]'); }
+  function has(cat){ return queue[cat].length>0 || !!document.querySelector('[data-consent="'+cat+'"]'); }   /* a category is shown to visitors only while a service really uses it */
+  function hasServices(){ return CATS.some(has); }
   function run(cat){
     if(ran.indexOf(cat)>-1) return; ran.push(cat);
     queue[cat].forEach(function(fn){ try{ fn(); }catch(e){} });
@@ -3679,13 +3680,15 @@ if(waFab&&waFooter){
   var API=window.BM_CONSENT={ register:function(cat,fn){ if(!queue[cat]) return; queue[cat].push(fn); var c=read(); if(c&&c[cat]){ if(ran.indexOf(cat)>-1){ try{ fn(); }catch(e){} } else run(cat); } ready(evaluate); }, get:read, open:function(){ openSettings(); } };
   var ui={built:false}, bannerEl, setEl, lastFocus, preview=new URLSearchParams(location.search).get('consent')==='preview';
   function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstChild; }
-  function save(c){ var prev=read(), shrink=prev&&CATS.some(function(k){ return prev[k]&&!c[k]; }); write(c); apply(c); hide(bannerEl); closeSettings(); syncOpeners(); if(shrink) location.reload(); }
+  /* A category nobody uses is never stored as "yes", so "accept all" cannot pre-approve a future service. When a marketing service is added later, change KEY (e.g. bm_consent_v2) so everyone is asked again. */
+  function save(c){ CATS.forEach(function(k){ if(!has(k)) c[k]=false; }); var prev=read(), shrink=prev&&CATS.some(function(k){ return prev[k]&&!c[k]; }); write(c); apply(c); hide(bannerEl); closeSettings(); syncOpeners(); if(shrink) location.reload(); }
   function hide(n){ if(n) n.hidden=true; }
   function showBanner(){
     if(!bannerEl){
+      var bannerTxt=has('marketing')?'האתר משתמש בעוגיות מדידה ושיווק. הן יופעלו רק באישורכם.':'האתר משתמש בעוגיות מדידה של Google Analytics כדי להבין, באופן מצטבר, איך משתמשים בו. הן יופעלו רק באישורכם.';
       bannerEl=el('<div class="bm-consent" role="region" aria-label="הסכמה לעוגיות" hidden><div class="bm-consent__card" role="dialog" aria-modal="false" aria-labelledby="bmcT" aria-describedby="bmcD">'
         +'<h2 class="bm-consent__title" id="bmcT">הפרטיות שלך חשובה לנו</h2>'
-        +'<p class="bm-consent__text" id="bmcD">אנחנו משתמשים בעוגיות לתפעול, מדידה ושיווק. מדידה ושיווק יופעלו רק באישורכם. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
+        +'<p class="bm-consent__text" id="bmcD">'+bannerTxt+' <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
         +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="all">אישור הכל</button><button type="button" class="bm-btn bm-btn--secondary" data-act="none">דחיית עוגיות לא חיוניות</button><button type="button" class="bm-consent__more" data-act="set">הגדרות עוגיות</button></div></div></div>');
       document.body.appendChild(bannerEl);
       bannerEl.addEventListener('click',function(e){ var a=e.target.closest('[data-act]'); if(!a) return; var t=a.dataset.act; if(t==='all') save({analytics:true,marketing:true}); else if(t==='none') save({analytics:false,marketing:false}); else openSettings(); });
@@ -3698,9 +3701,9 @@ if(waFab&&waFooter){
       setEl=el('<div class="bm-consent-set" hidden><div class="bm-consent-set__card" role="dialog" aria-modal="true" aria-labelledby="bmsT">'
         +'<button type="button" class="bm-consent-x" data-act="x" aria-label="סגירה">×</button>'
         +'<h2 class="bm-consent__title" id="bmsT">הגדרות עוגיות</h2><p class="bm-consent__text">בחרו אילו עוגיות להפעיל. הבחירה נשמרת בדפדפן ואפשר לשנות אותה בכל עת. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>'
-        +'<div class="bm-cat"><b>חיוניות</b><span class="bm-cat__tag">תמיד פעילות</span><p>נדרשות לתפעול האתר, לאבטחה ולשמירת בחירת הפרטיות שלך. לא ניתן לכבות אותן.</p></div>'
-        +'<div class="bm-cat"><b id="bmA">מדידה ואנליטיקה</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmA" aria-checked="false" data-cat="analytics"></button><p>עוזרות להבין כיצד משתמשים באתר, באופן מצטבר, כדי לשפר אותו.</p></div>'
-        +'<div class="bm-cat"><b id="bmM">שיווק ופרסום</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmM" aria-checked="false" data-cat="marketing"></button><p>מאפשרות להציג תכנים ופרסומות רלוונטיים ולמדוד את יעילותם.</p></div>'
+        +'<div class="bm-cat"><b>חיוניות</b><span class="bm-cat__tag">תמיד פעילות</span><p>נדרשות לתפעול האתר ולשמירת בחירת הפרטיות שלך בדפדפן. לא ניתן לכבות אותן.</p></div>'
+        +(has('analytics')?'<div class="bm-cat"><b id="bmA">מדידה ואנליטיקה</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmA" aria-checked="false" data-cat="analytics"></button><p>עוגיות מדידה של Google Analytics: עוזרות להבין, באופן מצטבר, כיצד משתמשים באתר, כדי לשפר אותו.</p></div>':'')
+        +(has('marketing')?'<div class="bm-cat"><b id="bmM">שיווק ופרסום</b><button type="button" class="bm-sw" role="switch" aria-labelledby="bmM" aria-checked="false" data-cat="marketing"></button><p>מאפשרות להציג תכנים ופרסומות רלוונטיים ולמדוד את יעילותם.</p></div>':'')
         +'<div class="bm-consent__row"><button type="button" class="bm-btn bm-btn--primary" data-act="save">שמירת הבחירה</button><button type="button" class="bm-btn bm-btn--secondary" data-act="all">אישור הכל</button><button type="button" class="bm-consent__more" data-act="none">דחיית הכל</button></div></div></div>');
       document.body.appendChild(setEl);
       setEl.addEventListener('click',function(e){
