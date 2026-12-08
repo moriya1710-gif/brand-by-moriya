@@ -3681,7 +3681,7 @@ if(waFab&&waFooter){
   var ui={built:false}, bannerEl, setEl, lastFocus, preview=new URLSearchParams(location.search).get('consent')==='preview';
   function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstChild; }
   /* A category nobody uses is never stored as "yes", so "accept all" cannot pre-approve a future service. When a marketing service is added later, change KEY (e.g. bm_consent_v2) so everyone is asked again. */
-  function save(c){ CATS.forEach(function(k){ if(!has(k)) c[k]=false; }); var prev=read(), shrink=prev&&CATS.some(function(k){ return prev[k]&&!c[k]; }); write(c); apply(c); hide(bannerEl); closeSettings(); syncOpeners(); if(shrink) location.reload(); }
+  function save(c){ CATS.forEach(function(k){ if(!has(k)) c[k]=false; }); var prev=read(), shrink=prev&&CATS.some(function(k){ return prev[k]&&!c[k]; }); write(c); try{ window.dispatchEvent(new CustomEvent('bm:consent',{detail:c})); }catch(e){} apply(c); hide(bannerEl); closeSettings(); syncOpeners(); if(shrink) location.reload(); }
   function hide(n){ if(n) n.hidden=true; }
   function showBanner(){
     if(!bannerEl){
@@ -3737,9 +3737,15 @@ if(waFab&&waFooter){
 </script>
 <script>/* GOOGLE ANALYTICS 4 (direct Google tag, no Tag Manager).
    Nothing is loaded and no request leaves the browser until the visitor accepts "analytics" in the cookie banner (BM_CONSENT, above).
-   Google Signals and ad personalisation are off; no personal data (form fields) is ever sent. Withdrawing consent reloads the page and removes the _ga cookies. */
+   Google Signals and ad personalisation are off; no personal data (form fields) is ever sent. Withdrawing consent stops sending at once (Google's own opt-out flag + consent update + no more events), removes the _ga cookies, and the page reloads. The same happens in other open tabs of the site. */
 (function(){
-  var ID='G-ZH97LVE63C';
+  var ID='G-ZH97LVE63C', G=null;
+  function stop(){
+    window['ga-disable-'+ID]=true;                                   /* Google's documented switch: gtag.js sends nothing while it is true */
+    window.bmTrack=function(){};
+    try{ if(G) G('consent','update',{analytics_storage:'denied'}); }catch(e){}
+    clearGa();
+  }
   function clearGa(){
     var host=location.hostname.split('.'), doms=['',' domain='+location.hostname];
     if(host.length>2) doms.push(' domain=.'+host.slice(-2).join('.'));
@@ -3747,9 +3753,12 @@ if(waFab&&waFooter){
   }
   if(!window.BM_CONSENT) return;
   var c=BM_CONSENT.get(); if(!c||!c.analytics) clearGa();
+  window.addEventListener('bm:consent',function(e){ if(!(e.detail&&e.detail.analytics)) stop(); });          /* withdrawn in this tab */
+  window.addEventListener('storage',function(e){ if(e.key==='bm_consent_v1'){ var n=BM_CONSENT.get(); if(!n||!n.analytics) stop(); } });   /* withdrawn in another tab */
   BM_CONSENT.register('analytics',function(){
     window.dataLayer=window.dataLayer||[];
     function gtag(){ dataLayer.push(arguments); }
+    G=gtag;
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
     gtag('js',new Date());
     gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
